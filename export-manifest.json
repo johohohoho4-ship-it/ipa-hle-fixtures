@@ -986,7 +986,7 @@
     "fixtures/corpus-flickrsearch/Info.plist": "6a25eca74dd8357f8edf608f0636fefb4dfe40f56880c920d08743eb7eb1f7e5",
     "fixtures/corpus-flickrsearch/LaunchScreen.storyboard": "b2716c7826927448690b593300eaa185e4cad6b38c41f6c2ba2a2e9e578eb7ce",
     "fixtures/corpus-flickrsearch/Main.storyboard": "d14c3cb184318a22a6d906f0165391f927ac0cf4c3167ce21d155cf6c9219922",
-    "fixtures/corpus-flickrsearch/MainViewController.swift": "513991f597722cc8a05e7ae927178688fe4a3a9ed2289b3b127de7957cdb93bb",
+    "fixtures/corpus-flickrsearch/MainViewController.swift": "691da71157692773d19c03cc15eaa0ef555ad21e0be11bd537d073fb56ff8efd",
     "fixtures/corpus-flickrsearch/ipa-hle-fixture.json": "1bc38ff8f0d926c9579eaa440a3590d3cb1704a623f760a5d5d4cb0283744308",
     "fixtures/corpus-githubfollowers/GitHubFollowers.xcodeproj/project.pbxproj": "924703413ca62a5bc83463d0c5e390f68efcf1f65e9ee28d3368b9a1f8bcc6c0",
     "fixtures/corpus-githubfollowers/GitHubFollowers.xcodeproj/project.xcworkspace/contents.xcworkspacedata": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
