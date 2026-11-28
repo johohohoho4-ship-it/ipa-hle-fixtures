@@ -1,0 +1,190 @@
+import SwiftUI
+import Darwin
+
+/// One `SWA_` line per measured view; the simulator console file keeps stdout.
+func fixtureLog(_ line: String) {
+    let text = line + "\n"
+    _ = text.withCString { write(1, $0, strlen($0)) }
+}
+
+/// Collects the global frames of all measured views and prints them sorted once
+/// the first layout pass is over, so the order does not depend on appearance order.
+final class FrameLog: ObservableObject {
+    static let shared = FrameLog()
+    @Published private(set) var done = false
+
+    private var frames: [String: String] = [:]
+    private var scheduled = false
+    private let lock = NSLock()
+
+    func record(_ name: String, _ frame: CGRect) {
+        let text = String(format: "%.2f,%.2f,%.2f,%.2f",
+                          frame.minX, frame.minY, frame.width, frame.height)
+        lock.lock()
+        frames[name] = text
+        let first = !scheduled
+        if first { scheduled = true }
+        lock.unlock()
+        if first {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.flush() }
+        }
+    }
+
+    private func flush() {
+        lock.lock()
+        let snapshot = frames
+        lock.unlock()
+        for name in snapshot.keys.sorted() {
+            fixtureLog("SWA_\(name)=\(snapshot[name]!)")
+        }
+        fixtureLog("SWA_DONE")
+        done = true
+    }
+}
+
+struct Measured: ViewModifier {
+    let name: String
+
+    func body(content: Content) -> some View {
+        content.background(GeometryReader { proxy in
+            Color.clear.onAppear {
+                FrameLog.shared.record(name, proxy.frame(in: .global))
+            }
+        })
+    }
+}
+
+extension View {
+    func measured(_ name: String) -> some View {
+        modifier(Measured(name: name))
+    }
+
+    /// Each case is one row of the leading-aligned root stack. Its explicit leading guide 0 keeps
+    /// the guides inside the case from moving it against the other rows (an explicit guide
+    /// overrides the one its content reports).
+    func row() -> some View {
+        alignmentGuide(.leading) { _ in 0 }
+    }
+}
+
+@main
+struct SwiftUIAlignmentGuidesApp: App {
+    init() {
+#if targetEnvironment(simulator)
+        let log = NSTemporaryDirectory() + "ipa-hle-console.log"
+        log.withCString { _ = freopen($0, "w", stdout) }
+        setvbuf(stdout, nil, _IONBF, 0)
+#endif
+        fixtureLog("SWA_START")
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
+
+/// Explicit alignment guides in stacks, a ZStack, frames and a background, the default guides a
+/// closure reads, and how a container passes its children's explicit guides on.
+struct ContentView: View {
+    @ObservedObject private var log = FrameLog.shared
+
+    var body: some View {
+        // a GeometryReader places its content at its top-leading corner without asking its guides
+        GeometryReader { _ in
+            VStack(alignment: .leading, spacing: 8) {
+                // leading: the guided view moves left of the stack's line, the stack grows
+                VStack(alignment: .leading, spacing: 0) {
+                    Color.red.frame(width: 100, height: 12).measured("vlead.a")
+                        .alignmentGuide(.leading) { _ in 20 }
+                    Color.blue.frame(width: 50, height: 12).measured("vlead.b")
+                }.measured("vlead").row()
+
+                // trailing from the default trailing guide
+                VStack(alignment: .trailing, spacing: 0) {
+                    Color.red.frame(width: 100, height: 12).measured("vtrail.a")
+                        .alignmentGuide(.trailing) { d in d[.trailing] - 30 }
+                    Color.blue.frame(width: 50, height: 12).measured("vtrail.b")
+                }.measured("vtrail").row()
+
+                // center on the leading edge
+                VStack(alignment: .center, spacing: 0) {
+                    Color.red.frame(width: 60, height: 12).measured("vcenter.a")
+                        .alignmentGuide(HorizontalAlignment.center) { d in d[.leading] }
+                    Color.blue.frame(width: 100, height: 12).measured("vcenter.b")
+                }.measured("vcenter").row()
+
+                // bottom from the height
+                HStack(alignment: .bottom, spacing: 0) {
+                    Color.red.frame(width: 30, height: 40).measured("hbottom.a")
+                        .alignmentGuide(.bottom) { d in d.height / 2 }
+                    Color.blue.frame(width: 30, height: 30).measured("hbottom.b")
+                }.measured("hbottom").row()
+
+                // vertical center on the top edge
+                HStack(alignment: .center, spacing: 0) {
+                    Color.red.frame(width: 30, height: 40).measured("hcenter.a")
+                        .alignmentGuide(VerticalAlignment.center) { d in d[.top] }
+                    Color.blue.frame(width: 30, height: 20).measured("hcenter.b")
+                }.measured("hcenter").row()
+
+                // both axes of a ZStack; the second view sticks out, the stack grows
+                ZStack(alignment: .bottomTrailing) {
+                    Color.red.frame(width: 100, height: 50).measured("zstack.a")
+                    Color.blue.frame(width: 40, height: 30).measured("zstack.b")
+                        .alignmentGuide(.trailing) { d in d[.trailing] - 20 }
+                        .alignmentGuide(.bottom) { d in d[.bottom] - 10 }
+                }.measured("zstack").row()
+
+                // a frame puts the child's guide on its own
+                Color.green.frame(width: 50, height: 12).measured("frame.child")
+                    .alignmentGuide(.leading) { _ in 15 }
+                    .frame(width: 150, alignment: .leading).measured("frame").row()
+
+                // a flexible frame, trailing
+                Color.purple.frame(width: 40, height: 12).measured("flex.child")
+                    .alignmentGuide(.trailing) { d in d[.trailing] + 10 }
+                    .frame(maxWidth: .infinity, alignment: .trailing).measured("flex").row()
+
+                // a background's guide on its content's
+                Color.gray.frame(width: 120, height: 12).measured("bg.content")
+                    .background(Color.orange.frame(width: 30, height: 12).measured("bg.view")
+                        .alignmentGuide(.leading) { _ in -10 }, alignment: .leading)
+                    .row()
+
+                // an HStack passes its child's explicit guide on to the outer stack
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(spacing: 10) {
+                        Color.red.frame(width: 40, height: 12).measured("nested.a")
+                        Color.blue.frame(width: 60, height: 12).measured("nested.b")
+                            .alignmentGuide(.leading) { d in d[.leading] }
+                    }.measured("nested.row")
+                    Color.green.frame(width: 80, height: 12).measured("nested.c")
+                }.measured("nested").row()
+
+                // padding adds its inset to the explicit guide inside
+                VStack(alignment: .leading, spacing: 0) {
+                    Color.red.frame(width: 50, height: 12).measured("padding.a")
+                        .alignmentGuide(.leading) { _ in 10 }
+                        .padding(.leading, 20).measured("padding.pad")
+                    Color.blue.frame(width: 30, height: 12).measured("padding.b")
+                }.measured("padding").row()
+
+                // a closure reads the explicit guide set inside it
+                VStack(alignment: .leading, spacing: 0) {
+                    Color.red.frame(width: 50, height: 12).measured("twice.a")
+                        .alignmentGuide(.leading) { _ in 10 }
+                        .alignmentGuide(.leading) { d in d[.leading] + 5 }
+                    Color.blue.frame(width: 50, height: 12).measured("twice.b")
+                }.measured("twice").row()
+
+                Text(log.done ? "SWA_DONE" : "running")
+                    .accessibilityIdentifier("guides.status")
+            }
+            .padding(16)
+        }
+        .background(Color.white)
+        .measured("root")
+    }
+}

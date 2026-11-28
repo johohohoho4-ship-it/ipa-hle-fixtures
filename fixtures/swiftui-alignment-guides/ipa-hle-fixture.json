@@ -1,0 +1,7 @@
+{
+  "project": "SwiftUIAlignmentGuides.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftuialignmentguides",
+  "app_name": "SwiftUIAlignmentGuides",
+  "minimum_ios": "16.0",
+  "scheme": "SwiftUIAlignmentGuides"
+}
