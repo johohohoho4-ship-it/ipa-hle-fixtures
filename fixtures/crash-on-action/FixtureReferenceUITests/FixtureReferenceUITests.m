@@ -1,30 +1,56 @@
 #import <XCTest/XCTest.h>
+#import <dlfcn.h>
 #import <objc/runtime.h>
 
 // J7: the app is expected to crash on purpose. XCTest normally fails a test as
-// soon as the app under test dies, so the automatic crash report is replaced by
-// a no-op (the same approach Crashpad and KSCrash use for intentional crashes).
-// The test then proves the terminated process itself with app.state.
+// soon as the app under test dies, so the automatic crash report and the EDO
+// connection error are replaced by no-ops (the same recipe Crashpad and KSCrash
+// use for intentional crashes). The test then proves the terminated process
+// itself with app.state.
+typedef void (^EDOClientErrorHandler)(NSError *error);
+typedef void (*EDOSetClientErrorHandlerFunction)(EDOClientErrorHandler handler);
+
 @interface FixtureReferenceUITests : XCTestCase
 @end
 
 @implementation FixtureReferenceUITests
 
-+ (void)load {
-    Class impl = NSClassFromString(@"XCUIApplicationImpl");
-    SEL crashSelector = NSSelectorFromString(@"handleCrashUnderSymbol:");
-    if (impl == Nil || ![impl instancesRespondToSelector:crashSelector]) {
-        NSLog(@"J7: XCUIApplicationImpl does not expose handleCrashUnderSymbol:; "
-              @"the intentional crash will be reported as a test failure");
-        return;
++ (void)setUp {
+    [super setUp];
+    [self swizzleSelector:@selector(handleCrashUnderSymbol:)
+                 ofClass:(Class)objc_getClass("XCUIApplicationImpl")];
+    [self swizzleSelector:@selector(mayTerminateOutOfBandWithoutCrashReport)
+                 ofClass:(Class)objc_getClass("XCUIApplicationProcess")];
+    EDOSetClientErrorHandlerFunction setErrorHandler =
+        (EDOSetClientErrorHandlerFunction)dlsym(RTLD_DEFAULT, "EDOSetClientErrorHandler");
+    if (setErrorHandler != NULL) {
+        setErrorHandler(^(NSError *error) {});   // the app's death is expected, not an error
+    } else {
+        NSLog(@"J7: EDOSetClientErrorHandler is unavailable; EDO may fail the intentional crash test");
     }
-    Method crash = class_getInstanceMethod(impl, crashSelector);
-    method_setImplementation(crash, imp_implementationWithBlock(^(id application, id symbol) {}));
 }
 
-- (void)setUp {
-    [super setUp];
-    self.continueAfterFailure = NO;
++ (void)swizzleSelector:(SEL)selector ofClass:(Class)target {
+    if (target == Nil) {
+        NSLog(@"J7: target class for %@ is missing", NSStringFromSelector(selector));
+        return;
+    }
+    SEL replacementSelector = selector;
+    Method original = class_getInstanceMethod(target, selector);
+    Method replacement = class_getInstanceMethod([self class], replacementSelector);
+    if (original == NULL || replacement == NULL) {
+        NSLog(@"J7: %@ does not expose %@; the intentional crash cannot be tolerated",
+              NSStringFromClass(target), NSStringFromSelector(selector));
+        return;
+    }
+    method_exchangeImplementations(original, replacement);
+}
+
+- (void)handleCrashUnderSymbol:(id)symbol {
+}
+
+- (BOOL)mayTerminateOutOfBandWithoutCrashReport {
+    return YES;
 }
 
 - (void)testCrashActionTerminatesOnlyTheApp {
