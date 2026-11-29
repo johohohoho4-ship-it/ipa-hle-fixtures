@@ -463,6 +463,65 @@ static BOOL B7TestPersistence(NSInteger *countOut) {
                    [NSString stringWithFormat:@"defaults=%ld file=%@", (long)defaultsCount, fileCount ?: @"<absent>"]);
 }
 
+// The registration domain is volatile, so these values exercise
+// registerDefaults: on every launch: a number inserted with -addObject:,
+// an empty mutable array created with +new, and a non-property-list object
+// next to a string sibling. The last case is a measurement: the native
+// reference decides whether Foundation keeps the value, drops the entry or
+// drops the whole dictionary.
+static BOOL B7TestRegisteredValues(void) {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+
+    NSMutableArray *numbers = [NSMutableArray array];
+    [numbers addObject:@(1700000000000)];
+    BOOL numbersRaised = NO;
+    @try {
+        [defaults registerDefaults:@{ @"b7.registered.numbers": numbers }];
+    } @catch (NSException *exception) {
+        (void)exception;
+        numbersRaised = YES;
+    }
+    id numbersValue = [defaults objectForKey:@"b7.registered.numbers"];
+    NSInteger numbersCount = numbersValue ? (NSInteger)[numbersValue count] : -1;
+    long long number = numbersCount == 1 ? [[numbersValue objectAtIndex:0] longLongValue] : -1;
+    BOOL numbersOK = !numbersRaised && numbersCount == 1 && number == 1700000000000LL;
+    B7Write([NSString stringWithFormat:@"D11_D12_NUMBER=%@ raised=%d count=%ld value=%lld",
+             numbersOK ? @"ok" : @"FAIL", numbersRaised, (long)numbersCount, number]);
+
+    NSMutableArray *empty = [NSMutableArray new];
+    BOOL emptyRaised = NO;
+    @try {
+        [defaults registerDefaults:@{ @"b7.registered.empty": empty }];
+    } @catch (NSException *exception) {
+        (void)exception;
+        emptyRaised = YES;
+    }
+    id emptyValue = [defaults objectForKey:@"b7.registered.empty"];
+    NSInteger emptyCount = emptyValue ? (NSInteger)[emptyValue count] : -1;
+    BOOL emptyOK = !emptyRaised && emptyCount == 0;
+    B7Write([NSString stringWithFormat:@"D11_D12_EMPTY=%@ raised=%d count=%ld",
+             emptyOK ? @"ok" : @"FAIL", emptyRaised, (long)emptyCount]);
+
+    NSObject *object = [NSObject new];
+    BOOL mixedRaised = NO;
+    @try {
+        [defaults registerDefaults:@{ @"b7.registered.name": @"Ada", @"b7.registered.object": object }];
+    } @catch (NSException *exception) {
+        (void)exception;
+        mixedRaised = YES;
+    }
+    id name = [defaults objectForKey:@"b7.registered.name"];
+    id mixedObject = [defaults objectForKey:@"b7.registered.object"];
+    BOOL nameKept = name != nil && [name isEqualToString:@"Ada"];
+    BOOL objectKept = mixedObject != nil && mixedObject == object;
+    B7Write([NSString stringWithFormat:@"D11_D12_MIXED raised=%d name=%d object=%d",
+             mixedRaised, nameKept, objectKept]);
+
+    return B7Check(@"D11_D12_VALUES", numbersOK && emptyOK,
+                   [NSString stringWithFormat:@"number=%d empty=%d mixedName=%d mixedObject=%d",
+                    numbersOK, emptyOK, nameKept, objectKept]);
+}
+
 static BOOL B7TestDates(void) {
     NSDate *date = [NSDate dateWithTimeIntervalSince1970:1600000000.25];
     NSDate *equal = [[NSDate alloc] initWithTimeIntervalSinceReferenceDate:621692800.25];
@@ -755,6 +814,7 @@ static BOOL B7RunSelectedGroups(NSInteger *sqliteRowsOut) {
             else if ([group isEqualToString:@"D11_D12"]) {
                 NSInteger count = 0;
                 ok = B7TestPersistence(&count);
+                if (!B7TestRegisteredValues()) ok = NO;
             } else if ([group isEqualToString:@"I1"]) ok = B7TestNetworking();
             else if ([group isEqualToString:@"I3"]) ok = B7TestSQLite(sqliteRowsOut);
             else if ([group isEqualToString:@"D13"]) ok = B7TestCoreFoundation();

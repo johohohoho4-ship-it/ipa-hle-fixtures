@@ -298,7 +298,7 @@
     "fixtures/b7-framework-regressions/FixtureReferenceUITests/FixtureReferenceUITests.m": "72a0bca6057cc07dedb78aff759ed44cd936de9b03ca33a832ded2d0fc7d3c54",
     "fixtures/b7-framework-regressions/Info.plist": "31a25bdd043ec7dc0417ed03ed7072a450eee9f16de531bd1155f64674ec685a",
     "fixtures/b7-framework-regressions/ViewController.h": "fd8483f5e9de1375b677a2a8ef7e0a37d9f79885266677ceb6735dac7e126744",
-    "fixtures/b7-framework-regressions/ViewController.m": "055e587d7cdedc75728243bf284a69c54b0af7f05460160d074f958daf2348bd",
+    "fixtures/b7-framework-regressions/ViewController.m": "2e1ac7b3ca7ed175c3c7e67ef06cefa1fac95d747066ef0edab30dbb60054163",
     "fixtures/b7-framework-regressions/de.lproj/Localizable.strings": "03f689d3aaf3ba1bab5dbf3a2d52fd09a43f14ad03a9ae9b39842ac30fc160a3",
     "fixtures/b7-framework-regressions/en.lproj/Localizable.strings": "09033821a9e572c03b38b4e28d44bb1f072a2cfea9aa17b54f175a1cae659e77",
     "fixtures/b7-framework-regressions/ipa-hle-fixture.json": "a5ec62ad60e0ba4eb68146fce4441c9e1a79101cdc69fe6873867d0316ec87b3",
