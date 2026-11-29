@@ -67,19 +67,11 @@ typedef void (*EDOSetClientErrorHandlerFunction)(EDOClientErrorHandler handler);
     [self addAttachment:before];
 
     // The button action schedules the crash one second later; the tap returns first.
-    // Do not read the status label afterwards: during the last second before the
-    // crash XCTest can miss the accessibility snapshot, so only the process state
-    // is polled. The app console shows ARMED/SEGV, the state proves the end.
+    // waitForState: polls the process state through XCTest's own query, while a
+    // bare app.state read can stay cached at Running after the crash.
     [app.buttons[@"crash.trigger"] tap];
-
-    // Only the process state is polled here: the app is expected to die and
-    // element queries would report "application is not running".
-    NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:15.0];
-    while (app.state != XCUIApplicationStateNotRunning && deadline.timeIntervalSinceNow > 0) {
-        [NSThread sleepForTimeInterval:0.1];
-    }
-    XCTAssertEqual(app.state, XCUIApplicationStateNotRunning,
-                   @"The crash action must terminate the app process");
+    XCTAssertTrue([app waitForState:XCUIApplicationStateNotRunning timeout:15.0],
+                  @"The crash action must terminate the app process");
 
     // The test runner is the native stand-in for the workbench: it survives the
     // app crash and can launch the same binary again.

@@ -3231,7 +3231,7 @@
     "fixtures/crash-on-action/AppDelegate.m": "0047bc97d9438f98c14a69fced1c83e9de1a4db64f90454f7f8549ed1af9a592",
     "fixtures/crash-on-action/CrashOnAction.xcodeproj/project.pbxproj": "5fd1197d6d473c81e1b26fc6fbb116ea2f220606d7fc4ac2dcdf7f84c45c3108",
     "fixtures/crash-on-action/CrashOnAction.xcodeproj/xcshareddata/xcschemes/CrashOnAction.xcscheme": "854937a938c0c253caf5f74b30ca7d496fae9daa9706d859bc52cc8ef41ae3bd",
-    "fixtures/crash-on-action/FixtureReferenceUITests/FixtureReferenceUITests.m": "fe71da1e6786e4a3725eb49f8134a216e5d5e1500bc7e6d9816333a66fa3072d",
+    "fixtures/crash-on-action/FixtureReferenceUITests/FixtureReferenceUITests.m": "1ad0651469f44c82810a6030c7ba99baadd01b72642834db48523276f8ed8559",
     "fixtures/crash-on-action/Info.plist": "945309f9b3cece2c22cfc328571ce681eb2bfe0fac7d560c41cafbecf1089bfe",
     "fixtures/crash-on-action/ViewController.h": "d29c64fb13f130bbfc3af396f12e9308d874eabc0a1bec2e9b7ec156b1d5081d",
     "fixtures/crash-on-action/ViewController.m": "543d9effbacd3f3f5536b9b9e2cbc8fb58ebf7eeddad99569b64c9c90335842e",
