@@ -1,0 +1,10 @@
+{
+  "app_name": "GuessTheFlagCorpus",
+  "bundle_id": "org.ipahle.corpus.guesstheflag",
+  "scheme": "GuessTheFlagCorpus",
+  "project": "GuessTheFlagCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": ["GuessTheFlagApp.swift", "ContentView.swift"],
+  "resources": ["Assets.xcassets"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}
