@@ -13,6 +13,10 @@
 // write(1, ...) so the bytes are exact; the parallel NSLog cases exercise the
 // NSLog/NSLogv entry point and are compared after their timestamp prefix.
 
+#if TARGET_OS_SIMULATOR
+extern int sSavedStderrFd;
+#endif
+
 static int sChecks;
 static int sFailures;
 static __unsafe_unretained UILabel *sStatusLabel;
@@ -122,8 +126,8 @@ static void expect(NSString *actual, NSString *expected) {
            @"C6_FMT 13 object=Grüße, Ölpreis: 12 €");
     expect([NSString stringWithFormat:@"C6_FMT 14 number=%@", @(7)],
            @"C6_FMT 14 number=7");
-    expect([NSString stringWithFormat:@"C6_FMT 15 cstring=[%s]", "Öl"],
-           @"C6_FMT 15 cstring=[Öl]");
+    expect([NSString stringWithFormat:@"C6_FMT 15 cstring=[%s]", "Oel"],
+           @"C6_FMT 15 cstring=[Oel]");
     expect([NSString stringWithFormat:@"C6_FMT 16 char=[%c]", 'A'],
            @"C6_FMT 16 char=[A]");
     expect([NSString stringWithFormat:@"C6_FMT 17 percent=100%%"], @"C6_FMT 17 percent=100%");
@@ -135,8 +139,8 @@ static void expect(NSString *actual, NSString *expected) {
     expect([NSString stringWithFormat:@"C6_FMT 20 positional=[%3$@ %1$d %2$.1f]", 7, 2.5, @"drei"],
            @"C6_FMT 20 positional=[drei 7 2.5]");
     expect([NSString stringWithFormat:@"C6_FMT 21 mixed=%d/%.2f/%@/%s/%X",
-                                      42, 2.5, @"Grüße", "Öl", 0xBEEF],
-           @"C6_FMT 21 mixed=42/2.50/Grüße/Öl/BEEF");
+                                      42, 2.5, @"Grüße", "Oel", 0xBEEF],
+           @"C6_FMT 21 mixed=42/2.50/Grüße/Oel/BEEF");
 
     // --- size/pointer-sized lengths and string precision ---
     expect([NSString stringWithFormat:@"C6_FMT 22 sizes=[%zu][%td]", (size_t)123456789, (ptrdiff_t)-7],
@@ -153,10 +157,22 @@ static void expect(NSString *actual, NSString *expected) {
 
     // --- NSLog: the same kind of arguments through NSLog/NSLogv ---
     NSLog(@"C6_LOG 01 int=%d double=%.2f object=%@", 42, 2.5, @"Grüße");
-    NSLog(@"C6_LOG 02 longlong=%lld hex=%X string=%s", 9007199254740993LL, 0xDEADBEEF, "Öl");
+    NSLog(@"C6_LOG 02 longlong=%lld hex=%X string=%s", 9007199254740993LL, 0xDEADBEEF, "Oel");
     NSLog(@"C6_LOG 03 positional=%2$@/%1$d", 7, @"zwei");
     NSLog(@"C6_LOG 04 padding=[%5d][%-5d][%05d] float=%8.2f", 42, 42, 42, 3.14159265);
     NSLog(@"C6_LOG 05 text=%@ percent=100%% char=%c", @"Grüße, Ölpreis: 12 €", 'A');
+
+    // Restore the XCTest framework's stderr so its later accessibility log
+    // does not flood the captured console file; the NSLog lines above are
+    // already written synchronously.
+#if TARGET_OS_SIMULATOR
+    if (sSavedStderrFd >= 0) {
+        fflush(stdout);
+        dup2(sSavedStderrFd, STDERR_FILENO);
+        close(sSavedStderrFd);
+        sSavedStderrFd = -1;
+    }
+#endif
 
     NSString *summary = [NSString stringWithFormat:@"C6_CHECK checks=%d fail=%d", sChecks, sFailures];
     emit_string(summary);

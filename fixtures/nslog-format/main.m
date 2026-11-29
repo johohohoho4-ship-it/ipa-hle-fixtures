@@ -3,6 +3,8 @@
 #include <stdio.h>
 #include <unistd.h>
 
+int sSavedStderrFd = -1;
+
 int main(int argc, char * argv[]) {
     @autoreleasepool {
 #if TARGET_OS_SIMULATOR
@@ -14,6 +16,7 @@ int main(int argc, char * argv[]) {
         NSString *log = [NSTemporaryDirectory() stringByAppendingPathComponent:@"ipa-hle-console.log"];
         freopen(log.fileSystemRepresentation, "w", stdout);
         setvbuf(stdout, NULL, _IONBF, 0);
+        sSavedStderrFd = dup(STDERR_FILENO);
         dup2(STDOUT_FILENO, STDERR_FILENO);
 #endif
         return UIApplicationMain(argc, argv, nil, NSStringFromClass([AppDelegate class]));
