@@ -54,6 +54,15 @@ struct Measured: ViewModifier {
     }
 }
 
+/// A ViewBuilder tuple: the HLE lays it out as a `group` node, SwiftUI flattens it into the
+/// enclosing stack. (`SwiftUI.Group` itself is a different type and not modelled.)
+@ViewBuilder
+private func guidedPair() -> some View {
+    Color.red.frame(width: 100, height: 12).measured("groupst.a")
+        .alignmentGuide(.leading) { _ in 20 }
+    Color.blue.frame(width: 50, height: 12).measured("groupst.b")
+}
+
 extension View {
     func measured(_ name: String) -> some View {
         modifier(Measured(name: name))
@@ -153,7 +162,7 @@ struct ContentView: View {
                         .alignmentGuide(.leading) { _ in -10 }, alignment: .leading)
                     .row()
 
-                // an HStack passes its child's explicit guide on to the outer stack
+                // an HStack does not pass its child's explicit guide on to the outer stack (measured 28.11.2026)
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(spacing: 10) {
                         Color.red.frame(width: 40, height: 12).measured("nested.a")
@@ -178,6 +187,59 @@ struct ContentView: View {
                         .alignmentGuide(.leading) { d in d[.leading] + 5 }
                     Color.blue.frame(width: 50, height: 12).measured("twice.b")
                 }.measured("twice").row()
+
+                // an HStack's cross axis: its child's vertical guide does not pass on
+                HStack(alignment: .top, spacing: 0) {
+                    HStack(alignment: .top, spacing: 0) {
+                        Color.red.frame(width: 30, height: 20).measured("hcross.a")
+                            .alignmentGuide(.top) { _ in 10 }
+                        Color.blue.frame(width: 30, height: 20).measured("hcross.b")
+                    }.measured("hcross.inner")
+                    Color.green.frame(width: 30, height: 20).measured("hcross.c")
+                }.measured("hcross").row()
+
+                // a VStack's main axis: its child's vertical guide does not pass on
+                HStack(alignment: .top, spacing: 0) {
+                    VStack(alignment: .center, spacing: 0) {
+                        Color.red.frame(width: 20, height: 10).measured("vmain.a")
+                        Color.blue.frame(width: 20, height: 10).measured("vmain.b")
+                            .alignmentGuide(.top) { _ in 5 }
+                    }.measured("vmain.inner")
+                    Color.green.frame(width: 20, height: 20).measured("vmain.c")
+                }.measured("vmain").row()
+
+                // a ZStack's vertical axis: its child's vertical guide does not pass on
+                HStack(alignment: .top, spacing: 0) {
+                    ZStack(alignment: .top) {
+                        Color.red.frame(width: 40, height: 20).measured("zvert.a")
+                            .alignmentGuide(.top) { _ in 10 }
+                        Color.blue.frame(width: 20, height: 20).measured("zvert.b")
+                    }.measured("zvert.inner")
+                    Color.green.frame(width: 20, height: 20).measured("zvert.c")
+                }.measured("zvert").row()
+
+                // a stack with one child does not pass its child's guide on
+                VStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Color.red.frame(width: 50, height: 12).measured("single.a")
+                            .alignmentGuide(.leading) { _ in 10 }
+                    }.measured("single.inner")
+                    Color.green.frame(width: 80, height: 12).measured("single.c")
+                }.measured("single").row()
+
+                // a frame passes its child's guide on with the child's offset
+                VStack(alignment: .leading, spacing: 0) {
+                    Color.red.frame(width: 50, height: 12).measured("fpass.child")
+                        .alignmentGuide(.leading) { _ in 10 }
+                        .frame(width: 100, alignment: .center).measured("fpass.frame")
+                    Color.green.frame(width: 80, height: 12).measured("fpass.c")
+                }.measured("fpass").row()
+
+                // a ViewBuilder group in a stack is flattened into its children's guides
+                VStack(alignment: .leading, spacing: 0) {
+                    guidedPair()
+                    Color.green.frame(width: 80, height: 12).measured("groupst.c")
+                }.measured("groupst").row()
 
                 Text(log.done ? "SWA_DONE" : "running")
                     .accessibilityIdentifier("guides.status")
