@@ -109,7 +109,6 @@ struct HomeHidden: View {
 struct HomeRoot: View {
     @Binding var tab: Int
     @Binding var showHidden: Bool
-    @Binding var customEnabled: Bool
     @State private var reported = false
 
     var body: some View {
@@ -125,10 +124,6 @@ struct HomeRoot: View {
                     showHidden.toggle()
                 }
                 .accessibilityIdentifier("tve.toggle.hidden")
-                Button(customEnabled ? "Custom enabled" : "Enable custom path") {
-                    customEnabled = true
-                }
-                .accessibilityIdentifier("tve.enable.custom")
                 if showHidden {
                     HomeHidden()
                 }
@@ -286,6 +281,32 @@ struct AboutChild: View {
     }
 }
 
+/// The fourth tab stays in the tab bar; its content switches to the custom path stack only after
+/// the explicit enable tap, so a hidden tab keeps a stable tab item.
+struct CustomTab: View {
+    @Binding var customEnabled: Bool
+    @Binding var path: [EdgeRoute]
+
+    var body: some View {
+        if customEnabled {
+            CustomRoot(path: $path)
+                .navigationDestination(for: EdgeRoute.self) { route in
+                    CustomRouteView(route: route, path: $path)
+                }
+        } else {
+            VStack(spacing: 16) {
+                Text("Custom disabled")
+                    .accessibilityIdentifier("tve.custom.disabled")
+                Button("Enable custom path") {
+                    fixtureLog("TVE_ACTION enable")
+                    customEnabled = true
+                }
+                .accessibilityIdentifier("tve.enable.custom")
+            }
+        }
+    }
+}
+
 /// The fourth tab: a custom `Hashable` path whose equality ignores the note.
 struct CustomRoot: View {
     @Binding var path: [EdgeRoute]
@@ -374,7 +395,7 @@ struct ContentView: View {
     var body: some View {
         let tabs = TabView(selection: $tab) {
             NavigationStack {
-                HomeRoot(tab: $tab, showHidden: $showHidden, customEnabled: $customEnabled)
+                HomeRoot(tab: $tab, showHidden: $showHidden)
             }
             .tabItem { Label("Home", systemImage: "house") }
             .tag(0)
@@ -391,21 +412,11 @@ struct ContentView: View {
             }
             .tabItem { Label("About", systemImage: "info.circle") }
             .tag(2)
-            if customEnabled {
-                NavigationStack(path: $customPath) {
-                    CustomRoot(path: $customPath)
-                        .navigationDestination(for: EdgeRoute.self) { route in
-                            CustomRouteView(route: route, path: $customPath)
-                        }
-                }
-                .tabItem { Label("Custom", systemImage: "slider.horizontal.3") }
-                .tag(3)
-            } else {
-                Text("Custom disabled")
-                    .accessibilityIdentifier("tve.custom.disabled")
-                    .tabItem { Label("Custom", systemImage: "slider.horizontal.3") }
-                    .tag(3)
+            NavigationStack {
+                CustomTab(customEnabled: $customEnabled, path: $customPath)
             }
+            .tabItem { Label("Custom", systemImage: "slider.horizontal.3") }
+            .tag(3)
         }
         return tabs
             .onAppear {
