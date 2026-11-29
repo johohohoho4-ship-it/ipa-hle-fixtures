@@ -22,10 +22,16 @@ static void write_line(const char *line) {
 
 __attribute__((noinline)) static void crash_now(void) {
     write_line("CRASH_FIXTURE_SEGV");
-    // A controlled null write: deterministic SIGSEGV on iOS and an unmapped
-    // store in IPA-HLE, without relying on undefined optimiser behaviour.
+    // A real, deterministic access to the unmapped null page.  A plain C null
+    // store is undefined behaviour and Clang may delete it in the Release
+    // build (the first cloud run stayed alive); the store in assembly is not
+    // removable and faults both natively and in IPA-HLE.
+#if defined(__aarch64__)
+    __asm__ volatile("str wzr, [xzr]");
+#else
     volatile int *target = (volatile int *)(uintptr_t)0;
     *target = 1;
+#endif
 }
 
 @interface ViewController ()
