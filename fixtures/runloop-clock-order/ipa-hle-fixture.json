@@ -1,0 +1,7 @@
+{
+  "project": "RunloopClockOrder.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.runloopclockorder",
+  "app_name": "RunloopClockOrder",
+  "minimum_ios": "15.0",
+  "scheme": "RunloopClockOrder"
+}
