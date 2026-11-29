@@ -289,10 +289,12 @@ struct CustomTab: View {
 
     var body: some View {
         if customEnabled {
-            CustomRoot(path: $path)
-                .navigationDestination(for: EdgeRoute.self) { route in
-                    CustomRouteView(route: route, path: $path)
-                }
+            NavigationStack(path: $path) {
+                CustomRoot(path: $path)
+                    .navigationDestination(for: EdgeRoute.self) { route in
+                        CustomRouteView(route: route, path: $path)
+                    }
+            }
         } else {
             VStack(spacing: 16) {
                 Text("Custom disabled")
@@ -402,11 +404,9 @@ struct ContentView: View {
             }
             .tabItem { Label("About", systemImage: "info.circle") }
             .tag(2)
-            NavigationStack {
-                CustomTab(customEnabled: $customEnabled, path: $customPath)
-            }
-            .tabItem { Label("Custom", systemImage: "slider.horizontal.3") }
-            .tag(3)
+            CustomTab(customEnabled: $customEnabled, path: $customPath)
+                .tabItem { Label("Custom", systemImage: "slider.horizontal.3") }
+                .tag(3)
         }
         return tabs
             .onAppear {
