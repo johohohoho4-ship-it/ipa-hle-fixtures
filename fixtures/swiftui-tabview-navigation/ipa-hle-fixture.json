@@ -1,0 +1,7 @@
+{
+  "project": "SwiftUITabNavigation.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftuitabnavigation",
+  "app_name": "SwiftUITabNavigation",
+  "minimum_ios": "17.0",
+  "scheme": "SwiftUITabNavigation"
+}
