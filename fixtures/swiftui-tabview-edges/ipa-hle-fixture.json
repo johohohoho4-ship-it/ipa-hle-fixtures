@@ -1,0 +1,7 @@
+{
+  "project": "SwiftUITabEdges.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftuitabedges",
+  "app_name": "SwiftUITabEdges",
+  "minimum_ios": "17.0",
+  "scheme": "SwiftUITabEdges"
+}
