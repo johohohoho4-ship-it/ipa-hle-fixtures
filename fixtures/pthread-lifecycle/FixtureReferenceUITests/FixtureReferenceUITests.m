@@ -13,5 +13,14 @@
     image.name = @"pthread-lifecycle";
     image.lifetime = XCTAttachmentLifetimeKeepAlways;
     [self addAttachment:image];
+    XCUIElement *exitButton = app.buttons[@"pthreadlifecycle.exit"];
+    XCTAssertTrue(exitButton.exists);
+    [exitButton tap];
+    NSPredicate *stopped = [NSPredicate predicateWithBlock:^BOOL(XCUIApplication *application, NSDictionary *bindings) {
+        (void)bindings;
+        return application.state == XCUIApplicationStateNotRunning;
+    }];
+    XCTestExpectation *didExit = [[XCTNSPredicateExpectation alloc] initWithPredicate:stopped object:app];
+    XCTAssertEqual([XCTWaiter waitForExpectations:@[didExit] timeout:10.0], XCTWaiterResultCompleted);
 }
 @end
