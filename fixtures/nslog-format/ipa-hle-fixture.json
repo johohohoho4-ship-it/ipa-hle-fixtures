@@ -1,0 +1,7 @@
+{
+  "project": "NslogFormat.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.nslogformat",
+  "app_name": "NslogFormat",
+  "minimum_ios": "15.0",
+  "scheme": "NslogFormat"
+}
