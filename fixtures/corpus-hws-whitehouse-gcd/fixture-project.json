@@ -1,0 +1,10 @@
+{
+  "app_name": "WhitehouseGCDCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-whitehouse-gcd",
+  "scheme": "WhitehouseGCDCorpus",
+  "project": "WhitehouseGCDCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": ["AppDelegate.swift", "ViewController.swift", "DetailViewController.swift", "Petition.swift", "Petitions.swift"],
+  "resources": ["Main.storyboard", "LaunchScreen.storyboard", "Assets.xcassets"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

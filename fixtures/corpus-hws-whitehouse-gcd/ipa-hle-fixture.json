@@ -1,0 +1,7 @@
+{
+  "project": "WhitehouseGCDCorpus.xcodeproj",
+  "scheme": "WhitehouseGCDCorpus",
+  "app_name": "WhitehouseGCDCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-whitehouse-gcd",
+  "minimum_ios": "15.0"
+}

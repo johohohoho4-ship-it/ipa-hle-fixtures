@@ -1,0 +1,29 @@
+{
+  "app_name": "SwiftUIKitCorpus",
+  "bundle_id": "org.ipahle.corpus.swiftui-kit",
+  "scheme": "SwiftUIKitCorpus",
+  "project": "SwiftUIKitCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "ButtonModifiers.swift",
+    "ButtonsGroup.swift",
+    "ColorsGroup.swift",
+    "ContentView.swift",
+    "ControlsGroup.swift",
+    "FontsGroup.swift",
+    "GesturesGroup.swift",
+    "GroupView.swift",
+    "HapticsGroup.swift",
+    "ImagesGroup.swift",
+    "IndicatorsGroup.swift",
+    "MapGroup.swift",
+    "SectionView.swift",
+    "ShapesGroup.swift",
+    "SwiftUI_KitApp.swift",
+    "TextGroup.swift"
+  ],
+  "resources": [
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

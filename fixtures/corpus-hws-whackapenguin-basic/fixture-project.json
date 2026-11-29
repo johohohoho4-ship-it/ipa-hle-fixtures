@@ -1,0 +1,13 @@
+{
+  "app_name": "WhackAPenguinBasicCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-whackapenguin-basic",
+  "scheme": "WhackAPenguinBasicCorpus",
+  "project": "WhackAPenguinBasicCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": ["AppDelegate.swift", "GameScene.swift", "GameViewController.swift", "WhackSlot.swift"],
+  "resources": ["Main.storyboard", "LaunchScreen.storyboard", "GameScene.sks", "Assets.xcassets",
+                "gameOver.png", "gameOver@2x.png", "penguinEvil.png", "penguinEvil@2x.png",
+                "penguinGood.png", "penguinGood@2x.png", "whackBackground.png", "whackBackground@2x.png",
+                "whackHole.png", "whackHole@2x.png", "whackMask.png", "whackMask@2x.png"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

@@ -1,0 +1,7 @@
+{
+  "project": "SwiftUIKitCorpus.xcodeproj",
+  "scheme": "SwiftUIKitCorpus",
+  "app_name": "SwiftUIKitCorpus",
+  "bundle_id": "org.ipahle.corpus.swiftui-kit",
+  "minimum_ios": "15.0"
+}
