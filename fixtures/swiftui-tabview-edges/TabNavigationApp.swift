@@ -391,21 +391,21 @@ struct ContentView: View {
             }
             .tabItem { Label("About", systemImage: "info.circle") }
             .tag(2)
-            Group {
-                if customEnabled {
-                    NavigationStack(path: $customPath) {
-                        CustomRoot(path: $customPath)
-                            .navigationDestination(for: EdgeRoute.self) { route in
-                                CustomRouteView(route: route, path: $customPath)
-                            }
-                    }
-                } else {
-                    Text("Custom disabled")
-                        .accessibilityIdentifier("tve.custom.disabled")
+            if customEnabled {
+                NavigationStack(path: $customPath) {
+                    CustomRoot(path: $customPath)
+                        .navigationDestination(for: EdgeRoute.self) { route in
+                            CustomRouteView(route: route, path: $customPath)
+                        }
                 }
+                .tabItem { Label("Custom", systemImage: "slider.horizontal.3") }
+                .tag(3)
+            } else {
+                Text("Custom disabled")
+                    .accessibilityIdentifier("tve.custom.disabled")
+                    .tabItem { Label("Custom", systemImage: "slider.horizontal.3") }
+                    .tag(3)
             }
-            .tabItem { Label("Custom", systemImage: "slider.horizontal.3") }
-            .tag(3)
         }
         return tabs
             .onAppear {
