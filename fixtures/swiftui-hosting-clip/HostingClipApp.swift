@@ -219,10 +219,9 @@ final class ViewController: UIViewController {
         view.addSubview(nestedScrollUIKit)
 
         addChild(nestedUIKit)
-        nestedUIKit.view.frame = CGRect(x: 0, y: 0, width: 361, height: 120)
+        nestedUIKit.view.frame = CGRect(x: 0, y: 0, width: nestedScrollUIKit.bounds.width, height: 120)
         nestedScrollUIKit.addSubview(nestedUIKit.view)
         nestedUIKit.didMove(toParent: self)
-        nestedScrollUIKit.contentSize = CGSize(width: 361, height: 160)
 
         let safe = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
@@ -260,6 +259,11 @@ final class ViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         clipped.view.frame = CGRect(x: 0, y: 0, width: clip.bounds.width, height: 220)
+        // The nested host and its scrolling content follow the scroll view's bounds; a fixed
+        // 361 points (the 393-point iPhone 16) would leave 3 points of sideways scrolling in the
+        // HLE's 390-point profile, which no run measured.
+        nestedUIKit.view.frame = CGRect(x: 0, y: 0, width: nestedScrollUIKit.bounds.width, height: 120)
+        nestedScrollUIKit.contentSize = CGSize(width: nestedScrollUIKit.bounds.width, height: 160)
     }
 
     override func viewDidAppear(_ animated: Bool) {
