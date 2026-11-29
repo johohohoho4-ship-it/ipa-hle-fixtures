@@ -1,0 +1,7 @@
+{
+  "project": "SwiftUIHostingClip.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftuihostingclip",
+  "app_name": "SwiftUIHostingClip",
+  "minimum_ios": "16.0",
+  "scheme": "SwiftUIHostingClip"
+}

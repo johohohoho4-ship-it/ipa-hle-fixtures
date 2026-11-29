@@ -1,0 +1,248 @@
+import SwiftUI
+import UIKit
+import Darwin
+
+/// One `SHC_` line per measured view or action call; the simulator console file
+/// keeps stdout. The revealed buttons are measured by the UI test (XCUIElement
+/// frames), so the app itself needs nothing but SwiftUI and UIKit.
+func fixtureLog(_ line: String) {
+    let text = line + "\n"
+    _ = text.withCString { write(1, $0, strlen($0)) }
+}
+
+/// Collects the global frames of the measured views and prints them sorted once
+/// the first layout pass is over.
+final class FrameLog {
+    static let shared = FrameLog()
+
+    private var frames: [String: CGRect] = [:]
+    private var scheduled = false
+    private let lock = NSLock()
+
+    func record(_ name: String, _ frame: CGRect) {
+        lock.lock()
+        frames[name] = frame
+        let first = !scheduled
+        if first { scheduled = true }
+        lock.unlock()
+        if first {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.flush() }
+        }
+    }
+
+    private func text(_ frame: CGRect) -> String {
+        String(format: "%.2f,%.2f,%.2f,%.2f", frame.minX, frame.minY, frame.width, frame.height)
+    }
+
+    private func flush() {
+        lock.lock()
+        let snapshot = frames
+        lock.unlock()
+        for name in snapshot.keys.sorted() {
+            fixtureLog("SHC_\(name)=\(text(snapshot[name]!))")
+        }
+        fixtureLog("SHC_DONE")
+        Actions.shared.ready()
+    }
+}
+
+/// The swipe actions' calls, numbered; the status shows the last one.
+final class Actions: ObservableObject {
+    static let shared = Actions()
+    @Published private(set) var status = "running"
+    private var count = 0
+
+    func ready() {
+        status = "ready"
+    }
+
+    func run(_ name: String) {
+        count += 1
+        fixtureLog("SHC_ACTION\(count)=\(name)")
+        status = "action \(count)"
+    }
+}
+
+struct Measured: ViewModifier {
+    let name: String
+
+    func body(content: Content) -> some View {
+        content.background(GeometryReader { proxy in
+            Color.clear.onAppear {
+                FrameLog.shared.record(name, proxy.frame(in: .global))
+            }
+        })
+    }
+}
+
+extension View {
+    func measured(_ name: String) -> some View {
+        modifier(Measured(name: name))
+    }
+}
+
+/// A plain List with the measured swipe actions, as in the swipe fixture.
+struct Rows: View {
+    let prefix: String
+    @ObservedObject private var actions = Actions.shared
+
+    var body: some View {
+        List {
+            ForEach(0..<4, id: \.self) { index in
+                Text("\(prefix) \(index)")
+                    .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+                    .measured("\(prefix.lowercased()).row.\(index)")
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button(role: .destructive) { actions.run("delete.\(prefix.lowercased()).\(index)") } label: { Text("Delete") }
+                        Button { actions.run("flag.\(prefix.lowercased()).\(index)") } label: { Text("Flag") }
+                    }
+            }
+        }
+        .listStyle(.plain)
+        .measured("\(prefix.lowercased()).list")
+    }
+}
+
+/// The hosted controller's root: the status line and the List below it.
+struct HostedRoot: View {
+    @ObservedObject private var actions = Actions.shared
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(actions.status)
+                .accessibilityIdentifier("shc.status")
+            Rows(prefix: "Hosted")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(Color.white)
+    }
+}
+
+/// The clipped controller's root: only the List, which is taller than its clip.
+struct ClipRoot: View {
+    var body: some View {
+        Rows(prefix: "Clip")
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(Color.white)
+    }
+}
+
+final class ViewController: UIViewController {
+    private let hosted = UIHostingController(rootView: HostedRoot())
+    private let clipped = UIHostingController(rootView: ClipRoot())
+    private let clip = UIView()
+    private let beside = UIButton(type: .system)
+    private let below = UIButton(type: .system)
+    private var besideTaps = 0
+    private var belowTaps = 0
+    private var didRun = false
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .white
+
+        addChild(hosted)
+        hosted.view.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(hosted.view)
+        hosted.didMove(toParent: self)
+
+        beside.setTitle("UIKit beside", for: .normal)
+        beside.accessibilityIdentifier = "shc.uikit.beside"
+        beside.addTarget(self, action: #selector(tapBeside), for: .touchUpInside)
+        beside.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(beside)
+
+        clip.backgroundColor = .white
+        clip.clipsToBounds = true
+        clip.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(clip)
+
+        addChild(clipped)
+        clipped.view.frame = CGRect(x: 0, y: 0, width: 361, height: 220)
+        clip.addSubview(clipped.view)
+        clipped.didMove(toParent: self)
+
+        below.setTitle("UIKit below", for: .normal)
+        below.accessibilityIdentifier = "shc.uikit.below"
+        below.addTarget(self, action: #selector(tapBelow), for: .touchUpInside)
+        below.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(below)
+
+        let safe = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            hosted.view.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
+            hosted.view.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
+            hosted.view.topAnchor.constraint(equalTo: safe.topAnchor, constant: 60),
+            hosted.view.heightAnchor.constraint(equalToConstant: 280),
+            beside.leadingAnchor.constraint(equalTo: hosted.view.leadingAnchor),
+            beside.topAnchor.constraint(equalTo: hosted.view.bottomAnchor, constant: 16),
+            beside.widthAnchor.constraint(equalToConstant: 180),
+            beside.heightAnchor.constraint(equalToConstant: 44),
+            clip.leadingAnchor.constraint(equalTo: hosted.view.leadingAnchor),
+            clip.trailingAnchor.constraint(equalTo: hosted.view.trailingAnchor),
+            clip.topAnchor.constraint(equalTo: beside.bottomAnchor, constant: 16),
+            clip.heightAnchor.constraint(equalToConstant: 120),
+            below.leadingAnchor.constraint(equalTo: hosted.view.leadingAnchor),
+            below.topAnchor.constraint(equalTo: clip.bottomAnchor, constant: 2),
+            below.widthAnchor.constraint(equalToConstant: 180),
+            below.heightAnchor.constraint(equalToConstant: 44),
+        ])
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        clipped.view.frame = CGRect(x: 0, y: 0, width: clip.bounds.width, height: 220)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard !didRun else { return }
+        didRun = true
+        view.layoutIfNeeded()
+        shcLine("SHC_LAYOUT hosted=\(frameText(hosted.view)) beside=\(frameText(beside))")
+        shcLine("SHC_LAYOUT clip=\(frameText(clip)) clipped=\(frameText(clipped.view)) below=\(frameText(below))")
+    }
+
+    private func shcLine(_ text: String) {
+        fixtureLog(text)
+    }
+
+    private func frameText(_ view: UIView) -> String {
+        let frame = view.convert(view.bounds, to: nil)
+        return String(format: "%.2f,%.2f,%.2f,%.2f",
+                      Double(frame.origin.x), Double(frame.origin.y),
+                      Double(frame.size.width), Double(frame.size.height))
+    }
+
+    @objc private func tapBeside() {
+        besideTaps += 1
+        beside.setTitle("UIKit beside \(besideTaps)", for: .normal)
+        shcLine("SHC_UIKIT1=beside.\(besideTaps)")
+    }
+
+    @objc private func tapBelow() {
+        belowTaps += 1
+        below.setTitle("UIKit below \(belowTaps)", for: .normal)
+        shcLine("SHC_UIKIT2=below.\(belowTaps)")
+    }
+}
+
+@main
+final class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+#if targetEnvironment(simulator)
+        let log = NSTemporaryDirectory() + "ipa-hle-console.log"
+        log.withCString { _ = freopen($0, "w", stdout) }
+        setvbuf(stdout, nil, _IONBF, 0)
+#endif
+        fixtureLog("SHC_START")
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = ViewController()
+        window.makeKeyAndVisible()
+        self.window = window
+        return true
+    }
+}
