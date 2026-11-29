@@ -1,8 +1,8 @@
 #import "ViewController.h"
 
 #import <CoreFoundation/CoreFoundation.h>
+#import <QuartzCore/QuartzCore.h>
 #import <dispatch/dispatch.h>
-#import <mach/mach_time.h>
 #import <stdint.h>
 #import <stdio.h>
 #import <string.h>
@@ -24,13 +24,14 @@ enum {
     MARK_WALL_2 = 0x42,    // 'B'
 };
 
-static uint64_t sStartMach;
+static double sStartMedia;
 static CFAbsoluteTime sStartWall;
 static int sOrder[16];
 static double sWhenMs[16];
 static int sOrderCount;
 static int sCFRFired;
 static int sNTimerTicks;
+static int sNTimerInvalidated;
 static int sFinished;
 static NSTimer *sNSTimer;
 static __unsafe_unretained UILabel *sStatusLabel;
@@ -50,13 +51,9 @@ static void write_line(const char *line) {
 }
 
 static double elapsed_ms(void) {
-    static mach_timebase_info_data_t timebase;
-    if (timebase.denom == 0) {
-        mach_timebase_info(&timebase);
-    }
-    uint64_t now = mach_absolute_time();
-    double nanoseconds = (double)(now - sStartMach) * (double)timebase.numer / (double)timebase.denom;
-    return nanoseconds / 1e6;
+    // CACurrentMediaTime is the mach clock in seconds; it avoids the
+    // libSystem wrapper mach_timebase_info, whose strict HLE path stops named.
+    return (CACurrentMediaTime() - sStartMedia) * 1000.0;
 }
 
 static void record_marker(int marker) {
@@ -101,11 +98,21 @@ static void set_status(NSString *text) {
     }
 }
 
+static void build_sequence(char *sequence, size_t capacity) {
+    sequence[0] = '\0';
+    for (int index = 0; index < sOrderCount; index += 1) {
+        if (index > 0) {
+            strncat(sequence, ",", capacity - strlen(sequence) - 1);
+        }
+        strncat(sequence, name_of(sOrder[index]), capacity - strlen(sequence) - 1);
+    }
+}
+
 static void finish_if_complete(void) {
     if (sFinished) {
         return;
     }
-    if (!sCFRFired || sNTimerTicks != 4) {
+    if (!sCFRFired || sNTimerTicks != 4 || !sNTimerInvalidated) {
         return;
     }
     if (index_of(MARK_WALL_1) < 0 || index_of(MARK_MACH_1) < 0 ||
@@ -116,24 +123,22 @@ static void finish_if_complete(void) {
 
     int wallFirst = cycle_ok(MARK_WALL_1, MARK_MACH_1);
     int machFirst = cycle_ok(MARK_MACH_2, MARK_WALL_2);
-    int runloopOk = sCFRFired == 1 && sNTimerTicks == 4 && !sNSTimer.isValid;
+    int runloopOk = sCFRFired == 1 && sNTimerTicks == 4 && sNTimerInvalidated;
     int wallGapMs = (int)(sWhenMs[index_of(MARK_MACH_1)] - sWhenMs[index_of(MARK_WALL_1)] + 0.5);
     int machGapMs = (int)(sWhenMs[index_of(MARK_WALL_2)] - sWhenMs[index_of(MARK_MACH_2)] + 0.5);
 
-    char sequence[256] = "";
-    for (int index = 0; index < sOrderCount; index += 1) {
-        if (index > 0) {
-            strncat(sequence, ",", sizeof(sequence) - strlen(sequence) - 1);
-        }
-        strncat(sequence, name_of(sOrder[index]), sizeof(sequence) - strlen(sequence) - 1);
-    }
+    char sequence[256];
+    build_sequence(sequence, sizeof(sequence));
 
     char line[512];
-    snprintf(line, sizeof(line), "C4_MIX cycle=wall_then_mach order=wall,mach ok=%d", wallFirst);
+    snprintf(line, sizeof(line), "C4_MIX cycle=wall_then_mach order=%s,%s ok=%d",
+             name_of(MARK_WALL_1), name_of(MARK_MACH_1), wallFirst);
     write_line(line);
-    snprintf(line, sizeof(line), "C4_MIX cycle=mach_then_wall order=mach,wall ok=%d", machFirst);
+    snprintf(line, sizeof(line), "C4_MIX cycle=mach_then_wall order=%s,%s ok=%d",
+             name_of(MARK_MACH_2), name_of(MARK_WALL_2), machFirst);
     write_line(line);
-    snprintf(line, sizeof(line), "C4_RUNLOOP cfr=1 nstimer=4 invalidated=1 ok=%d", runloopOk);
+    snprintf(line, sizeof(line), "C4_RUNLOOP cfr=%d nstimer=%d invalidated=%d ok=%d",
+             sCFRFired, sNTimerTicks, sNTimerInvalidated, runloopOk);
     write_line(line);
     snprintf(line, sizeof(line), "C4_SEQUENCE %s", sequence);
     write_line(line);
@@ -141,6 +146,22 @@ static void finish_if_complete(void) {
     write_line(line);
     write_line(wallFirst && machFirst && runloopOk ? "C4_MIX_OK" : "C4_MIX_FAIL");
     set_status(wallFirst && machFirst && runloopOk ? @"C4_MIX_OK" : @"C4_MIX_FAIL");
+}
+
+static void watchdog_fired(void *context) {
+    (void)context;
+    if (sFinished) {
+        return;
+    }
+    sFinished = 1;
+    char sequence[256];
+    build_sequence(sequence, sizeof(sequence));
+    char line[512];
+    snprintf(line, sizeof(line), "C4_WATCHDOG cfr=%d nstimer=%d invalidated=%d sequence=%s",
+             sCFRFired, sNTimerTicks, sNTimerInvalidated, sequence);
+    write_line(line);
+    write_line("C4_MIX_FAIL");
+    set_status(@"C4_MIX_FAIL");
 }
 
 static void dispatch_fired(void *context) {
@@ -194,7 +215,7 @@ static void dispatch_fired(void *context) {
 }
 
 - (void)runMeasurement {
-    sStartMach = mach_absolute_time();
+    sStartMedia = CACurrentMediaTime();
     sStartWall = CFAbsoluteTimeGetCurrent();
 
     CFRunLoopTimerRef cfrTimer = CFRunLoopTimerCreateWithHandler(
@@ -223,14 +244,18 @@ static void dispatch_fired(void *context) {
                      (void *)(intptr_t)MARK_MACH_2, dispatch_fired);
     dispatch_after_f(dispatch_walltime(NULL, 2700ULL * 1000 * 1000), mainQueue,
                      (void *)(intptr_t)MARK_WALL_2, dispatch_fired);
+    // A dropped deadline must print a named failure instead of leaving the app silent.
+    dispatch_after_f(dispatch_time(DISPATCH_TIME_NOW, 4000ULL * 1000 * 1000), mainQueue,
+                     NULL, watchdog_fired);
 }
 
 - (void)nstimerTick:(NSTimer *)timer {
     sNTimerTicks += 1;
     record_marker(MARK_NSTIMER);
     if (sNTimerTicks >= 4) {
+        BOOL wasValid = timer.isValid;
         [timer invalidate];
-        sNSTimer = nil;
+        sNTimerInvalidated = wasValid && !timer.isValid;
     }
     finish_if_complete();
 }
