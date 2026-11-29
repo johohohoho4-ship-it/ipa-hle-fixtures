@@ -12,13 +12,13 @@ final class FixtureReferenceUITests: XCTestCase {
     /// 1. swipe ``Hosted 0``, tap the revealed ``Delete`` → action
     ///    ``delete.hosted.0``;
     /// 2. swipe ``Hosted 1``, then tap the UIKit button beside the controller's
-    ///    view while the row is open. The row is outside the hosted view's
-    ///    bounds; the UIKit button's title shows whether the tap reached it and
-    ///    the test records whether the row's buttons survive;
+    ///    view (the row stays inside the view; the button is outside it) while
+    ///    the row is open. The UIKit button's title shows whether the tap
+    ///    reached it and the test records whether the row's buttons survive;
     /// 3. swipe the partly clipped ``Clip 2`` (its row is 32 of 44 points
-    ///    visible), tap the hidden lower band of its ``Delete`` button (over the
-    ///    UIKit button below the clip) and then, if the row is still open, the
-    ///    visible part of ``Delete`` → action ``delete.clip.2``.
+    ///    visible), tap the hidden lower band of its ``Delete`` button (below
+    ///    the clip, over the UIKit button below it) and then, if the row is
+    ///    still open, the visible part of ``Delete`` → action ``delete.clip.2``.
     ///
     /// Every frame and every state goes into the text attachment
     /// ``swiftui-hosting-clip-frames``; each step gets a screenshot.
@@ -46,7 +46,8 @@ final class FixtureReferenceUITests: XCTestCase {
         shot(app, "swiftui-hosting-clip-hosted-reveal")
         app.buttons["Delete"].tap()
         wait(for: status, "action 1")
-        waitGone(app.buttons["Delete"])        Thread.sleep(forTimeInterval: 1.0)
+        waitGone(app.buttons["Delete"])
+        Thread.sleep(forTimeInterval: 1.0)
         lines.append("SHC_UI_1_after_row=\(text(hosted0.frame))")
         lines.append("SHC_UI_1_status=\(status.label)")
 
@@ -88,8 +89,10 @@ final class FixtureReferenceUITests: XCTestCase {
         lines.append("SHC_UI_3_button.Flag=\(text(app.buttons["Flag"].frame))")
         shot(app, "swiftui-hosting-clip-clipped-reveal")
         let below = app.buttons["shc.uikit.below"]
+        XCTAssertTrue(below.waitForExistence(timeout: 10), "The UIKit button below must exist")
+        XCTAssertGreaterThan(delete.maxY, below.frame.minY, "Delete must reach below the clip")
         // The lower band of Delete lies below the clip, over the UIKit button.
-        tapPoint(app, x: below.frame.midX, y: below.frame.minY + 5)
+        tapPoint(app, x: delete.midX, y: below.frame.minY + 5)
         Thread.sleep(forTimeInterval: 1.0)
         lines.append("SHC_UI_3_below_label=\(below.label)")
         lines.append("SHC_UI_3_buttons_after_hidden=\(app.buttons["Delete"].exists ? "open" : "closed")")
@@ -101,19 +104,20 @@ final class FixtureReferenceUITests: XCTestCase {
             drag(app, clip2, from: 0.85, to: 0.35)
             XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 10), "Delete must be revealed")
             Thread.sleep(forTimeInterval: 1.0)
-            lines.append("SHC_UI_3_button.Delete=\(text(app.buttons["Delete"].frame))")
             let again = app.buttons["Delete"].frame
+            lines.append("SHC_UI_3_reswipe_button.Delete=\(text(again))")
             tapPoint(app, x: again.midX, y: again.minY + 10)
         }
         waitGone(app.buttons["Delete"])
         Thread.sleep(forTimeInterval: 1.0)
+        XCTAssertNotEqual(status.label, "ready", "The clip row's visible Delete must run its action")
         lines.append("SHC_UI_3_after_row=\(text(clip2.frame))")
         lines.append("SHC_UI_3_final_status=\(status.label)")
         shot(app, "swiftui-hosting-clip-final")
 
-        let text = lines.joined(separator: "\n") + "\n"
-        print(text)
-        let frames = XCTAttachment(string: text)
+        let report = lines.joined(separator: "\n") + "\n"
+        print(report)
+        let frames = XCTAttachment(string: report)
         frames.name = "swiftui-hosting-clip-frames"
         frames.lifetime = .keepAlways
         add(frames)
@@ -136,7 +140,7 @@ final class FixtureReferenceUITests: XCTestCase {
     }
 
     private func waitGone(_ element: XCUIElement) {
-        expectation(for: NSPredicate(format: "exists == false || hittable == false"), evaluatedWith: element)
+        expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: element)
         waitForExpectations(timeout: 20)
     }
 

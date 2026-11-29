@@ -84,7 +84,7 @@ extension View {
 /// A plain List with the measured swipe actions, as in the swipe fixture.
 struct Rows: View {
     let prefix: String
-    @ObservedObject private var actions = Actions.shared
+    @ObservedObject var actions = Actions.shared
 
     var body: some View {
         List {
@@ -105,7 +105,7 @@ struct Rows: View {
 
 /// The hosted controller's root: the status line and the List below it.
 struct HostedRoot: View {
-    @ObservedObject private var actions = Actions.shared
+    @ObservedObject var actions = Actions.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -183,8 +183,8 @@ final class ViewController: UIViewController {
             clip.topAnchor.constraint(equalTo: beside.bottomAnchor, constant: 16),
             clip.heightAnchor.constraint(equalToConstant: 120),
             below.leadingAnchor.constraint(equalTo: hosted.view.leadingAnchor),
+            below.trailingAnchor.constraint(equalTo: clip.trailingAnchor),
             below.topAnchor.constraint(equalTo: clip.bottomAnchor, constant: 2),
-            below.widthAnchor.constraint(equalToConstant: 180),
             below.heightAnchor.constraint(equalToConstant: 44),
         ])
     }
