@@ -98,13 +98,23 @@ static void set_status(NSString *text) {
     }
 }
 
+static void append_text(char *destination, size_t capacity, const char *text) {
+    size_t used = strlen(destination);
+    while (*text != '\0' && used + 1 < capacity) {
+        destination[used] = *text;
+        used += 1;
+        text += 1;
+    }
+    destination[used] = '\0';
+}
+
 static void build_sequence(char *sequence, size_t capacity) {
     sequence[0] = '\0';
     for (int index = 0; index < sOrderCount; index += 1) {
         if (index > 0) {
-            strncat(sequence, ",", capacity - strlen(sequence) - 1);
+            append_text(sequence, capacity, ",");
         }
-        strncat(sequence, name_of(sOrder[index]), capacity - strlen(sequence) - 1);
+        append_text(sequence, capacity, name_of(sOrder[index]));
     }
 }
 

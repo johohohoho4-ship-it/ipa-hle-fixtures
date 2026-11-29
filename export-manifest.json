@@ -3463,7 +3463,7 @@
     "fixtures/runloop-clock-order/RunloopClockOrder.xcodeproj/project.pbxproj": "8d02b39c83a82f58b7e959630d77a75e58b6b7b06eaa1a0d2da0040b9f2b0022",
     "fixtures/runloop-clock-order/RunloopClockOrder.xcodeproj/xcshareddata/xcschemes/RunloopClockOrder.xcscheme": "4c0e4ebd2f81d3334a3538a07e425100cc80e0d448092013fa560d3b738e2b38",
     "fixtures/runloop-clock-order/ViewController.h": "fd8483f5e9de1375b677a2a8ef7e0a37d9f79885266677ceb6735dac7e126744",
-    "fixtures/runloop-clock-order/ViewController.m": "168e61b1aedbba07bc61e61a49e4b9a394ff6b3a23953e203102cf1f1ce828df",
+    "fixtures/runloop-clock-order/ViewController.m": "cef986580a4cdf39f0f4723b27a113da2614b5b254cfa79ae9e76f3cec35992d",
     "fixtures/runloop-clock-order/ipa-hle-fixture.json": "bcc512cf8b647a2342166a8a0a26a135f864776d3f53a42a2476a28d2bdab22a",
     "fixtures/runloop-clock-order/main.m": "e0aee4dc85a552fdd461ebf461bf548c972d1a3d126f57c380100b05906efc4a",
     "fixtures/scene-geometry/AppDelegate.swift": "71ac54545cc167a82a06d28cdfda73aa381115f6279bab7278275cb2bb98077e",
