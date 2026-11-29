@@ -330,18 +330,31 @@ struct CustomRoot: View {
 /// A pushed custom path element, logging the note so byte equality and value equality differ.
 struct CustomRouteView: View {
     let route: EdgeRoute
+    @Binding var path: [EdgeRoute]
     @State private var reported = false
 
     var body: some View {
         GeometryReader { geo in
-            Text("Route \(route.id)")
-                .accessibilityIdentifier("tve.route.\(route.id)")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .onAppear {
-                    guard !reported else { return }
-                    reported = true
-                    fixtureLog(geometryLine("route.\(route.id)", geo))
+            VStack(spacing: 16) {
+                Text("Route \(route.id)")
+                    .accessibilityIdentifier("tve.route.\(route.id)")
+                Button("Append equal") {
+                    fixtureLog("TVE_ACTION append count=\(path.count)")
+                    path.append(EdgeRoute(id: 1, note: "B"))
                 }
+                .accessibilityIdentifier("tve.append.equal")
+                Button("Replace equal") {
+                    fixtureLog("TVE_ACTION replace count=\(path.count)")
+                    path = [EdgeRoute(id: 1, note: "B")]
+                }
+                .accessibilityIdentifier("tve.replace.equal")
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onAppear {
+                guard !reported else { return }
+                reported = true
+                fixtureLog(geometryLine("route.\(route.id)", geo))
+            }
         }
         .navigationTitle("Route \(route.id)")
         .navigationBarTitleDisplayMode(.inline)
@@ -383,7 +396,7 @@ struct ContentView: View {
                     NavigationStack(path: $customPath) {
                         CustomRoot(path: $customPath)
                             .navigationDestination(for: EdgeRoute.self) { route in
-                                CustomRouteView(route: route)
+                                CustomRouteView(route: route, path: $customPath)
                             }
                     }
                 } else {

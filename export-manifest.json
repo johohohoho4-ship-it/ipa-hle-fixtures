@@ -3896,7 +3896,7 @@
     "fixtures/swiftui-tabview-edges/Info.plist": "dd9bf9471d189d555b255801f100542028fbb88443aa5950a9388182a6caa5b6",
     "fixtures/swiftui-tabview-edges/SwiftUITabEdges.xcodeproj/project.pbxproj": "3f14f25b697c6898a86840c6fa8b02300fad8749839ba9474a7dd05736dd9643",
     "fixtures/swiftui-tabview-edges/SwiftUITabEdges.xcodeproj/xcshareddata/xcschemes/SwiftUITabEdges.xcscheme": "a5e4d0355fb35b6adc298be987d50eb6dd04e6e76dcfac9e6d4f28b4c83b3832",
-    "fixtures/swiftui-tabview-edges/TabNavigationApp.swift": "31897baea3f08288c2f2efc157e8b9edc453a3eacc9fa67650d586624f830639",
+    "fixtures/swiftui-tabview-edges/TabNavigationApp.swift": "ef665be7b105be89008579fc438e3efd608750d035c4946ad1279e59ee17960a",
     "fixtures/swiftui-tabview-edges/ipa-hle-fixture.json": "3893116b7b0b46293b033ddcd902370c892e0967059a37f3afe0db4a8cc54f43",
     "fixtures/swiftui-tabview-navigation/FixtureReferenceUITests/FixtureReferenceUITests.swift": "6b7966a92264266015fe16247e59bc9cffa102a41dd31468bc9d654efea0e949",
     "fixtures/swiftui-tabview-navigation/Info.plist": "352bcb8596c674b87b1f47603d076b4ebad5c6b513f68eadd126b0c96d30b919",
