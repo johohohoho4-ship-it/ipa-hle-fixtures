@@ -1,0 +1,7 @@
+{
+  "project": "CrashOnAction.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.crash-on-action",
+  "app_name": "CrashOnAction",
+  "minimum_ios": "15.0",
+  "scheme": "CrashOnAction"
+}
