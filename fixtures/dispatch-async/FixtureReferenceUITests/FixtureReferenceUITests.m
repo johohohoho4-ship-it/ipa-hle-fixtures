@@ -10,7 +10,7 @@
     self.continueAfterFailure = NO;
 }
 
-- (void)testDispatchQueuesTimersGroupsAndOnce {
+- (void)testDispatchQueuesTimersGroupsOnceAndBlockLifetime {
     XCUIApplication *app = [[XCUIApplication alloc] init];
     [app launch];
 
@@ -25,7 +25,7 @@
     XCTAssertEqualObjects(status.label, @"DISPATCH_OK");
 
     XCTAttachment *screenshot = [XCTAttachment attachmentWithScreenshot:[app screenshot]];
-    screenshot.name = @"dispatch-async-all-primitives-passed";
+    screenshot.name = @"dispatch-async-all-primitives-and-block-lifetime-passed";
     screenshot.lifetime = XCTAttachmentLifetimeKeepAlways;
     [self addAttachment:screenshot];
 }

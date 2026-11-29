@@ -21,6 +21,13 @@ static dispatch_once_t sOnceToken;
 static _Atomic int sOnceRuns;
 static _Atomic int sOnceValue;
 static _Atomic int sOnceObservers;
+static _Atomic int sProbeDeallocs;
+
+#if __has_feature(objc_arc)
+#define DISPATCH_DROP(object) ((object) = nil)
+#else
+#define DISPATCH_DROP(object) [(object) release]
+#endif
 
 static void write_line(const char *line) {
     size_t remaining = strlen(line);
@@ -51,6 +58,111 @@ static void *once_worker(void *unused) {
         atomic_fetch_add(&sOnceObservers, 1);
     }
     return NULL;
+}
+
+/** Only its deallocation is observed: a copied block must keep it alive. */
+@interface DispatchLifetimeProbe : NSObject
+@property (nonatomic, assign) int tag;
+@end
+
+@implementation DispatchLifetimeProbe
+
+- (void)dealloc {
+    atomic_fetch_add(&sProbeDeallocs, 1);
+#if !__has_feature(objc_arc)
+    [super dealloc];
+#endif
+}
+
+@end
+
+typedef int (^DispatchCounterBlock)(void);
+
+/** Returns a heap copy of a block whose stack frame is gone when it runs. */
+static DispatchCounterBlock copy_counter_block(int base) {
+    __block int calls = 0;
+    int seed = base + 5;
+    DispatchCounterBlock block = ^{
+        calls += 1;
+        return seed * 10 + calls;
+    };
+    return Block_copy(block);
+}
+
+static BOOL run_block_lifetime_scenario(dispatch_queue_t serial) {
+    BOOL passed = YES;
+
+    DispatchCounterBlock counter = copy_counter_block(2);
+    int first = counter();
+    int second = counter();
+    Block_release(counter);
+    BOOL copyScope = first == 71 && second == 72;
+    write_line(copyScope ? "BLOCK_COPY_SCOPE: OK" : "BLOCK_COPY_SCOPE: FAIL");
+    passed = passed && copyScope;
+
+    __block int shared = 1;
+    dispatch_group_t byrefGroup = dispatch_group_create();
+    for (int index = 0; index < 2; index++) {
+        dispatch_group_async(byrefGroup, serial, ^{
+            shared += 1;
+        });
+    }
+    BOOL byrefFinished = dispatch_group_wait(
+        byrefGroup, dispatch_time(DISPATCH_TIME_NOW, 5LL * 1000 * 1000 * 1000)
+    ) == 0;
+    BOOL byrefShared = byrefFinished && shared == 3;
+    write_line(byrefShared ? "BLOCK_BYREF_SHARED: OK" : "BLOCK_BYREF_SHARED: FAIL");
+    passed = passed && byrefShared;
+
+    atomic_store(&sProbeDeallocs, 0);
+    DispatchLifetimeProbe *probe = [[DispatchLifetimeProbe alloc] init];
+    probe.tag = 42;
+    int (^captureBlock)(void) = ^{
+        return probe.tag;
+    };
+    int (^captureCopy)(void) = Block_copy(captureBlock);
+    DISPATCH_DROP(probe);
+    BOOL heldWhileCopied = atomic_load(&sProbeDeallocs) == 0;
+    int copiedTag = captureCopy();
+    Block_release(captureCopy);
+    BOOL releasedWithCopy = atomic_load(&sProbeDeallocs) == 1;
+    BOOL captureOwnership = heldWhileCopied && copiedTag == 42 && releasedWithCopy;
+    write_line(captureOwnership ? "BLOCK_CAPTURE_OWNERSHIP: OK" : "BLOCK_CAPTURE_OWNERSHIP: FAIL");
+    passed = passed && captureOwnership;
+
+    int identityBase = 1;
+    int (^stackBlock)(void) = ^{
+        return identityBase;
+    };
+    int (^firstCopy)(void) = Block_copy(stackBlock);
+    int (^secondCopy)(void) = Block_copy(firstCopy);
+    BOOL sameCopy = firstCopy == secondCopy;
+    Block_release(secondCopy);
+    Block_release(firstCopy);
+    write_line(sameCopy ? "BLOCK_COPY_IDENTITY: OK" : "BLOCK_COPY_IDENTITY: FAIL");
+    passed = passed && sameCopy;
+
+    atomic_store(&sProbeDeallocs, 0);
+    DispatchLifetimeProbe *queuedProbe = [[DispatchLifetimeProbe alloc] init];
+    queuedProbe.tag = 7;
+    __block int seenTag = -1;
+    dispatch_group_t lifetimeGroup = dispatch_group_create();
+    dispatch_group_async(lifetimeGroup, serial, ^{
+        seenTag = queuedProbe.tag;
+    });
+    DISPATCH_DROP(queuedProbe);
+    BOOL heldByWorkItem = atomic_load(&sProbeDeallocs) == 0;
+    BOOL lifetimeFinished = dispatch_group_wait(
+        lifetimeGroup, dispatch_time(DISPATCH_TIME_NOW, 5LL * 1000 * 1000 * 1000)
+    ) == 0;
+    dispatch_sync(serial, ^{
+    });
+    BOOL releasedAfterRun = atomic_load(&sProbeDeallocs) == 1;
+    BOOL asyncRelease = heldByWorkItem && lifetimeFinished && seenTag == 7 && releasedAfterRun;
+    write_line(asyncRelease ? "BLOCK_ASYNC_RELEASE: OK" : "BLOCK_ASYNC_RELEASE: FAIL");
+    passed = passed && asyncRelease;
+
+    return passed;
 }
 
 static BOOL run_dispatch_scenario(void) {
@@ -159,6 +271,8 @@ static BOOL run_dispatch_scenario(void) {
     BOOL afterFired = wait_for_signal(afterSignal) && atomic_load(&sAfterFired) == 1;
     write_line(afterFired ? "dispatch_after: OK" : "dispatch_after: FAIL");
     passed = passed && afterFired;
+
+    passed = run_block_lifetime_scenario(serial) && passed;
 
     dispatch_semaphore_t timerSignal = dispatch_semaphore_create(0);
     atomic_store(&sTimerFired, 0);
