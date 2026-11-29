@@ -27,7 +27,7 @@ __attribute__((noinline)) static void crash_now(void) {
     // build (the first cloud run stayed alive); the store in assembly is not
     // removable and faults both natively and in IPA-HLE.
 #if defined(__aarch64__)
-    __asm__ volatile("str wzr, [xzr]");
+    __asm__ volatile("mov x9, #0\n\tstr wzr, [x9]" ::: "x9");
 #else
     volatile int *target = (volatile int *)(uintptr_t)0;
     *target = 1;

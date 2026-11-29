@@ -3234,7 +3234,7 @@
     "fixtures/crash-on-action/FixtureReferenceUITests/FixtureReferenceUITests.m": "fe71da1e6786e4a3725eb49f8134a216e5d5e1500bc7e6d9816333a66fa3072d",
     "fixtures/crash-on-action/Info.plist": "945309f9b3cece2c22cfc328571ce681eb2bfe0fac7d560c41cafbecf1089bfe",
     "fixtures/crash-on-action/ViewController.h": "d29c64fb13f130bbfc3af396f12e9308d874eabc0a1bec2e9b7ec156b1d5081d",
-    "fixtures/crash-on-action/ViewController.m": "b6ce24f8621f50755e88ebd410553223d1cca09b04ebd22684bdf6f65a499b48",
+    "fixtures/crash-on-action/ViewController.m": "543d9effbacd3f3f5536b9b9e2cbc8fb58ebf7eeddad99569b64c9c90335842e",
     "fixtures/crash-on-action/ipa-hle-fixture.json": "26a9b907e7b46f6338d83b352ccc86a7d0c85026ad7b7cf7281ca82f69d18204",
     "fixtures/crash-on-action/main.m": "b632f90f9d6484e300067931e6bf3a55de607e7021c0fc34fee48425c69310f7",
     "fixtures/dispatch-async/AppDelegate.h": "1ebacce07b7c240555dc01e5835784e4bf43a010e539cccb281481f17f0b6be8",
