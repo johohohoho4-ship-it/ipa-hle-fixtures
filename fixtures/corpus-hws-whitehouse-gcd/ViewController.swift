@@ -10,17 +10,20 @@ import UIKit
 
 class ViewController: UITableViewController {
 	var petitions = [Petition]()
+	private var tabTag = 0
 
 	override func viewDidLoad() {
 		super.viewDidLoad()
 
+		// UIKit is main-thread only: read the tab tag before the background fetch starts.
+		tabTag = navigationController?.tabBarItem.tag ?? 0
 		performSelector(inBackground: #selector(fetchJSON), with: nil)
 	}
 
     @objc func fetchJSON() {
         let urlString: String
 
-        if navigationController?.tabBarItem.tag == 0 {
+        if tabTag == 0 {
             urlString = "https://api.whitehouse.gov/v1/petitions.json?limit=100"
         } else {
             urlString = "https://api.whitehouse.gov/v1/petitions.json?signatureCountFloor=10000&limit=100"
@@ -28,7 +31,8 @@ class ViewController: UITableViewController {
 
         if let url = URL(string: urlString) {
             if let data = try? Data(contentsOf: url) {
-                parse(json: data)
+                // The table view is main-thread only; parse and reload after the fetch returns.
+                DispatchQueue.main.async { self.parse(json: data) }
                 return
             }
         }
