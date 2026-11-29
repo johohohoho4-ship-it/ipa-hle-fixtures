@@ -1,0 +1,7 @@
+{
+  "project": "PthreadCancel.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.pthreadcancel",
+  "app_name": "PthreadCancel",
+  "minimum_ios": "15.0",
+  "scheme": "PthreadCancel"
+}
