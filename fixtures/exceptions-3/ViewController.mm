@@ -138,15 +138,31 @@ static void exceptionSpecifications(void) {
     ex3_line("EX3_SPEC=caught:0");
 }
 
+static bool sameText(const std::string &left, const std::string &right) {
+    if (left.size() != right.size()) {
+        return false;
+    }
+    for (std::size_t index = 0; index < left.size(); ++index) {
+        if (left[index] != right[index]) {
+            return false;
+        }
+    }
+    return true;
+}
+
 static void copyStringAndVector(void) {
     std::string original(40, 'x');
     std::string copied(original);
     ex3_line("EX3_COPY_STRING=equal:%d distinct:%d len:%ld",
-             original == copied, original.data() != copied.data(), (long)copied.size());
+             sameText(original, copied), original.data() != copied.data(), (long)copied.size());
     std::vector<int> values{1, 2, 3};
     std::vector<int> duplicate(values);
+    bool sameValues = values.size() == duplicate.size();
+    for (std::size_t index = 0; sameValues && index < values.size(); ++index) {
+        sameValues = values[index] == duplicate[index];
+    }
     ex3_line("EX3_COPY_VECTOR=equal:%d size:%ld sum:%d distinct:%d",
-             values == duplicate, (long)duplicate.size(),
+             sameValues, (long)duplicate.size(),
              duplicate[0] + duplicate[1] + duplicate[2],
              values.data() != duplicate.data());
 }
