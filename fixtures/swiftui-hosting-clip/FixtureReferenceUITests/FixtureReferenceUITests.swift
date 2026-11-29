@@ -13,12 +13,19 @@ final class FixtureReferenceUITests: XCTestCase {
     ///    ``delete.hosted.0``;
     /// 2. swipe ``Hosted 1``, then tap the UIKit button beside the controller's
     ///    view (the row stays inside the view; the button is outside it) while
-    ///    the row is open. The UIKit button's title shows whether the tap
-    ///    reached it and the test records whether the row's buttons survive;
+    ///    the row is open; then tap the status line inside the SwiftUI view and
+    ///    record whether that closes the row. The UIKit button's title shows
+    ///    whether the tap reached it and the test records whether the row's
+    ///    buttons survive;
     /// 3. swipe the partly clipped ``Clip 2`` (its row is 32 of 44 points
     ///    visible), tap the hidden lower band of its ``Delete`` button (below
     ///    the clip, over the UIKit button below it) and then, if the row is
-    ///    still open, the visible part of ``Delete`` → action ``delete.clip.2``.
+    ///    still open, the visible part of ``Delete`` → action ``delete.clip.2``;
+    /// 4. swipe the row cut by its own List's edge (``Cut 1`` shows 18 of 44
+    ///    points) and tap its visible part;
+    /// 5. swipe a row of a List inside a SwiftUI ``ScrollView`` (``NestedS 0``);
+    /// 6. swipe a row of a List whose hosting view sits in a UIKit
+    ///    ``UIScrollView`` (``NestedUI 0``).
     ///
     /// Every frame and every state goes into the text attachment
     /// ``swiftui-hosting-clip-frames``; each step gets a screenshot.
@@ -69,9 +76,16 @@ final class FixtureReferenceUITests: XCTestCase {
         lines.append("SHC_UI_2_status=\(status.label)")
         shot(app, "swiftui-hosting-clip-beside-open-row")
         if app.buttons["Delete"].exists {
-            hosted1.tap()                                   // natively closes the open row
-            waitGone(app.buttons["Delete"])
+            // A tap inside the SwiftUI view, on the status line above the List, closes it.
+            tapPoint(app, x: status.frame.midX, y: status.frame.midY)
             Thread.sleep(forTimeInterval: 1.0)
+            lines.append("SHC_UI_2_inside_buttons=\(app.buttons["Delete"].exists ? "open" : "closed")")
+            if app.buttons["Delete"].exists {
+                lines.append("SHC_UI_2_inside_fallback=row")
+                hosted1.tap()
+                waitGone(app.buttons["Delete"])
+                Thread.sleep(forTimeInterval: 1.0)
+            }
         }
         lines.append("SHC_UI_2_after_row=\(text(hosted1.frame))")
 
@@ -115,6 +129,70 @@ final class FixtureReferenceUITests: XCTestCase {
         lines.append("SHC_UI_3_final_status=\(status.label)")
         shot(app, "swiftui-hosting-clip-final")
 
+        // 4. A row cut by its own List's edge: row 1 shows 18 of its 44 points.
+        let cut1 = app.staticTexts["Cut 1"]
+        if cut1.waitForExistence(timeout: 5) {
+            let cutView = app.otherElements["shc.cut"]
+            let bottom = cutView.exists ? cutView.frame.maxY : cut1.frame.maxY
+            lines.append("SHC_UI_4_row=\(text(cut1.frame))")
+            lines.append("SHC_UI_4_view=\(text(cutView.exists ? cutView.frame : cut1.frame))")
+            dragPoint(app, x: cut1.frame.midX, y: min(cut1.frame.midY, bottom - 6))
+            let opened = app.buttons["Delete"].waitForExistence(timeout: 5)
+            lines.append("SHC_UI_4_open=\(opened ? "open" : "closed")")
+            if opened {
+                let delete = app.buttons["Delete"].frame
+                lines.append("SHC_UI_4_button.Delete=\(text(delete))")
+                lines.append("SHC_UI_4_button.Flag=\(text(app.buttons["Flag"].frame))")
+                shot(app, "swiftui-hosting-clip-cut-row")
+                tapPoint(app, x: delete.midX, y: min(delete.midY, bottom - 6))
+                waitGone(app.buttons["Delete"])
+                Thread.sleep(forTimeInterval: 1.0)
+            }
+            lines.append("SHC_UI_4_status=\(status.label)")
+        } else {
+            lines.append("SHC_UI_4_row=missing")
+        }
+
+        // 5. A List inside a SwiftUI ScrollView (nested scrolling).
+        let nestedS0 = app.staticTexts["NestedS 0"]
+        if nestedS0.waitForExistence(timeout: 5) {
+            lines.append("SHC_UI_5_row=\(text(nestedS0.frame))")
+            dragRow(nestedS0)
+            let opened = app.buttons["Delete"].waitForExistence(timeout: 5)
+            lines.append("SHC_UI_5_open=\(opened ? "open" : "closed")")
+            if opened {
+                let delete = app.buttons["Delete"].frame
+                lines.append("SHC_UI_5_button.Delete=\(text(delete))")
+                shot(app, "swiftui-hosting-clip-nested-scroll")
+                tapPoint(app, x: delete.midX, y: delete.midY)
+                waitGone(app.buttons["Delete"])
+                Thread.sleep(forTimeInterval: 1.0)
+            }
+            lines.append("SHC_UI_5_status=\(status.label)")
+        } else {
+            lines.append("SHC_UI_5_row=missing")
+        }
+
+        // 6. A List whose hosting view sits in a UIKit UIScrollView (nested scrolling).
+        let nestedUI0 = app.staticTexts["NestedUI 0"]
+        if nestedUI0.waitForExistence(timeout: 5) {
+            lines.append("SHC_UI_6_row=\(text(nestedUI0.frame))")
+            dragRow(nestedUI0)
+            let opened = app.buttons["Delete"].waitForExistence(timeout: 5)
+            lines.append("SHC_UI_6_open=\(opened ? "open" : "closed")")
+            if opened {
+                let delete = app.buttons["Delete"].frame
+                lines.append("SHC_UI_6_button.Delete=\(text(delete))")
+                shot(app, "swiftui-hosting-clip-nested-uikit")
+                tapPoint(app, x: delete.midX, y: delete.midY)
+                waitGone(app.buttons["Delete"])
+                Thread.sleep(forTimeInterval: 1.0)
+            }
+            lines.append("SHC_UI_6_status=\(status.label)")
+        } else {
+            lines.append("SHC_UI_6_row=missing")
+        }
+
         let report = lines.joined(separator: "\n") + "\n"
         print(report)
         let frames = XCTAttachment(string: report)
@@ -150,6 +228,20 @@ final class FixtureReferenceUITests: XCTestCase {
         let y = element.frame.midY - window.frame.minY
         let start = origin.withOffset(CGVector(dx: window.frame.width * from, dy: y))
         let end = origin.withOffset(CGVector(dx: window.frame.width * to, dy: y))
+        start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+    }
+
+    private func dragRow(_ element: XCUIElement) {
+        let start = element.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+        let end = element.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+        start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+    }
+
+    private func dragPoint(_ app: XCUIApplication, x: CGFloat, y: CGFloat) {
+        let window = app.windows.firstMatch
+        let origin = window.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(CGVector(dx: x - window.frame.minX, dy: y - window.frame.minY))
+        let end = origin.withOffset(CGVector(dx: x - window.frame.minX - 120, dy: y - window.frame.minY))
         start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
     }
 

@@ -84,11 +84,12 @@ extension View {
 /// A plain List with the measured swipe actions, as in the swipe fixture.
 struct Rows: View {
     let prefix: String
+    var count: Int = 4
     @ObservedObject var actions = Actions.shared
 
     var body: some View {
         List {
-            ForEach(0..<4, id: \.self) { index in
+            ForEach(0..<count, id: \.self) { index in
                 Text("\(prefix) \(index)")
                     .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
                     .measured("\(prefix.lowercased()).row.\(index)")
@@ -127,9 +128,40 @@ struct ClipRoot: View {
     }
 }
 
+/// A List cut by its own frame, not by an outer clip: row 1 shows 18 of 44 points.
+struct CutRoot: View {
+    var body: some View {
+        Rows(prefix: "Cut", count: 2)
+            .frame(height: 62, alignment: .top)
+    }
+}
+
+/// A List inside a SwiftUI `ScrollView` (nested scrolling).
+struct NestedScrollRoot: View {
+    var body: some View {
+        ScrollView {
+            Rows(prefix: "NestedS", count: 2)
+                .frame(height: 88)
+        }
+        .measured("nesteds.scroll")
+    }
+}
+
+/// A List whose hosting view sits in a UIKit `UIScrollView` (nested scrolling).
+struct NestedUIKitRoot: View {
+    var body: some View {
+        Rows(prefix: "NestedUI", count: 2)
+            .frame(height: 88, alignment: .top)
+    }
+}
+
 final class ViewController: UIViewController {
     private let hosted = UIHostingController(rootView: HostedRoot())
     private let clipped = UIHostingController(rootView: ClipRoot())
+    private let cut = UIHostingController(rootView: CutRoot())
+    private let nestedScroll = UIHostingController(rootView: NestedScrollRoot())
+    private let nestedUIKit = UIHostingController(rootView: NestedUIKitRoot())
+    private let nestedScrollUIKit = UIScrollView()
     private let clip = UIView()
     private let beside = UIButton(type: .system)
     private let below = UIButton(type: .system)
@@ -168,6 +200,30 @@ final class ViewController: UIViewController {
         below.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(below)
 
+        addChild(cut)
+        cut.view.translatesAutoresizingMaskIntoConstraints = false
+        cut.view.accessibilityIdentifier = "shc.cut"
+        view.addSubview(cut.view)
+        cut.didMove(toParent: self)
+
+        addChild(nestedScroll)
+        nestedScroll.view.translatesAutoresizingMaskIntoConstraints = false
+        nestedScroll.view.accessibilityIdentifier = "shc.nesteds"
+        view.addSubview(nestedScroll.view)
+        nestedScroll.didMove(toParent: self)
+
+        nestedScrollUIKit.backgroundColor = .white
+        nestedScrollUIKit.clipsToBounds = true
+        nestedScrollUIKit.accessibilityIdentifier = "shc.nestedui"
+        nestedScrollUIKit.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(nestedScrollUIKit)
+
+        addChild(nestedUIKit)
+        nestedUIKit.view.frame = CGRect(x: 0, y: 0, width: 361, height: 120)
+        nestedScrollUIKit.addSubview(nestedUIKit.view)
+        nestedUIKit.didMove(toParent: self)
+        nestedScrollUIKit.contentSize = CGSize(width: 361, height: 160)
+
         let safe = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
             hosted.view.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
@@ -186,6 +242,18 @@ final class ViewController: UIViewController {
             below.trailingAnchor.constraint(equalTo: clip.trailingAnchor),
             below.topAnchor.constraint(equalTo: clip.bottomAnchor, constant: 2),
             below.heightAnchor.constraint(equalToConstant: 44),
+            cut.view.leadingAnchor.constraint(equalTo: hosted.view.leadingAnchor),
+            cut.view.topAnchor.constraint(equalTo: below.bottomAnchor, constant: 10),
+            cut.view.widthAnchor.constraint(equalToConstant: 170),
+            cut.view.heightAnchor.constraint(equalToConstant: 62),
+            nestedScroll.view.leadingAnchor.constraint(equalTo: cut.view.trailingAnchor, constant: 23),
+            nestedScroll.view.topAnchor.constraint(equalTo: cut.view.topAnchor),
+            nestedScroll.view.widthAnchor.constraint(equalToConstant: 168),
+            nestedScroll.view.heightAnchor.constraint(equalToConstant: 62),
+            nestedScrollUIKit.leadingAnchor.constraint(equalTo: hosted.view.leadingAnchor),
+            nestedScrollUIKit.topAnchor.constraint(equalTo: cut.view.bottomAnchor, constant: 12),
+            nestedScrollUIKit.widthAnchor.constraint(equalTo: hosted.view.widthAnchor),
+            nestedScrollUIKit.heightAnchor.constraint(equalToConstant: 86),
         ])
     }
 
