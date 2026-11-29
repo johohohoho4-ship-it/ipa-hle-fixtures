@@ -1,0 +1,15 @@
+{
+  "app_name": "LayoutAndGeometryCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-layoutandgeometry",
+  "scheme": "LayoutAndGeometryCorpus",
+  "project": "LayoutAndGeometryCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": [
+    "LayoutAndGeometryApp.swift",
+    "ContentView.swift"
+  ],
+  "resources": [
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

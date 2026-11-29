@@ -1,0 +1,7 @@
+{
+  "project": "BucketlistCorpus.xcodeproj",
+  "scheme": "BucketlistCorpus",
+  "app_name": "BucketlistCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-bucketlist",
+  "minimum_ios": "17.0"
+}

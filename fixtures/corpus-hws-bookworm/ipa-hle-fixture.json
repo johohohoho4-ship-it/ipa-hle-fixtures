@@ -1,0 +1,7 @@
+{
+  "project": "BookwormCorpus.xcodeproj",
+  "scheme": "BookwormCorpus",
+  "app_name": "BookwormCorpus",
+  "bundle_id": "org.ipahle.corpus.bookworm",
+  "minimum_ios": "17.0"
+}

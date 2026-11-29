@@ -1,0 +1,7 @@
+{
+  "project": "AnimationsHwsCorpus.xcodeproj",
+  "scheme": "AnimationsHwsCorpus",
+  "app_name": "AnimationsHwsCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-animations",
+  "minimum_ios": "17.0"
+}

@@ -1,0 +1,7 @@
+{
+  "project": "EasyBrowserCorpus.xcodeproj",
+  "scheme": "EasyBrowserCorpus",
+  "app_name": "EasyBrowserCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-easybrowser",
+  "minimum_ios": "15.0"
+}

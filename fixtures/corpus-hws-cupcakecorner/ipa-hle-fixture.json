@@ -1,0 +1,7 @@
+{
+  "project": "CupcakeCornerCorpus.xcodeproj",
+  "scheme": "CupcakeCornerCorpus",
+  "app_name": "CupcakeCornerCorpus",
+  "bundle_id": "org.ipahle.corpus.cupcakecorner",
+  "minimum_ios": "17.0"
+}

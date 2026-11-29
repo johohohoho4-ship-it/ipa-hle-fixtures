@@ -1,0 +1,7 @@
+{
+  "project": "DrawingCorpus.xcodeproj",
+  "scheme": "DrawingCorpus",
+  "app_name": "DrawingCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-drawing",
+  "minimum_ios": "15.0"
+}

@@ -1,0 +1,19 @@
+{
+  "app_name": "SecretSwiftCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-secretswift",
+  "scheme": "SecretSwiftCorpus",
+  "project": "SecretSwiftCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "KeychainItemAccessibility.swift",
+    "KeychainWrapper.swift",
+    "ViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

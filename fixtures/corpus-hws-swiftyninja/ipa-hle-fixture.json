@@ -1,0 +1,7 @@
+{
+  "project": "SwiftyNinjaCorpus.xcodeproj",
+  "scheme": "SwiftyNinjaCorpus",
+  "app_name": "SwiftyNinjaCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-swiftyninja",
+  "minimum_ios": "15.0"
+}

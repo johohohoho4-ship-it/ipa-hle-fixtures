@@ -1,0 +1,7 @@
+{
+  "project": "DetectABeaconCorpus.xcodeproj",
+  "scheme": "DetectABeaconCorpus",
+  "app_name": "DetectABeaconCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-detectabeacon",
+  "minimum_ios": "15.0"
+}

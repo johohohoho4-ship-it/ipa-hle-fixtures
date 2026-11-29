@@ -1,0 +1,7 @@
+{
+  "project": "WeSplitCorpus.xcodeproj",
+  "scheme": "WeSplitCorpus",
+  "app_name": "WeSplitCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-wesplit",
+  "minimum_ios": "16.0"
+}

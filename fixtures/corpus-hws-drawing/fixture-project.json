@@ -1,0 +1,15 @@
+{
+  "app_name": "DrawingCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-drawing",
+  "scheme": "DrawingCorpus",
+  "project": "DrawingCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "DrawingApp.swift",
+    "ContentView.swift"
+  ],
+  "resources": [
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

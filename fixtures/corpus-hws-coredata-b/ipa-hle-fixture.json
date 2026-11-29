@@ -1,0 +1,7 @@
+{
+  "project": "CoreDataBCorpus.xcodeproj",
+  "scheme": "CoreDataBCorpus",
+  "app_name": "CoreDataBCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-coredata-b",
+  "minimum_ios": "15.0"
+}

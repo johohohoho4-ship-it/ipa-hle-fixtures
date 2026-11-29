@@ -1,0 +1,32 @@
+{
+  "app_name": "MarbleMazeCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-marblemaze",
+  "scheme": "MarbleMazeCorpus",
+  "project": "MarbleMazeCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "GameScene.swift",
+    "GameViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "GameScene.sks",
+    "background.jpg",
+    "background@2x.jpg",
+    "block.png",
+    "block@2x.png",
+    "finish.png",
+    "finish@2x.png",
+    "level1.txt",
+    "player.png",
+    "player@2x.png",
+    "star.png",
+    "star@2x.png",
+    "vortex.png",
+    "vortex@2x.png"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

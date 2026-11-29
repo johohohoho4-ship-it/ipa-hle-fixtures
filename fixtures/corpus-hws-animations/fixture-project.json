@@ -1,0 +1,10 @@
+{
+  "app_name": "AnimationsHwsCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-animations",
+  "scheme": "AnimationsHwsCorpus",
+  "project": "AnimationsHwsCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": ["AnimationsApp.swift", "ContentView.swift"],
+  "resources": ["Assets.xcassets"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

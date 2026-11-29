@@ -1,0 +1,19 @@
+{
+  "app_name": "SwiftDataProjectCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-swiftdataproject",
+  "scheme": "SwiftDataProjectCorpus",
+  "project": "SwiftDataProjectCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": [
+    "SwiftDataProjectApp.swift",
+    "ContentView.swift",
+    "UsersView.swift",
+    "EditUserView.swift",
+    "User.swift",
+    "Job.swift"
+  ],
+  "resources": [
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

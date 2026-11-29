@@ -1,0 +1,19 @@
+{
+  "app_name": "UIKitAnimationCorpus",
+  "bundle_id": "org.ipahle.corpus.uikit-animation",
+  "scheme": "UIKitAnimationCorpus",
+  "project": "UIKitAnimationCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "ViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "penguin.png",
+    "penguin@2x.png"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

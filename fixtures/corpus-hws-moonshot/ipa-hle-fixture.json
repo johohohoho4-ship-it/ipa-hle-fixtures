@@ -1,0 +1,7 @@
+{
+  "project": "MoonshotCorpus.xcodeproj",
+  "scheme": "MoonshotCorpus",
+  "app_name": "MoonshotCorpus",
+  "bundle_id": "org.ipahle.corpus.moonshot",
+  "minimum_ios": "17.0"
+}

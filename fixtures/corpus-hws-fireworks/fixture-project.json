@@ -1,0 +1,26 @@
+{
+  "app_name": "FireworksCorpus",
+  "bundle_id": "org.ipahle.corpus.fireworks",
+  "scheme": "FireworksCorpus",
+  "project": "FireworksCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "GameViewController.swift",
+    "GameScene.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "GameScene.sks",
+    "rocket.png",
+    "rocket@2x.png",
+    "background.png",
+    "background@2x.png",
+    "spark.png",
+    "explode.sks",
+    "fuse.sks"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

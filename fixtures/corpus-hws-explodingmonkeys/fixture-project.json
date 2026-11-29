@@ -1,0 +1,31 @@
+{
+  "app_name": "ExplodingMonkeysCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-explodingmonkeys",
+  "scheme": "ExplodingMonkeysCorpus",
+  "project": "ExplodingMonkeysCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "BuildingNode.swift",
+    "GameScene.swift",
+    "GameViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "GameScene.sks",
+    "hitBuilding.sks",
+    "hitPlayer.sks",
+    "banana.png",
+    "banana@2x.png",
+    "player.png",
+    "player@2x.png",
+    "player1Throw.png",
+    "player1Throw@2x.png",
+    "player2Throw.png",
+    "player2Throw@2x.png",
+    "spark.png"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

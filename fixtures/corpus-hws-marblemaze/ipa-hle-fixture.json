@@ -1,0 +1,7 @@
+{
+  "project": "MarbleMazeCorpus.xcodeproj",
+  "scheme": "MarbleMazeCorpus",
+  "app_name": "MarbleMazeCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-marblemaze",
+  "minimum_ios": "15.0"
+}

@@ -1,0 +1,7 @@
+{
+  "project": "MultibrowserCorpus.xcodeproj",
+  "scheme": "MultibrowserCorpus",
+  "app_name": "MultibrowserCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-multibrowser",
+  "minimum_ios": "15.0"
+}

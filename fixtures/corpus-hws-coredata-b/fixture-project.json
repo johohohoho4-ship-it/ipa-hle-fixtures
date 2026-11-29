@@ -1,0 +1,19 @@
+{
+  "app_name": "CoreDataBCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-coredata-b",
+  "scheme": "CoreDataBCorpus",
+  "project": "CoreDataBCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "Person.swift",
+    "PersonCell.swift",
+    "ViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

@@ -1,0 +1,19 @@
+{
+  "app_name": "BucketlistCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-bucketlist",
+  "scheme": "BucketlistCorpus",
+  "project": "BucketlistCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": [
+    "BucketlistApp.swift",
+    "ContentView.swift",
+    "ContentView-ViewModel.swift",
+    "EditView.swift",
+    "Location.swift",
+    "Result.swift"
+  ],
+  "resources": [
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

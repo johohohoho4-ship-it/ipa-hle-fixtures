@@ -1,0 +1,7 @@
+{
+  "project": "AccessibilitySandboxCorpus.xcodeproj",
+  "scheme": "AccessibilitySandboxCorpus",
+  "app_name": "AccessibilitySandboxCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-accessibilitysandbox",
+  "minimum_ios": "15.0"
+}

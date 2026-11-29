@@ -1,0 +1,28 @@
+{
+  "app_name": "StormViewerCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-stormviewer",
+  "scheme": "StormViewerCorpus",
+  "project": "StormViewerCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "ViewController.swift",
+    "DetailViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "nssl0033.jpg",
+    "nssl0034.jpg",
+    "nssl0041.jpg",
+    "nssl0042.jpg",
+    "nssl0043.jpg",
+    "nssl0045.jpg",
+    "nssl0046.jpg",
+    "nssl0049.jpg",
+    "nssl0051.jpg",
+    "nssl0091.jpg"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

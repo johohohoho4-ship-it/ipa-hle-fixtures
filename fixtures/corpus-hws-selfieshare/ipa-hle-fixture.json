@@ -1,0 +1,7 @@
+{
+  "project": "SelfieShareCorpus.xcodeproj",
+  "scheme": "SelfieShareCorpus",
+  "app_name": "SelfieShareCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-selfieshare",
+  "minimum_ios": "15.0"
+}

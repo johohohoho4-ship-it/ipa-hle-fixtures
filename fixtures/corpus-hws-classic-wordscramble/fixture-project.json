@@ -1,0 +1,18 @@
+{
+  "app_name": "ClassicWordScrambleCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-classic-wordscramble",
+  "scheme": "ClassicWordScrambleCorpus",
+  "project": "ClassicWordScrambleCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "ViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "start.txt"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

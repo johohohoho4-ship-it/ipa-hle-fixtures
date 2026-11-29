@@ -1,0 +1,7 @@
+{
+  "project": "SwiftDataProjectCorpus.xcodeproj",
+  "scheme": "SwiftDataProjectCorpus",
+  "app_name": "SwiftDataProjectCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-swiftdataproject",
+  "minimum_ios": "17.0"
+}

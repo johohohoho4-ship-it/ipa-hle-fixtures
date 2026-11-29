@@ -1,0 +1,7 @@
+{
+  "project": "PachinkoCorpus.xcodeproj",
+  "scheme": "PachinkoCorpus",
+  "app_name": "PachinkoCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-pachinko",
+  "minimum_ios": "15.0"
+}

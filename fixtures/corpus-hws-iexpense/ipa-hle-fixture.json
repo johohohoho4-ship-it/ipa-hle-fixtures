@@ -1,0 +1,7 @@
+{
+  "project": "iExpenseCorpus.xcodeproj",
+  "scheme": "iExpenseCorpus",
+  "app_name": "iExpenseCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-iexpense",
+  "minimum_ios": "17.0"
+}

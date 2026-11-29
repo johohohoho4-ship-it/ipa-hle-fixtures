@@ -1,0 +1,15 @@
+{
+  "app_name": "ViewsAndModifiersCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-viewsandmodifiers",
+  "scheme": "ViewsAndModifiersCorpus",
+  "project": "ViewsAndModifiersCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": [
+    "ViewsAndModifiersApp.swift",
+    "ContentView.swift"
+  ],
+  "resources": [
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

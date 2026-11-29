@@ -1,0 +1,7 @@
+{
+  "project": "ExtensionCorpus.xcodeproj",
+  "scheme": "ExtensionCorpus",
+  "app_name": "ExtensionCorpus",
+  "bundle_id": "org.ipahle.corpus.extension",
+  "minimum_ios": "15.0"
+}

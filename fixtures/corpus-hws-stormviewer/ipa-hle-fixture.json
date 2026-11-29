@@ -1,0 +1,7 @@
+{
+  "project": "StormViewerCorpus.xcodeproj",
+  "scheme": "StormViewerCorpus",
+  "app_name": "StormViewerCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-stormviewer",
+  "minimum_ios": "15.0"
+}

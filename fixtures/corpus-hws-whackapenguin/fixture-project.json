@@ -1,0 +1,21 @@
+{
+  "app_name": "WhackAPenguinCorpus",
+  "bundle_id": "org.ipahle.corpus.whackapenguin",
+  "scheme": "WhackAPenguinCorpus",
+  "project": "WhackAPenguinCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "GameViewController.swift",
+    "GameScene.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "GameScene.sks",
+    "starfield.sks",
+    "explosion.sks"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

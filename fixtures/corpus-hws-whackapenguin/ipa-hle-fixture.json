@@ -1,0 +1,7 @@
+{
+  "project": "WhackAPenguinCorpus.xcodeproj",
+  "scheme": "WhackAPenguinCorpus",
+  "app_name": "WhackAPenguinCorpus",
+  "bundle_id": "org.ipahle.corpus.whackapenguin",
+  "minimum_ios": "15.0"
+}

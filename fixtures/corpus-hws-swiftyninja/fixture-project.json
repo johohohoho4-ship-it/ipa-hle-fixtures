@@ -1,0 +1,41 @@
+{
+  "app_name": "SwiftyNinjaCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-swiftyninja",
+  "scheme": "SwiftyNinjaCorpus",
+  "project": "SwiftyNinjaCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "GameScene.swift",
+    "GameViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "GameScene.sks",
+    "explosion.caf",
+    "launch.caf",
+    "penguin.png",
+    "penguin@2x.png",
+    "sliceBackground.png",
+    "sliceBackground@2x.png",
+    "sliceBomb.png",
+    "sliceBomb@2x.png",
+    "sliceBombFuse.caf",
+    "sliceFuse.sks",
+    "sliceHitBomb.sks",
+    "sliceHitEnemy.sks",
+    "sliceLife.png",
+    "sliceLife@2x.png",
+    "sliceLifeGone.png",
+    "sliceLifeGone@2x.png",
+    "spark.png",
+    "swoosh1.caf",
+    "swoosh2.caf",
+    "swoosh3.caf",
+    "whack.caf",
+    "wrong.caf"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

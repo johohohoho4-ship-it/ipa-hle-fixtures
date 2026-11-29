@@ -1,0 +1,7 @@
+{
+  "project": "CoreGraphicsCorpus.xcodeproj",
+  "scheme": "CoreGraphicsCorpus",
+  "app_name": "CoreGraphicsCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-coregraphics",
+  "minimum_ios": "15.0"
+}

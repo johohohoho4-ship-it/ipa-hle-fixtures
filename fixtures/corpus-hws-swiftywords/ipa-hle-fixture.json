@@ -1,0 +1,7 @@
+{
+  "project": "SwiftyWordsCorpus.xcodeproj",
+  "scheme": "SwiftyWordsCorpus",
+  "app_name": "SwiftyWordsCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-swiftywords",
+  "minimum_ios": "15.0"
+}

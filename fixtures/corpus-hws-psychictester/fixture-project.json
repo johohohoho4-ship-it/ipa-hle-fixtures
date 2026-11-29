@@ -1,0 +1,20 @@
+{
+  "app_name": "PsychicTesterCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-psychictester",
+  "scheme": "PsychicTesterCorpus",
+  "project": "PsychicTesterCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "CardViewController.swift",
+    "GradientView.swift",
+    "ViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "PhantomFromSpace.mp3"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

@@ -1,0 +1,24 @@
+{
+  "app_name": "WhatsThatWhackCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-whatsthatwhack",
+  "scheme": "WhatsThatWhackCorpus",
+  "project": "WhatsThatWhackCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AddCommentsViewController.swift",
+    "AppDelegate.swift",
+    "MyGenresViewController.swift",
+    "RecordWhistleViewController.swift",
+    "ResultsViewController.swift",
+    "SelectGenreViewController.swift",
+    "SubmitViewController.swift",
+    "ViewController.swift",
+    "Whistle.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

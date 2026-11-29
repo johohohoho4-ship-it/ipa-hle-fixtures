@@ -1,0 +1,7 @@
+{
+  "project": "BetterRestCorpus.xcodeproj",
+  "scheme": "BetterRestCorpus",
+  "app_name": "BetterRestCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-betterrest",
+  "minimum_ios": "16.0"
+}

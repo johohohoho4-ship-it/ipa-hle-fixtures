@@ -1,0 +1,16 @@
+{
+  "app_name": "CupcakeCornerCorpus",
+  "bundle_id": "org.ipahle.corpus.cupcakecorner",
+  "scheme": "CupcakeCornerCorpus",
+  "project": "CupcakeCornerCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": [
+    "AddressView.swift",
+    "CheckoutView.swift",
+    "ContentView.swift",
+    "CupcakeCornerApp.swift",
+    "Order.swift"
+  ],
+  "resources": ["Assets.xcassets"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

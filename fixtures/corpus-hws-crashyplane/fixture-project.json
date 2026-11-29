@@ -1,0 +1,24 @@
+{
+  "app_name": "CrashyPlaneCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-crashyplane",
+  "scheme": "CrashyPlaneCorpus",
+  "project": "CrashyPlaneCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "GameScene.swift",
+    "GameViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "GameScene.sks",
+    "PlayerExplosion.sks",
+    "coin.wav",
+    "explosion.wav",
+    "music.m4a",
+    "spark.png"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

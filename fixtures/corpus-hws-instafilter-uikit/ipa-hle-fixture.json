@@ -1,0 +1,7 @@
+{
+  "project": "InstafilterUIKitCorpus.xcodeproj",
+  "scheme": "InstafilterUIKitCorpus",
+  "app_name": "InstafilterUIKitCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-instafilter-uikit",
+  "minimum_ios": "15.0"
+}

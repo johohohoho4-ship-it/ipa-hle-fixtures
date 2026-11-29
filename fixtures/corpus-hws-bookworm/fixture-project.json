@@ -1,0 +1,18 @@
+{
+  "app_name": "BookwormCorpus",
+  "bundle_id": "org.ipahle.corpus.bookworm",
+  "scheme": "BookwormCorpus",
+  "project": "BookwormCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": [
+    "AddBookView.swift",
+    "Book.swift",
+    "BookwormApp.swift",
+    "ContentView.swift",
+    "DetailView.swift",
+    "EmojiRatingView.swift",
+    "RatingView.swift"
+  ],
+  "resources": ["Assets.xcassets"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

@@ -1,0 +1,18 @@
+{
+  "app_name": "FlashzillaCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-flashzilla",
+  "scheme": "FlashzillaCorpus",
+  "project": "FlashzillaCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": [
+    "FlashzillaApp.swift",
+    "ContentView.swift",
+    "CardView.swift",
+    "EditCards.swift",
+    "Card.swift"
+  ],
+  "resources": [
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

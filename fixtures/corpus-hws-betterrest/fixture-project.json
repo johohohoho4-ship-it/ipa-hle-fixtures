@@ -1,0 +1,10 @@
+{
+  "app_name": "BetterRestCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-betterrest",
+  "scheme": "BetterRestCorpus",
+  "project": "BetterRestCorpus.xcodeproj",
+  "minimum_ios": "16.0",
+  "sources": ["BetterRestApp.swift", "ContentView.swift"],
+  "resources": ["Assets.xcassets", "SleepCalculator.mlmodel"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

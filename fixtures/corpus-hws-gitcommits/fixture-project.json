@@ -1,0 +1,24 @@
+{
+  "app_name": "GitCommitsCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-gitcommits",
+  "scheme": "GitCommitsCorpus",
+  "project": "GitCommitsCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "Author+CoreDataClass.swift",
+    "Author+CoreDataProperties.swift",
+    "Commit+CoreDataClass.swift",
+    "Commit+CoreDataProperties.swift",
+    "DetailViewController.swift",
+    "SwiftyJSON.swift",
+    "ViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "Project38.xcdatamodeld"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

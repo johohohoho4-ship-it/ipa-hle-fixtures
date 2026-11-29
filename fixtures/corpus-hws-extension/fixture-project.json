@@ -1,0 +1,17 @@
+{
+  "app_name": "ExtensionCorpus",
+  "bundle_id": "org.ipahle.corpus.extension",
+  "scheme": "ExtensionCorpus",
+  "project": "ExtensionCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "ViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

@@ -1,0 +1,7 @@
+{
+  "project": "SnowSeekerCorpus.xcodeproj",
+  "scheme": "SnowSeekerCorpus",
+  "app_name": "SnowSeekerCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-snowseeker",
+  "minimum_ios": "17.0"
+}

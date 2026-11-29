@@ -1,0 +1,10 @@
+{
+  "app_name": "InstafilterCorpus",
+  "bundle_id": "org.ipahle.corpus.instafilter",
+  "scheme": "InstafilterCorpus",
+  "project": "InstafilterCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": ["ContentView.swift", "InstafilterApp.swift"],
+  "resources": ["Assets.xcassets"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

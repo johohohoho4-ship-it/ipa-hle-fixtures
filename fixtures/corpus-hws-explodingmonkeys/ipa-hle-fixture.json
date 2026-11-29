@@ -1,0 +1,7 @@
+{
+  "project": "ExplodingMonkeysCorpus.xcodeproj",
+  "scheme": "ExplodingMonkeysCorpus",
+  "app_name": "ExplodingMonkeysCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-explodingmonkeys",
+  "minimum_ios": "15.0"
+}

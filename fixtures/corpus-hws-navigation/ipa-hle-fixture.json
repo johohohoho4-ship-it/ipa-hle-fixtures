@@ -1,0 +1,7 @@
+{
+  "project": "NavigationCorpus.xcodeproj",
+  "scheme": "NavigationCorpus",
+  "app_name": "NavigationCorpus",
+  "bundle_id": "org.ipahle.corpus.navigation",
+  "minimum_ios": "16.0"
+}

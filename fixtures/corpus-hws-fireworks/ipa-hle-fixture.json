@@ -1,0 +1,7 @@
+{
+  "project": "FireworksCorpus.xcodeproj",
+  "scheme": "FireworksCorpus",
+  "app_name": "FireworksCorpus",
+  "bundle_id": "org.ipahle.corpus.fireworks",
+  "minimum_ios": "15.0"
+}

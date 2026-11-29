@@ -1,0 +1,7 @@
+{
+  "project": "LocalNotificationsCorpus.xcodeproj",
+  "scheme": "LocalNotificationsCorpus",
+  "app_name": "LocalNotificationsCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-localnotifications",
+  "minimum_ios": "15.0"
+}

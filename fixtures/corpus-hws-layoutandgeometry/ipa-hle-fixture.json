@@ -1,0 +1,7 @@
+{
+  "project": "LayoutAndGeometryCorpus.xcodeproj",
+  "scheme": "LayoutAndGeometryCorpus",
+  "app_name": "LayoutAndGeometryCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-layoutandgeometry",
+  "minimum_ios": "17.0"
+}

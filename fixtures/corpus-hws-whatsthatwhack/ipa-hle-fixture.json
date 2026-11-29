@@ -1,0 +1,7 @@
+{
+  "project": "WhatsThatWhackCorpus.xcodeproj",
+  "scheme": "WhatsThatWhackCorpus",
+  "app_name": "WhatsThatWhackCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-whatsthatwhack",
+  "minimum_ios": "15.0"
+}

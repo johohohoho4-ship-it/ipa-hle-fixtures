@@ -1,0 +1,7 @@
+{
+  "project": "ViewsAndModifiersCorpus.xcodeproj",
+  "scheme": "ViewsAndModifiersCorpus",
+  "app_name": "ViewsAndModifiersCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-viewsandmodifiers",
+  "minimum_ios": "17.0"
+}

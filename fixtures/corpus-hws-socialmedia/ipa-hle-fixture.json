@@ -1,0 +1,7 @@
+{
+  "project": "SocialMediaCorpus.xcodeproj",
+  "scheme": "SocialMediaCorpus",
+  "app_name": "SocialMediaCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-socialmedia",
+  "minimum_ios": "15.0"
+}

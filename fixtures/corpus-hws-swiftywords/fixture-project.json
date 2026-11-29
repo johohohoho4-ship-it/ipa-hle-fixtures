@@ -1,0 +1,19 @@
+{
+  "app_name": "SwiftyWordsCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-swiftywords",
+  "scheme": "SwiftyWordsCorpus",
+  "project": "SwiftyWordsCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "ViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "level1.txt",
+    "level2.txt"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

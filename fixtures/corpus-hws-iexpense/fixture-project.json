@@ -1,0 +1,10 @@
+{
+  "app_name": "iExpenseCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-iexpense",
+  "scheme": "iExpenseCorpus",
+  "project": "iExpenseCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": ["iExpenseApp.swift", "ContentView.swift", "AddView.swift"],
+  "resources": ["Assets.xcassets"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

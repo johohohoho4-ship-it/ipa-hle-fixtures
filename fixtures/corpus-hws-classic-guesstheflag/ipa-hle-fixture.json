@@ -1,0 +1,7 @@
+{
+  "project": "ClassicGuessTheFlagCorpus.xcodeproj",
+  "scheme": "ClassicGuessTheFlagCorpus",
+  "app_name": "ClassicGuessTheFlagCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-classic-guesstheflag",
+  "minimum_ios": "15.0"
+}

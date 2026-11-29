@@ -1,0 +1,7 @@
+{
+  "project": "FlashzillaCorpus.xcodeproj",
+  "scheme": "FlashzillaCorpus",
+  "app_name": "FlashzillaCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-flashzilla",
+  "minimum_ios": "17.0"
+}

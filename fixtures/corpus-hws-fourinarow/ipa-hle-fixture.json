@@ -1,0 +1,7 @@
+{
+  "project": "FourInARowCorpus.xcodeproj",
+  "scheme": "FourInARowCorpus",
+  "app_name": "FourInARowCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-fourinarow",
+  "minimum_ios": "15.0"
+}

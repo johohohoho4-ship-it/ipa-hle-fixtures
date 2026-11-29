@@ -1,0 +1,7 @@
+{
+  "project": "WordScrambleCorpus.xcodeproj",
+  "scheme": "WordScrambleCorpus",
+  "app_name": "WordScrambleCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-wordscramble",
+  "minimum_ios": "16.0"
+}

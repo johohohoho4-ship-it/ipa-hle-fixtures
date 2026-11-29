@@ -1,0 +1,10 @@
+{
+  "app_name": "NavigationCorpus",
+  "bundle_id": "org.ipahle.corpus.navigation",
+  "scheme": "NavigationCorpus",
+  "project": "NavigationCorpus.xcodeproj",
+  "minimum_ios": "16.0",
+  "sources": ["ContentView.swift", "NavigationApp.swift"],
+  "resources": ["Assets.xcassets"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

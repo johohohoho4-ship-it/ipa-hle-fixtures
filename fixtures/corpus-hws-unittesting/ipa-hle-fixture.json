@@ -1,0 +1,7 @@
+{
+  "project": "UnitTestingCorpus.xcodeproj",
+  "scheme": "UnitTestingCorpus",
+  "app_name": "UnitTestingCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-unittesting",
+  "minimum_ios": "15.0"
+}

@@ -1,0 +1,7 @@
+{
+  "project": "SecretSwiftCorpus.xcodeproj",
+  "scheme": "SecretSwiftCorpus",
+  "app_name": "SecretSwiftCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-secretswift",
+  "minimum_ios": "15.0"
+}

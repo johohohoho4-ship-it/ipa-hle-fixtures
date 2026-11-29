@@ -1,0 +1,7 @@
+{
+  "project": "InstafilterCorpus.xcodeproj",
+  "scheme": "InstafilterCorpus",
+  "app_name": "InstafilterCorpus",
+  "bundle_id": "org.ipahle.corpus.instafilter",
+  "minimum_ios": "17.0"
+}

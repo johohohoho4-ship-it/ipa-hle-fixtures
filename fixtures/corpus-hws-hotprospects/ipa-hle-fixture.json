@@ -1,0 +1,7 @@
+{
+  "project": "HotProspectsCorpus.xcodeproj",
+  "scheme": "HotProspectsCorpus",
+  "app_name": "HotProspectsCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-hotprospects",
+  "minimum_ios": "17.0"
+}

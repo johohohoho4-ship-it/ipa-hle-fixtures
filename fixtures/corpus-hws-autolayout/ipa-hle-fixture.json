@@ -1,0 +1,7 @@
+{
+  "project": "AutoLayoutCorpus.xcodeproj",
+  "scheme": "AutoLayoutCorpus",
+  "app_name": "AutoLayoutCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-autolayout",
+  "minimum_ios": "15.0"
+}

@@ -1,0 +1,19 @@
+{
+  "app_name": "MoonshotCorpus",
+  "bundle_id": "org.ipahle.corpus.moonshot",
+  "scheme": "MoonshotCorpus",
+  "project": "MoonshotCorpus.xcodeproj",
+  "minimum_ios": "17.0",
+  "sources": [
+    "Astronaut.swift",
+    "AstronautView.swift",
+    "Bundle-Decodable.swift",
+    "Color-Theme.swift",
+    "ContentView.swift",
+    "Mission.swift",
+    "MissionView.swift",
+    "MoonshotApp.swift"
+  ],
+  "resources": ["Assets.xcassets", "astronauts.json", "missions.json"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

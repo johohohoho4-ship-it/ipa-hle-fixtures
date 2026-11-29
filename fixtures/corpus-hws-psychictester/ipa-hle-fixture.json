@@ -1,0 +1,7 @@
+{
+  "project": "PsychicTesterCorpus.xcodeproj",
+  "scheme": "PsychicTesterCorpus",
+  "app_name": "PsychicTesterCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-psychictester",
+  "minimum_ios": "15.0"
+}

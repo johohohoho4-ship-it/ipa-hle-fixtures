@@ -1,0 +1,7 @@
+{
+  "project": "CrashyPlaneCorpus.xcodeproj",
+  "scheme": "CrashyPlaneCorpus",
+  "app_name": "CrashyPlaneCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-crashyplane",
+  "minimum_ios": "15.0"
+}

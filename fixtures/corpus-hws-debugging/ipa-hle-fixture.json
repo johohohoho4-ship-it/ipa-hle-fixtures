@@ -1,0 +1,7 @@
+{
+  "project": "DebuggingCorpus.xcodeproj",
+  "scheme": "DebuggingCorpus",
+  "app_name": "DebuggingCorpus",
+  "bundle_id": "org.ipahle.corpus.debugging",
+  "minimum_ios": "15.0"
+}

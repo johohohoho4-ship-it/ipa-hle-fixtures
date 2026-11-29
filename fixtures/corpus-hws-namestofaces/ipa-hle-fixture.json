@@ -1,0 +1,7 @@
+{
+  "project": "NamesToFacesCorpus.xcodeproj",
+  "scheme": "NamesToFacesCorpus",
+  "app_name": "NamesToFacesCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-namestofaces",
+  "minimum_ios": "15.0"
+}

@@ -1,0 +1,7 @@
+{
+  "project": "UIKitAnimationCorpus.xcodeproj",
+  "scheme": "UIKitAnimationCorpus",
+  "app_name": "UIKitAnimationCorpus",
+  "bundle_id": "org.ipahle.corpus.uikit-animation",
+  "minimum_ios": "15.0"
+}

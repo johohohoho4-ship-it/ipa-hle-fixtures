@@ -1,0 +1,7 @@
+{
+  "project": "SwiftStringsCorpus.xcodeproj",
+  "scheme": "SwiftStringsCorpus",
+  "app_name": "SwiftStringsCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-swiftstrings",
+  "minimum_ios": "15.0"
+}

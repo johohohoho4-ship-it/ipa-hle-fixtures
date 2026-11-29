@@ -1,0 +1,7 @@
+{
+  "project": "JavaScriptInjectionCorpus.xcodeproj",
+  "scheme": "JavaScriptInjectionCorpus",
+  "app_name": "JavaScriptInjectionCorpus",
+  "bundle_id": "org.ipahle.corpus.javascriptinjection",
+  "minimum_ios": "15.0"
+}

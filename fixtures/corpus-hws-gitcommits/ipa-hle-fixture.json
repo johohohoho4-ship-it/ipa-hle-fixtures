@@ -1,0 +1,7 @@
+{
+  "project": "GitCommitsCorpus.xcodeproj",
+  "scheme": "GitCommitsCorpus",
+  "app_name": "GitCommitsCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-gitcommits",
+  "minimum_ios": "15.0"
+}

@@ -1,0 +1,15 @@
+{
+  "app_name": "AccessibilitySandboxCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-accessibilitysandbox",
+  "scheme": "AccessibilitySandboxCorpus",
+  "project": "AccessibilitySandboxCorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AccessibilitySandboxApp.swift",
+    "ContentView.swift"
+  ],
+  "resources": [
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}

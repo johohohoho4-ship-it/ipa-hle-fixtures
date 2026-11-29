@@ -1,0 +1,10 @@
+{
+  "app_name": "WordScrambleCorpus",
+  "bundle_id": "org.ipahle.corpus.hws-wordscramble",
+  "scheme": "WordScrambleCorpus",
+  "project": "WordScrambleCorpus.xcodeproj",
+  "minimum_ios": "16.0",
+  "sources": ["WordScrambleApp.swift", "ContentView.swift"],
+  "resources": ["Assets.xcassets", "start.txt"],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift"
+}
