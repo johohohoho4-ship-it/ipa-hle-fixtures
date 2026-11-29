@@ -1,0 +1,7 @@
+{
+  "project": "PthreadConcurrency.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.pthreadconcurrency",
+  "app_name": "PthreadConcurrency",
+  "minimum_ios": "15.0",
+  "scheme": "PthreadConcurrency"
+}
