@@ -321,16 +321,6 @@ struct CustomRoot: View {
                     Text("Open A")
                 }
                 .accessibilityIdentifier("tve.link.a")
-                Button("Append equal") {
-                    fixtureLog("TVE_ACTION append count=\(path.count)")
-                    path.append(EdgeRoute(id: 1, note: "B"))
-                }
-                .accessibilityIdentifier("tve.append.equal")
-                Button("Replace equal") {
-                    fixtureLog("TVE_ACTION replace count=\(path.count)")
-                    path = [EdgeRoute(id: 1, note: "B")]
-                }
-                .accessibilityIdentifier("tve.replace.equal")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .onAppear {
