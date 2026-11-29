@@ -15,9 +15,27 @@ final class FixtureReferenceUITests: XCTestCase {
         expectation(for: NSPredicate(format: "label == %@", "SWA_DONE"), evaluatedWith: status)
         waitForExpectations(timeout: 20)
 
+        // The presented sheet: nine nested one-child ZStacks and their guide closure count.
+        let show = app.buttons["guides.sheet"]
+        XCTAssertTrue(show.waitForExistence(timeout: 10), "The sheet button must exist")
+        show.tap()
+        let sheetStatus = app.staticTexts["sheet.status"]
+        XCTAssertTrue(sheetStatus.waitForExistence(timeout: 10), "The sheet must be presented")
+        Thread.sleep(forTimeInterval: 2.0)                      // the app logs frames + calls after 1 s
+        let report = "SWA_UI_sheet_status=\(text(sheetStatus.frame))\n"
+        print(report)
+        let lines = XCTAttachment(string: report)
+        lines.name = "swiftui-alignment-guides-sheet"
+        lines.lifetime = .keepAlways
+        add(lines)
+
         let screenshot = XCTAttachment(screenshot: app.screenshot())
-        screenshot.name = "swiftui-alignment-guides-complete"
+        screenshot.name = "swiftui-alignment-guides-sheet-complete"
         screenshot.lifetime = .keepAlways
         add(screenshot)
+    }
+
+    private func text(_ frame: CGRect) -> String {
+        String(format: "%.2f,%.2f,%.2f,%.2f", frame.minX, frame.minY, frame.width, frame.height)
     }
 }

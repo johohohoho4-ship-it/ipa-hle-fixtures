@@ -98,6 +98,7 @@ struct SwiftUIAlignmentGuidesApp: App {
 /// closure reads, and how a container passes its children's explicit guides on.
 struct ContentView: View {
     @ObservedObject private var log = FrameLog.shared
+    @State private var showSheet = false
 
     var body: some View {
         // a GeometryReader places its content at its top-leading corner without asking its guides
@@ -218,7 +219,7 @@ struct ContentView: View {
                     Color.green.frame(width: 20, height: 20).measured("zvert.c")
                 }.measured("zvert").row()
 
-                // a stack with one child does not pass its child's guide on
+                // a stack with one child passes its child's guide on (measured 29.11.2026)
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 0) {
                         Color.red.frame(width: 50, height: 12).measured("single.a")
@@ -241,6 +242,9 @@ struct ContentView: View {
                     Color.green.frame(width: 80, height: 12).measured("groupst.c")
                 }.measured("groupst").row()
 
+                Button("Show sheet") { showSheet = true }
+                    .accessibilityIdentifier("guides.sheet")
+
                 Text(log.done ? "SWA_DONE" : "running")
                     .accessibilityIdentifier("guides.status")
             }
@@ -248,5 +252,116 @@ struct ContentView: View {
         }
         .background(Color.white)
         .measured("root")
+        .sheet(isPresented: $showSheet) { SheetProbe() }
+    }
+}
+
+/// Counts the calls of the sheet chain's guide closure (Sol's core review: nine one-child
+/// ``ZStack``s asked it 409,427 times in one pass before ``9501fb96``).
+final class SheetGuideCalls {
+    static let shared = SheetGuideCalls()
+    private let lock = NSLock()
+    private var calls = 0
+
+    func bump() -> CGFloat {
+        lock.lock()
+        calls += 1
+        lock.unlock()
+        return 10
+    }
+
+    var count: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return calls
+    }
+}
+
+/// Frames of the sheet's views; the root's ``FrameLog`` has already flushed, so the sheet
+/// writes its own sorted block after its layout pass.
+final class SheetFrameLog {
+    static let shared = SheetFrameLog()
+    private var frames: [String: String] = [:]
+    private let lock = NSLock()
+
+    func record(_ name: String, _ frame: CGRect) {
+        let text = String(format: "%.2f,%.2f,%.2f,%.2f",
+                          frame.minX, frame.minY, frame.width, frame.height)
+        lock.lock()
+        frames[name] = text
+        lock.unlock()
+    }
+
+    func flush() {
+        lock.lock()
+        let snapshot = frames
+        lock.unlock()
+        for name in snapshot.keys.sorted() {
+            fixtureLog("SWA_\(name)=\(snapshot[name]!)")
+        }
+        fixtureLog("SWA_SHEET_DONE")
+    }
+}
+
+struct SheetMeasured: ViewModifier {
+    let name: String
+
+    func body(content: Content) -> some View {
+        content.background(GeometryReader { proxy in
+            Color.clear.onAppear {
+                SheetFrameLog.shared.record(name, proxy.frame(in: .global))
+            }
+        })
+    }
+}
+
+extension View {
+    func sheetMeasured(_ name: String) -> some View {
+        modifier(SheetMeasured(name: name))
+    }
+}
+
+/// A presented sheet with nine nested one-child ``ZStack``s: the only child carries an explicit
+/// leading guide 10, a second 80-point view sits beside the chain. Natively a sheet is its own
+/// hosting controller with its own layout pass; the app logs the closure count and the frames.
+struct SheetProbe: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 0) {
+                ZStack(alignment: .topLeading) {
+                    ZStack(alignment: .topLeading) {
+                        ZStack(alignment: .topLeading) {
+                            ZStack(alignment: .topLeading) {
+                                ZStack(alignment: .topLeading) {
+                                    ZStack(alignment: .topLeading) {
+                                        ZStack(alignment: .topLeading) {
+                                            ZStack(alignment: .topLeading) {
+                                                ZStack(alignment: .topLeading) {
+                                                    Color.red.frame(width: 50, height: 12).sheetMeasured("sheet.a")
+                                                        .alignmentGuide(.leading) { _ in SheetGuideCalls.shared.bump() }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                Color.green.frame(width: 80, height: 12).sheetMeasured("sheet.c")
+            }.sheetMeasured("sheet.row")
+            Text("SWA_SHEET_READY")
+                .accessibilityIdentifier("sheet.status")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(Color.white)
+        .sheetMeasured("sheet.content")
+        .onAppear {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                SheetFrameLog.shared.flush()
+                fixtureLog("SWA_SHEET_CALLS=\(SheetGuideCalls.shared.count)")
+            }
+        }
     }
 }
