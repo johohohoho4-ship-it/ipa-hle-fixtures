@@ -94,10 +94,10 @@ static void *targetWorker(void *) {
     return (void *)(intptr_t)7;
 }
 static void *joinWorker(void *) {
+    void *result = NULL;
     pthread_cleanup_push(joinPrint, NULL);
     emit("C1C_JOIN enter\n");
     openGate();
-    void *result = NULL;
     pthread_join(joinTarget, &result);
     pthread_cleanup_pop(0);
     return result;

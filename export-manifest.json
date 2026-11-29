@@ -3469,7 +3469,7 @@
     "fixtures/pthread-cancel/PthreadCancel.xcodeproj/project.pbxproj": "d3e2c205fdfb6a7ac8c0a60931a8d7b853aa815a6822b661a002fe96ee294055",
     "fixtures/pthread-cancel/PthreadCancel.xcodeproj/xcshareddata/xcschemes/PthreadCancel.xcscheme": "2664e1a21f6b01ce84f9471524ef772766c002a5d167f5698d4f38836887a9e6",
     "fixtures/pthread-cancel/ViewController.h": "fd8483f5e9de1375b677a2a8ef7e0a37d9f79885266677ceb6735dac7e126744",
-    "fixtures/pthread-cancel/ViewController.mm": "ba42a7a8ddc248bef171bf13f85f293dd3bf2d5e7803a294e6e6dc9b23e0a291",
+    "fixtures/pthread-cancel/ViewController.mm": "6099c7b9a5e5fe8f91319a34483c65ff3af8d79ea377a620b226af6b54a8a2fd",
     "fixtures/pthread-cancel/ipa-hle-fixture.json": "8ad77eb96cb288b594be400238aec62d7a7c71ae061d531e0a1dccac71e0a61a",
     "fixtures/pthread-cancel/main.m": "428bda0d8b0e7cc8ecd07652f3c1ead525b1826838710342d678eb4173ac20a3",
     "fixtures/pthread-concurrency/AppDelegate.h": "1ebacce07b7c240555dc01e5835784e4bf43a010e539cccb281481f17f0b6be8",
