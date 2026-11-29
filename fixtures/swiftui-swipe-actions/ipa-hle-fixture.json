@@ -1,0 +1,7 @@
+{
+  "project": "SwiftUISwipeActions.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftuiswipeactions",
+  "app_name": "SwiftUISwipeActions",
+  "minimum_ios": "16.0",
+  "scheme": "SwiftUISwipeActions"
+}
