@@ -1,0 +1,7 @@
+{
+  "project": "UIKitViewGeometry.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.uikitviewgeometry",
+  "app_name": "UIKitViewGeometry",
+  "minimum_ios": "15.0",
+  "scheme": "UIKitViewGeometry"
+}
