@@ -3900,7 +3900,7 @@
     "fixtures/swift-foundation/SwiftFoundation.xcodeproj/xcshareddata/xcschemes/SwiftFoundation.xcscheme": "ed5921960acf761787a8b365aa9d44a8cf85bcfec775e8d5592b9d3c3750177c",
     "fixtures/swift-foundation/ViewController.swift": "06c667168a7bcffcd25dff7b05783b43aabb85ae117469827fc1064dbad4a3dd",
     "fixtures/swift-foundation/ipa-hle-fixture.json": "251c660999cf3025b7bc66f7cf7f0d35e4b548e904701d0912bb6244d0d465f2",
-    "fixtures/swift-generics/AppDelegate.swift": "f4d09d9831121b541db5d3be23200457614da8b517def60a5c25083bac6996c9",
+    "fixtures/swift-generics/AppDelegate.swift": "2b287947abd4e19883af264e479042898029a1698ccd280f557b2f59b8aeee73",
     "fixtures/swift-generics/FixtureReferenceUITests/FixtureReferenceUITests.swift": "e7e032496b5bbf9f47873c8752e2c68e5b0d5a3521cea1c9aca34a529d2eb203",
     "fixtures/swift-generics/GenericsChecks.swift": "06eea1f3f8fbdb6ebd87eb634b0a36e9239425bf732ef383d34ddf1824f6f381",
     "fixtures/swift-generics/Info.plist": "6944edbda2c1bf655d09454327b6327b59d1c1fcee89ff5edf22f6c88c3f1f98",
