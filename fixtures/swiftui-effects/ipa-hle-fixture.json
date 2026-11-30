@@ -1,0 +1,7 @@
+{
+  "project": "SwiftUIEffects.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftuieffects",
+  "app_name": "SwiftUIEffects",
+  "minimum_ios": "17.0",
+  "scheme": "SwiftUIEffects"
+}
