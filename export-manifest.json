@@ -4223,7 +4223,7 @@
     "fixtures/uikit-selector-semantics/main.m": "e0aee4dc85a552fdd461ebf461bf548c972d1a3d126f57c380100b05906efc4a",
     "fixtures/uikit-view-geometry/AppDelegate.h": "1ebacce07b7c240555dc01e5835784e4bf43a010e539cccb281481f17f0b6be8",
     "fixtures/uikit-view-geometry/AppDelegate.m": "85f180a14c7e0b2959ab71778c05f22dae0271f762abba3653884e5d8329804d",
-    "fixtures/uikit-view-geometry/FixtureReferenceUITests/FixtureReferenceUITests.m": "a3c0ca0bc353354b815eabf2b78da7f50ba18de36999c45e1a7865179ccd4c68",
+    "fixtures/uikit-view-geometry/FixtureReferenceUITests/FixtureReferenceUITests.m": "fcaa66dbf9da6f9faa1d91c0a27cc6b5d5ef2038a436d667b8fd10c08a023d1c",
     "fixtures/uikit-view-geometry/Info.plist": "be20dd495c7752cd3bc3a1673468f4b80bed5c51013f417ac6050412b0f30fad",
     "fixtures/uikit-view-geometry/UIKitViewGeometry.xcodeproj/project.pbxproj": "7a2b099d730921a6f483fd7b6f0dc4f3600d098298c5902b9471aed45eb80518",
     "fixtures/uikit-view-geometry/UIKitViewGeometry.xcodeproj/xcshareddata/xcschemes/UIKitViewGeometry.xcscheme": "6c9bc921634ca75c3256450bf732c355c32c43a7607eea23326fdc712a736279",

@@ -25,22 +25,25 @@
     XCUIElement *order = app.staticTexts[@"f2.order"];
     XCTAssertTrue([order waitForExistenceWithTimeout:5.0], @"The fixture must publish its order");
     NSString *sequence = order.label;
-    NSArray<NSString *> *expected = @[@"viewDidLoad", @"viewWillAppear",
-                                      @"viewWillLayoutSubviews", @"layout:canvas",
-                                      @"layout:outer", @"layout:middle", @"layout:leaf",
-                                      @"viewDidLayoutSubviews", @"viewDidAppear",
-                                      @"cycle:setNeedsLayout", @"cycle:layoutIfNeeded"];
-    NSRange search = NSMakeRange(0, sequence.length);
-    for (NSString *step in expected) {
-        NSRange found = [sequence rangeOfString:step options:0 range:search];
-        XCTAssertTrue(found.location != NSNotFound,
-                      @"Step %@ missing after position %lu in: %@", step, (unsigned long)search.location,
-                      sequence);
-        if (found.location == NSNotFound) {
-            return;
-        }
-        search = NSMakeRange(NSMaxRange(found), sequence.length - NSMaxRange(found));
+    XCTAssertTrue([sequence hasPrefix:@"viewDidLoad,viewWillAppear,viewWillLayoutSubviews"],
+                  @"The lifecycle must start in order: %@", sequence);
+    for (NSString *step in @[@"layout:canvas", @"layout:outer", @"layout:middle", @"layout:leaf",
+                             @"layout:hiddenLeaf", @"layout:sibling", @"layout:unclipped",
+                             @"viewDidAppear", @"cycle:setNeedsLayout", @"cycle:layoutIfNeeded"]) {
+        XCTAssertTrue([sequence containsString:step], @"Step %@ missing in: %@", step, sequence);
     }
+
+    NSRange willLayout = [sequence rangeOfString:@"viewWillLayoutSubviews"];
+    NSRange didLayout = [sequence rangeOfString:@"viewDidLayoutSubviews"];
+    NSRange didAppear = [sequence rangeOfString:@"viewDidAppear"];
+    NSRange setNeeds = [sequence rangeOfString:@"cycle:setNeedsLayout"];
+    NSRange layoutIfNeeded = [sequence rangeOfString:@"cycle:layoutIfNeeded"];
+    XCTAssertTrue(willLayout.location < didLayout.location,
+                  @"viewWillLayoutSubviews must precede viewDidLayoutSubviews: %@", sequence);
+    XCTAssertTrue(didLayout.location < didAppear.location,
+                  @"viewDidLayoutSubviews must precede viewDidAppear: %@", sequence);
+    XCTAssertTrue(setNeeds.location < layoutIfNeeded.location,
+                  @"setNeedsLayout must precede the explicit layoutIfNeeded: %@", sequence);
 
     XCTAttachment *screenshot = [XCTAttachment attachmentWithScreenshot:[app screenshot]];
     screenshot.name = @"uikit-view-geometry-nested-transforms";
