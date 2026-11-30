@@ -1,0 +1,7 @@
+{
+  "project": "NotificationsUICorpus.xcodeproj",
+  "scheme": "NotificationsUICorpus",
+  "app_name": "NotificationsUICorpus",
+  "bundle_id": "org.ipahle.corpus.notifications-ui",
+  "minimum_ios": "15.0"
+}

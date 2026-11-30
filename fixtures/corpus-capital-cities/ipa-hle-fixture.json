@@ -1,0 +1,7 @@
+{
+  "project": "CapitalCitiesCorpus.xcodeproj",
+  "scheme": "CapitalCitiesCorpus",
+  "app_name": "CapitalCitiesCorpus",
+  "bundle_id": "org.ipahle.corpus.capital-cities",
+  "minimum_ios": "15.0"
+}
