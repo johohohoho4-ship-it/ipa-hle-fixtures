@@ -379,7 +379,8 @@ final class GlobalMoveController: UIViewController {
         let insets = host.safeAreaInsets
         let same = host.bounds.size == originalSize && insets == originalInsets ? 1 : 0
         let windowFrame = text(window.frame)
-        let hostInWindow = text(host.convert(host.bounds, to: window as UIView))
+        let windowView: UIView? = window
+        let hostInWindow = text(host.convert(host.bounds, to: windowView))
         let saved = text(first.frame(in: .global))
         let latest = text(sample.latest)
         let insetText = String(format: "%.2f,%.2f,%.2f,%.2f", insets.top, insets.left, insets.bottom, insets.right)
