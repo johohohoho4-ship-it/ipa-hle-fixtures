@@ -1,0 +1,7 @@
+{
+  "project": "KeychainCorpus.xcodeproj",
+  "scheme": "KeychainCorpus",
+  "app_name": "KeychainCorpus",
+  "bundle_id": "org.ipahle.corpus.keychain",
+  "minimum_ios": "16.0"
+}

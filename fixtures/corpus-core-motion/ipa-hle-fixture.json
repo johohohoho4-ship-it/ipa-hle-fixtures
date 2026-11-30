@@ -1,0 +1,7 @@
+{
+  "project": "CoreMotionCorpus.xcodeproj",
+  "scheme": "CoreMotionCorpus",
+  "app_name": "CoreMotionCorpus",
+  "bundle_id": "org.ipahle.corpus.core-motion",
+  "minimum_ios": "15.0"
+}
