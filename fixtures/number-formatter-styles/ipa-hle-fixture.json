@@ -1,0 +1,7 @@
+{
+  "project": "NumberFormatterStyles.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.numberformatterstyles",
+  "app_name": "NumberFormatterStyles",
+  "minimum_ios": "15.0",
+  "scheme": "NumberFormatterStyles"
+}
