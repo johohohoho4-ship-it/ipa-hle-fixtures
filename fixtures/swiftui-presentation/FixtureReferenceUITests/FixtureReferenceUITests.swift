@@ -117,4 +117,25 @@ final class FixtureReferenceUITests: XCTestCase {
         sleep(1)
         reportBar(app, "root.after")
     }
+
+    func testH7Probe() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["IPA_HLE_H7_PROBE"] = "1"
+        app.launch()
+
+        let done = app.staticTexts["h7p.done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 20))
+        let deadline = Date().addingTimeInterval(20)
+        while done.label != "complete" && Date() < deadline {
+            usleep(100_000)
+        }
+        XCTAssertEqual(done.label, "complete")
+        let status = app.staticTexts["h7p.status"]
+        let report = (status.value as? String) ?? ""
+        let attachment = XCTAttachment(string: report)
+        attachment.name = "swiftui-presentation-h7-probe"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        XCTAssertTrue(report.contains("H7P_DONE"), report)
+    }
 }

@@ -32,10 +32,13 @@ func frameText(_ frame: CGRect) -> String {
 @main
 struct PresentationApp: App {
     init() {
+        let probe = ProcessInfo.processInfo.environment["IPA_HLE_H7_PROBE"] == "1"
 #if targetEnvironment(simulator)
-        let log = NSTemporaryDirectory() + "ipa-hle-console.log"
-        log.withCString { _ = freopen($0, "w", stdout) }
-        setvbuf(stdout, nil, _IONBF, 0)
+        if !probe {
+            let log = NSTemporaryDirectory() + "ipa-hle-console.log"
+            log.withCString { _ = freopen($0, "w", stdout) }
+            setvbuf(stdout, nil, _IONBF, 0)
+        }
 #endif
         fixtureLog("PRS_START")
         measureStaticTypes()
@@ -43,7 +46,11 @@ struct PresentationApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if ProcessInfo.processInfo.environment["IPA_HLE_H7_PROBE"] == "1" {
+                H7ProbeView()
+            } else {
+                ContentView()
+            }
         }
     }
 }
@@ -283,6 +290,84 @@ struct ContentView: View {
                 didMeasure = true
                 fixtureLog(typeLine("root", stack))
                 fixtureLog(layoutLine("root", stack))
+            }
+    }
+}
+
+
+/// Opt-in H7 probe (``IPA_HLE_H7_PROBE=1``): the order when an ``if``/``else`` swaps its branch
+/// (old ``onDisappear`` against new ``onAppear``) and a second ``sheet`` modifier on one view,
+/// including a sheet presented from inside the first. Lines are ``H7P_`` in the order they happen
+/// and are carried in the status value for the XCUITest.
+final class H7ProbeLog: ObservableObject {
+    @Published var text = ""
+    func add(_ line: String) {
+        text += line + "\n"
+        fixtureLog(line)
+    }
+}
+
+struct H7ProbeView: View {
+    @StateObject private var log = H7ProbeLog()
+    @State private var branch = 0
+    @State private var sheet1 = false
+    @State private var sheet2 = false
+    @State private var nested = false
+    @State private var complete = false
+    @State private var started = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("H7 probe")
+                .accessibilityIdentifier("h7p.status")
+                .accessibilityValue(log.text)
+            Text(complete ? "complete" : "running")
+                .accessibilityIdentifier("h7p.done")
+            if branch == 0 {
+                H7ProbeBranch(name: "A", log: log)
+            } else {
+                H7ProbeBranch(name: "B", log: log)
+            }
+        }
+        .onAppear {
+            guard !started else { return }
+            started = true
+            step(0.4) { branch = 1 }
+            step(1.0) { sheet1 = true }
+            step(1.8) { nested = true }
+            step(2.5) { sheet1 = false }
+            step(3.1) { sheet2 = true }
+            step(3.8) { sheet2 = false; complete = true; log.add("H7P_DONE") }
+        }
+        .sheet(isPresented: $sheet1) { H7ProbeSheet(name: "S1", log: log, nested: $nested) }
+        .sheet(isPresented: $sheet2) { H7ProbeSheet(name: "S2", log: log, nested: .constant(false)) }
+    }
+
+    private func step(_ delay: Double, _ action: @escaping () -> Void) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: action)
+    }
+}
+
+struct H7ProbeBranch: View {
+    let name: String
+    let log: H7ProbeLog
+    var body: some View {
+        Text("branch \(name)")
+            .onAppear { log.add("H7P_APPEAR \(name)") }
+            .onDisappear { log.add("H7P_DISAPPEAR \(name)") }
+    }
+}
+
+struct H7ProbeSheet: View {
+    let name: String
+    let log: H7ProbeLog
+    @Binding var nested: Bool
+    var body: some View {
+        Text("sheet \(name)")
+            .onAppear { log.add("H7P_SHEET_APPEAR \(name)") }
+            .onDisappear { log.add("H7P_SHEET_DISAPPEAR \(name)") }
+            .sheet(isPresented: $nested) {
+                H7ProbeSheet(name: "N2", log: log, nested: .constant(false))
             }
     }
 }
