@@ -1,0 +1,18 @@
+{
+  "app_name": "EightBallCorpus",
+  "bundle_id": "org.ipahle.corpus.eightball",
+  "scheme": "EightBallCorpus",
+  "project": "EightBallCorpus.xcodeproj",
+  "minimum_ios": "16.0",
+  "sources": [
+    "__BallApp.swift",
+    "ContentView.swift",
+    "AnswersModel.swift"
+  ],
+  "resources": [
+    "answers-by-locale.json",
+    "Assets.xcassets"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift",
+  "test_target": "FixtureReferenceUITests"
+}

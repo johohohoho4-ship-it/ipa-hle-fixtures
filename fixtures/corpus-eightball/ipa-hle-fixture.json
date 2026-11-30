@@ -1,0 +1,7 @@
+{
+  "project": "EightBallCorpus.xcodeproj",
+  "bundle_id": "org.ipahle.corpus.eightball",
+  "app_name": "EightBallCorpus",
+  "minimum_ios": "16.0",
+  "scheme": "EightBallCorpus"
+}

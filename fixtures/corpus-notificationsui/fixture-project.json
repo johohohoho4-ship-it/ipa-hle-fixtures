@@ -1,0 +1,19 @@
+{
+  "app_name": "NotificationsUICorpus",
+  "bundle_id": "org.ipahle.corpus.notificationsui",
+  "scheme": "NotificationsUICorpus",
+  "project": "NotificationsUICorpus.xcodeproj",
+  "minimum_ios": "15.0",
+  "sources": [
+    "AppDelegate.swift",
+    "ViewController.swift"
+  ],
+  "resources": [
+    "Main.storyboard",
+    "LaunchScreen.storyboard",
+    "Assets.xcassets",
+    "Swift.png"
+  ],
+  "test_source": "FixtureReferenceUITests/FixtureReferenceUITests.swift",
+  "test_target": "FixtureReferenceUITests"
+}
