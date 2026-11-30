@@ -1,0 +1,7 @@
+{
+  "project": "ScrollPhysicsFixture.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.scroll-physics",
+  "app_name": "ScrollPhysicsFixture",
+  "minimum_ios": "15.0",
+  "scheme": "ScrollPhysicsFixture"
+}
