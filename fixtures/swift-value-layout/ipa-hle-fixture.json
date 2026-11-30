@@ -1,0 +1,7 @@
+{
+  "project": "SwiftValueLayout.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftvaluelayout",
+  "app_name": "SwiftValueLayout",
+  "minimum_ios": "17.0",
+  "scheme": "SwiftValueLayout"
+}
