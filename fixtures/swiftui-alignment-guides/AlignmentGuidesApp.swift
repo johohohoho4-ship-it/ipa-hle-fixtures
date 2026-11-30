@@ -374,16 +374,49 @@ struct SheetProbe: View {
 }
 
 
-/// Calls of the custom ``Layout``'s ``sizeThatFits`` in the edges probe.
+func edgeNumber(_ value: CGFloat?) -> String {
+    value.map { String(format: "%.2f", $0) } ?? "nil"
+}
+
+func edgeRect(_ rect: CGRect) -> String {
+    String(format: "%.2f,%.2f,%.2f,%.2f",
+           rect.minX, rect.minY, rect.width, rect.height)
+}
+
+/// Calls of the custom ``Layout``'s ``sizeThatFits``/``placeSubviews`` in the edges probe.
+/// The per-call lines name the proposals that the native counter only summed before.
 final class EdgeLayoutCalls {
     static let shared = EdgeLayoutCalls()
     private let lock = NSLock()
     private var calls = 0
+    private var places = 0
+    private var marks = 0
 
-    func bump() {
+    @discardableResult
+    func size(_ proposal: ProposedViewSize) -> Int {
         lock.lock()
         calls += 1
+        let number = calls
         lock.unlock()
+        fixtureLog("SWE_custom_size \(number) w=\(edgeNumber(proposal.width)) h=\(edgeNumber(proposal.height))")
+        return number
+    }
+
+    func place(_ bounds: CGRect, _ proposal: ProposedViewSize) {
+        lock.lock()
+        places += 1
+        let number = places
+        lock.unlock()
+        fixtureLog("SWE_custom_place \(number) bounds=\(edgeRect(bounds)) "
+                   + "proposal=\(edgeNumber(proposal.width)),\(edgeNumber(proposal.height))")
+    }
+
+    func mark(_ source: String) {
+        lock.lock()
+        marks += 1
+        let number = marks
+        lock.unlock()
+        fixtureLog("SWE_custom_mark \(number) source=\(source)")
     }
 
     var count: Int {
@@ -391,17 +424,39 @@ final class EdgeLayoutCalls {
         defer { lock.unlock() }
         return calls
     }
+
+    var placeCount: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return places
+    }
+
+    var markCount: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return marks
+    }
 }
 
 /// A small custom ``Layout``: its frame is fixed, but the number of times SwiftUI asks it is
 /// the transitive call count that H3 left open.
 struct CountingLayout: Layout {
+    func makeCache(subviews: Subviews) -> () {
+        EdgeLayoutCalls.shared.mark("makeCache")
+        return ()
+    }
+
+    func updateCache(_ cache: inout (), subviews: Subviews) {
+        EdgeLayoutCalls.shared.mark("updateCache")
+    }
+
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        EdgeLayoutCalls.shared.bump()
+        EdgeLayoutCalls.shared.size(proposal)
         return CGSize(width: 40, height: 20)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        EdgeLayoutCalls.shared.place(bounds, proposal)
         for subview in subviews {
             subview.place(at: bounds.origin, proposal: ProposedViewSize(width: 40, height: 20))
         }
@@ -482,9 +537,12 @@ struct EdgesProbe: View {
         .background(Color.white)
         .edgeMeasured("edges.content")
         .onAppear {
+            EdgeLayoutCalls.shared.mark("edges-appear")
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                 EdgeFrameLog.shared.flush()
                 fixtureLog("SWE_custom_calls=\(EdgeLayoutCalls.shared.count)")
+                fixtureLog("SWE_custom_places=\(EdgeLayoutCalls.shared.placeCount)")
+                fixtureLog("SWE_custom_marks=\(EdgeLayoutCalls.shared.markCount)")
             }
         }
     }
