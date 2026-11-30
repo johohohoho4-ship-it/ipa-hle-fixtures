@@ -379,7 +379,7 @@ final class GlobalMoveController: UIViewController {
         let insets = host.safeAreaInsets
         let same = host.bounds.size == originalSize && insets == originalInsets ? 1 : 0
         let windowFrame = text(window.frame)
-        let hostInWindow = text(host.convert(host.bounds, to: window))
+        let hostInWindow = text(host.convert(host.bounds, to: window as UIView))
         let saved = text(first.frame(in: .global))
         let latest = text(sample.latest)
         let insetText = String(format: "%.2f,%.2f,%.2f,%.2f", insets.top, insets.left, insets.bottom, insets.right)
@@ -395,7 +395,10 @@ final class GlobalMoveController: UIViewController {
         case 4:
             window.frame = window.frame.offsetBy(dx: 4, dy: 12)
         case 6:
+#if targetEnvironment(simulator)
+            // The XCUITest collects the report through this label.
             status.accessibilityValue = lines.joined(separator: "\n")
+#endif
             status.text = "complete"
             return
         default:

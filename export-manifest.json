@@ -3913,7 +3913,7 @@
     "fixtures/swiftui-hello/SwiftUIHello.xcodeproj/xcshareddata/xcschemes/SwiftUIHello.xcscheme": "448dcc2e15334dcb2fb95f57f5a806e094fcf51e48dff937d2db5224b214c720",
     "fixtures/swiftui-hello/ipa-hle-fixture.json": "260cb6a7792ebb31d4b12fb468dfb78fdd5f1c1bbf52307a70916075668ed96c",
     "fixtures/swiftui-hosting-clip/FixtureReferenceUITests/FixtureReferenceUITests.swift": "a1edf987851df9a086651fd3f1812a316bc18ecb0cede2edfe29d3faee83886e",
-    "fixtures/swiftui-hosting-clip/HostingClipApp.swift": "5a42d80a8bd246aa4166aa346d2805f3677d786e61e4728b90981660548d91bf",
+    "fixtures/swiftui-hosting-clip/HostingClipApp.swift": "5376a53c477e929d27c82dcf3f5d0cc1274d376a0e04bc9e5b8fedb35b6eea8a",
     "fixtures/swiftui-hosting-clip/Info.plist": "4496ebd0b61ba9d797d71799bde9298f923c5c9a6d3cafcd9e3b2d046dc36da3",
     "fixtures/swiftui-hosting-clip/SwiftUIHostingClip.xcodeproj/project.pbxproj": "01b937a1fb15f43b14438f4443bb42267a7b8e0c26a8f6bb09649a3cac0bf28f",
     "fixtures/swiftui-hosting-clip/SwiftUIHostingClip.xcodeproj/xcshareddata/xcschemes/SwiftUIHostingClip.xcscheme": "d3b274a534683b44f9acacf9e52dce209a5e329548e48da1eb7a25c335876d7d",
