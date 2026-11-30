@@ -103,7 +103,6 @@ struct EffectsView: View {
 
     var body: some View {
         NavigationStack {
-            GeometryReader { screen in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 4) {
                 Text(log.done ? "SFE_DONE" : "running")
@@ -192,10 +191,10 @@ struct EffectsView: View {
                     .font(.caption2)
                     .measured("nav.body")
                     }
+                    .frame(width: 340, alignment: .topLeading)
                     .padding(12)
-                    .frame(width: screen.size.width, alignment: .topLeading)
+                    .measured("root")
                 }
-            }
             .navigationTitle($navigationTitleValue)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -209,7 +208,6 @@ struct EffectsView: View {
             .onChange(of: navigationTitleValue) { value in
                 fixtureLog("SFE_nav.title=\(value)")
             }
-            .measured("root")
         }
     }
 }
