@@ -25,10 +25,10 @@
     XCTAssertTrue([runButton waitForExistenceWithTimeout:5.0]);
     [runButton tap];
 
-    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"label == %@", @"SYNC_OK:8000:125250"];
+    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"label == %@", @"SYNC_OK:8000:125250 NSCOND_OK:1:3:1:0:0"];
     XCTestExpectation *expectation = [self expectationForPredicate:predicate evaluatedWithObject:result handler:nil];
     [self waitForExpectations:@[expectation] timeout:30.0];
-    XCTAssertEqualObjects(result.label, @"SYNC_OK:8000:125250");
+    XCTAssertEqualObjects(result.label, @"SYNC_OK:8000:125250 NSCOND_OK:1:3:1:0:0");
 
     XCTAttachment *screenshot = [XCTAttachment attachmentWithScreenshot:[app screenshot]];
     screenshot.name = @"sync-stress-result";
