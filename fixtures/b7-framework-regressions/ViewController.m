@@ -517,6 +517,32 @@ static BOOL B7TestRegisteredValues(void) {
     B7Write([NSString stringWithFormat:@"D11_D12_MIXED raised=%d name=%d object=%d",
              mixedRaised, nameKept, objectKept]);
 
+    // The exception itself: its name, whether it carries a reason, whether the
+    // defaults object stays usable afterwards, and whether the valid sibling
+    // key of the rejected dictionary survived (it must not).
+    NSString *exceptionName = @"none";
+    BOOL reasonPresent = NO;
+    BOOL secondRaised = NO;
+    @try {
+        [defaults registerDefaults:@{ @"b7.registered.name2": @"Ada",
+                                      @"b7.registered.object2": [NSObject new] }];
+    } @catch (NSException *exception) {
+        secondRaised = YES;
+        exceptionName = exception.name ?: @"<nil>";
+        reasonPresent = exception.reason.length > 0;
+        B7Write([NSString stringWithFormat:@"D11_D12_REASON=%@", exception.reason ?: @"<nil>"]);
+    }
+    BOOL partial = [defaults objectForKey:@"b7.registered.name2"] != nil;
+    BOOL recovered = NO;
+    @try {
+        [defaults registerDefaults:@{ @"b7.registered.recovered": @"ok" }];
+        recovered = [[defaults objectForKey:@"b7.registered.recovered"] isEqualToString:@"ok"];
+    } @catch (NSException *exception) {
+        recovered = NO;
+    }
+    B7Write([NSString stringWithFormat:@"D11_D12_EXCEPTION raised=%d name=%@ reason=%d partial=%d recovered=%d",
+             secondRaised, exceptionName, reasonPresent, partial, recovered]);
+
     return B7Check(@"D11_D12_VALUES", numbersOK && emptyOK,
                    [NSString stringWithFormat:@"number=%d empty=%d mixedName=%d mixedObject=%d",
                     numbersOK, emptyOK, nameKept, objectKept]);
