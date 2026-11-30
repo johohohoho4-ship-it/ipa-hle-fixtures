@@ -3544,7 +3544,7 @@
     "fixtures/number-hash/FixtureReferenceUITests/FixtureReferenceUITests.m": "fef15fc4ebd145fa67610a9165d73845a9e6c4a3d9f4b705120c05764e9e098f",
     "fixtures/number-hash/Info.plist": "be20dd495c7752cd3bc3a1673468f4b80bed5c51013f417ac6050412b0f30fad",
     "fixtures/number-hash/NumberHash.h": "0957d9c1f3d299a80d60b735d543563ca5ce6bec754187f0a20b8b299d646c01",
-    "fixtures/number-hash/NumberHash.m": "0fecde9c68c51e45f24e3cff4d5743e4bd537fa1c949e9c843c96f848b693a68",
+    "fixtures/number-hash/NumberHash.m": "c3fdf6fb74ab9a9f2b7081be5a605f5f0c33cb456036c3f6ca26b1ac68074c1e",
     "fixtures/number-hash/NumberHash.xcodeproj/project.pbxproj": "c20233ac63bf3c4ae67fa037fd9f11955ee531d295ee968985d6d6fc40387208",
     "fixtures/number-hash/NumberHash.xcodeproj/xcshareddata/xcschemes/NumberHash.xcscheme": "bf8d5013017eee190542c8a5ab0fef4abc0b9dcd4c95e7c8b7552cc6b69c87b5",
     "fixtures/number-hash/ViewController.h": "d29c64fb13f130bbfc3af396f12e9308d874eabc0a1bec2e9b7ec156b1d5081d",

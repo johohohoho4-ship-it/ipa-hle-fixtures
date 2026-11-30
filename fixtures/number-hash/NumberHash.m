@@ -25,7 +25,11 @@ static uint64_t nh_double_formula(double value) {
     double integral = floor(d + 0.5);
     double ulong_max = (double)ULONG_MAX;
     uint64_t integral_hash = (uint64_t)(HASHFACTOR * (uint64_t)fmod(integral, ulong_max));
-    return integral_hash + (uint64_t)((d - integral) * ulong_max);
+    // The shipping CF conversion wraps the signed fraction through 2^64
+    // (a -0.5 fraction contributes 2^63), not saturates like Linux clang.
+    double fraction = (d - integral) * ulong_max;
+    int64_t signed_fraction = (int64_t)fraction;
+    return integral_hash + (uint64_t)signed_fraction;
 }
 
 static uint64_t nh_expected(NSNumber *number, const char **formula) {
@@ -40,22 +44,12 @@ static uint64_t nh_expected(NSNumber *number, const char **formula) {
         *formula = "int";
         return nh_int_formula(value);
     }
-    if (type == kCFNumberFloat32Type) {
-        float value = 0;
-        CFNumberGetValue((CFNumberRef)number, kCFNumberFloat32Type, &value);
-        *formula = "double";
-        return nh_double_formula((double)value);
-    }
-    if (type == kCFNumberFloat64Type) {
-        double value = 0;
-        CFNumberGetValue((CFNumberRef)number, kCFNumberFloat64Type, &value);
-        *formula = "double";
-        return nh_double_formula(value);
-    }
-    int64_t value = 0;
-    CFNumberGetValue((CFNumberRef)number, kCFNumberSInt64Type, &value);
+    // __CFNumberHash's default branch converts to Float64, including SInt64;
+    // this is also where an unsigned NSUInteger/UInt64 value rounds through 2^64.
+    double value = 0;
+    CFNumberGetValue((CFNumberRef)number, kCFNumberFloat64Type, &value);
     *formula = "double";
-    return nh_double_formula((double)value);
+    return nh_double_formula(value);
 }
 
 static void nh_case(const char *name, NSNumber *number) {
