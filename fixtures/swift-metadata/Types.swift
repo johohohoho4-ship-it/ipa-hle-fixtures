@@ -62,6 +62,5 @@ public func swift_metadata_anchor() -> Int32 {
     let widget = Widget(name: "widget", point: point)
     let pair = Pair(first: point, second: widget)
     let mode: Mode = .running
-    let named: Named = widget
-    return Int32(pair.first.x + named.name.count + widget.size + mode.rawValue)
+    return Int32(pair.first.x + pair.first.y + widget.size + mode.rawValue)
 }

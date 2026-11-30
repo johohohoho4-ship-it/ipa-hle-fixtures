@@ -1,5 +1,3 @@
-#import <Foundation/Foundation.h>
-
 #include <mach-o/dyld.h>
 #include <mach-o/loader.h>
 #include <stdbool.h>
