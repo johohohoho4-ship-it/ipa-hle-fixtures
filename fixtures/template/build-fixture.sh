@@ -7,6 +7,22 @@ if [[ ! "$FIXTURE" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
   exit 2
 fi
 
+# -Onone is the checked-in project setting and stays untouched. -O overrides every
+# target for this run, which is how a Release build can be compared with -Onone.
+OPTIMIZATION="${SWIFT_OPTIMIZATION_LEVEL:--Onone}"
+if [[ "$OPTIMIZATION" != "-Onone" && "$OPTIMIZATION" != "-O" ]]; then
+  echo "SWIFT_OPTIMIZATION_LEVEL must be -Onone or -O; got: $OPTIMIZATION" >&2
+  exit 2
+fi
+
+xcodebuild_with_optimization() {
+  if [[ "$OPTIMIZATION" == "-O" ]]; then
+    xcodebuild "$@" SWIFT_OPTIMIZATION_LEVEL=-O
+  else
+    xcodebuild "$@"
+  fi
+}
+
 WORKSPACE="${GITHUB_WORKSPACE:?This script runs in GitHub Actions}"
 RUNNER_TEMP="${RUNNER_TEMP:?This script runs in GitHub Actions}"
 FIXTURE_DIR="$WORKSPACE/fixtures/$FIXTURE"
@@ -96,12 +112,13 @@ iPhoneOS SDK: $DEVICE_SDK
 iPhoneSimulator SDK: $SIMULATOR_SDK
 Simulator runtime: iOS 18.5
 Simulator device: iPhone 16
+Swift optimization: $OPTIMIZATION
 EOF
 xcodebuild -showsdks >> "$OUT/toolchain.txt"
 
 DEVICE_DERIVED="$RUNNER_TEMP/$FIXTURE-device-derived"
 DEVICE_PRODUCTS="$DEVICE_DERIVED/Build/Products/Release-iphoneos"
-xcodebuild "$PROJECT_FLAG" "$PROJECT_PATH" \
+xcodebuild_with_optimization "$PROJECT_FLAG" "$PROJECT_PATH" \
   -scheme "$SCHEME" \
   -configuration Release \
   -sdk iphoneos \
@@ -155,7 +172,7 @@ ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/$FIXTURE-ipa/Payload" "$O
 
 SIM_DERIVED="$RUNNER_TEMP/$FIXTURE-simulator-derived"
 SIM_PRODUCTS="$SIM_DERIVED/Build/Products/Release-iphonesimulator"
-xcodebuild "$PROJECT_FLAG" "$PROJECT_PATH" \
+xcodebuild_with_optimization "$PROJECT_FLAG" "$PROJECT_PATH" \
   -scheme "$SCHEME" \
   -configuration Release \
   -sdk iphonesimulator \
@@ -198,7 +215,7 @@ xcrun simctl terminate "$SIMULATOR_UDID" "$BUNDLE_ID"
 
 RESULT_BUNDLE="$RUNNER_TEMP/$FIXTURE.xcresult"
 TEST_EXIT=0
-if xcodebuild test "$PROJECT_FLAG" "$PROJECT_PATH" \
+if xcodebuild_with_optimization test "$PROJECT_FLAG" "$PROJECT_PATH" \
   -scheme "$SCHEME" \
   -configuration Release \
   -sdk iphonesimulator \
@@ -234,7 +251,7 @@ if [[ -d "$RESULT_BUNDLE" ]]; then
     echo "Could not archive the XCUITest result bundle" >&2
 fi
 
-python3 - "$OUT" "$FIXTURE" "$PROJECT_PATH" "$SCHEME" "$APP_NAME" "$BUNDLE_ID" "$MINIMUM_IOS" "$XCODE_VERSION" "$XCODE_BUILD" "$DEVICE_SDK" "$SIMULATOR_SDK" "$CRYPTID" "$ARCHITECTURES" "$SIMULATOR_UDID" <<'PY'
+python3 - "$OUT" "$FIXTURE" "$PROJECT_PATH" "$SCHEME" "$APP_NAME" "$BUNDLE_ID" "$MINIMUM_IOS" "$XCODE_VERSION" "$XCODE_BUILD" "$DEVICE_SDK" "$SIMULATOR_SDK" "$CRYPTID" "$ARCHITECTURES" "$SIMULATOR_UDID" "$OPTIMIZATION" <<'PY'
 import hashlib
 import json
 import pathlib
@@ -252,6 +269,7 @@ out = pathlib.Path(sys.argv[1])
     "sdks": {"iphoneos": sys.argv[10], "iphonesimulator": sys.argv[11]},
     "device": {"architectures": sys.argv[13].split(), "cryptid": int(sys.argv[12])},
     "simulator": {"runtime": "iOS 18.5", "device": "iPhone 16", "udid": sys.argv[14]},
+    "swift_optimization": sys.argv[15],
     "symbols": {"strip_installed_product": False, "dSYM": f"{sys.argv[5]}.app.dSYM.zip"},
     "tests": {"framework": "XCUITest", "summary": "xcuitest-summary.json"},
 }, indent=2) + "\n", encoding="utf-8")

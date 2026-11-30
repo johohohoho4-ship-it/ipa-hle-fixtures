@@ -7,13 +7,21 @@ on:
         description: Fixture directory under fixtures/ (for example uikit-form)
         required: true
         type: string
+      optimization:
+        description: "Swift optimization. -Onone keeps the project setting; -O passes SWIFT_OPTIMIZATION_LEVEL to xcodebuild."
+        required: true
+        default: "-Onone"
+        type: choice
+        options:
+          - "-Onone"
+          - "-O"
 
 permissions:
   contents: read
 
 jobs:
   build-fixture:
-    name: Build ${{ inputs.fixture }}
+    name: Build ${{ inputs.fixture }} ${{ inputs.optimization }}
     runs-on: macos-15   # arm64 image; "macos-15-arm64" is no runner label
     timeout-minutes: 45
     steps:
@@ -25,6 +33,7 @@ jobs:
         shell: bash
         env:
           FIXTURE: ${{ inputs.fixture }}
+          SWIFT_OPTIMIZATION_LEVEL: ${{ inputs.optimization }}
         run: bash fixtures/template/build-fixture.sh "$FIXTURE"
 
       - name: Upload IPA, symbols, screenshots, and XCUITest results
