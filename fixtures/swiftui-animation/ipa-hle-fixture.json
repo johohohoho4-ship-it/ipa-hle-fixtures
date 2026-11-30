@@ -1,0 +1,7 @@
+{
+  "project": "SwiftUIAnimation.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftuianimation",
+  "app_name": "SwiftUIAnimation",
+  "minimum_ios": "17.0",
+  "scheme": "SwiftUIAnimation"
+}
