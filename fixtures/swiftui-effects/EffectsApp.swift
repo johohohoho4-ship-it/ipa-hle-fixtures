@@ -103,7 +103,9 @@ struct EffectsView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 4) {
+            GeometryReader { screen in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 4) {
                 Text(log.done ? "SFE_DONE" : "running")
                     .font(.caption2)
                     .accessibilityIdentifier("effects.status")
@@ -189,9 +191,11 @@ struct EffectsView: View {
                 Text("Titel: \(navigationTitleValue)")
                     .font(.caption2)
                     .measured("nav.body")
+                    }
+                    .padding(12)
+                    .frame(width: screen.size.width, alignment: .topLeading)
+                }
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .navigationTitle($navigationTitleValue)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
