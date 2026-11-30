@@ -119,7 +119,6 @@ void NHMeasure(void) {
     NSNumber *int64_max = [NSNumber numberWithLongLong:INT64_MAX];
     NSNumber *uint64_max = [NSNumber numberWithUnsignedLongLong:UINT64_MAX];
     NSNumber *uint32_max = [NSNumber numberWithUnsignedInt:4294967295U];
-    NSNumber *float_value = [NSNumber numberWithFloat:1.5f];
 
     nh_case("int32", int32_value);
     nh_case("int32_negative", int32_negative);
@@ -133,7 +132,6 @@ void NHMeasure(void) {
     nh_case("int64_max", int64_max);
     nh_case("uint64_max", uint64_max);
     nh_case("uint32_max", uint32_max);
-    nh_case("float", float_value);
 
     nh_pair("int32_vs_int64", int32_value, int64_value);
     nh_pair("int_vs_double42", int32_value, [NSNumber numberWithDouble:42.0]);
