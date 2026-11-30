@@ -3968,7 +3968,7 @@
     "fixtures/swiftui-observable/ipa-hle-fixture.json": "6a0a598b68f07c7e425529561a298b5cc6eda4e7604be924ecdff9bc43d9ba53",
     "fixtures/swiftui-presentation/FixtureReferenceUITests/FixtureReferenceUITests.swift": "78b473a479d4e948f2524c2f4090e21c42f5e5a99fd2af57c36ebd55b2f41a52",
     "fixtures/swiftui-presentation/Info.plist": "5bc0f2327adb279e92638faf20c89671a34164c18404e4e4f0317793291eab0b",
-    "fixtures/swiftui-presentation/PresentationApp.swift": "ac25f0b8c14df7078a91d87a7bc812ed457a8daca5da3d2cd986ed2c97970498",
+    "fixtures/swiftui-presentation/PresentationApp.swift": "78761d3a9110d3948ce3263f2ee6661613cd9934263912e6c230669e91101a66",
     "fixtures/swiftui-presentation/SwiftUIPresentation.xcodeproj/project.pbxproj": "52faeb891144d3aebcecd781bf201d6731f6e3fdaaabce43705ac7a87eabf6a1",
     "fixtures/swiftui-presentation/SwiftUIPresentation.xcodeproj/xcshareddata/xcschemes/SwiftUIPresentation.xcscheme": "2255f84c21ed3027d0bef4fe1bcce78da148f4fa083f0d226d0bdd7fc300a9b1",
     "fixtures/swiftui-presentation/ipa-hle-fixture.json": "2432ef9fceb55798ac4e4bdbc8a543c34863e172b6bbbb5219385129efa1a061",

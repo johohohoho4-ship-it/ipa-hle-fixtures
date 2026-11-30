@@ -336,12 +336,21 @@ struct H7ProbeView: View {
             step(0.4) { branch = 1 }
             step(1.0) { sheet1 = true }
             step(1.8) { nested = true }
-            step(2.5) { sheet1 = false }
-            step(3.1) { sheet2 = true }
-            step(3.8) { sheet2 = false; complete = true; log.add("H7P_DONE") }
+            step(2.6) { sheet1 = false }
+            step(2.9) { nested = false }
+            step(3.4) { sheet2 = true }
+            step(4.4) { sheet2 = false }
+            // Both bindings at once, which sheet the two modifiers present natively.
+            step(5.0) { sheet1 = true; sheet2 = true }
+            step(6.8) { sheet1 = false; sheet2 = false }
+            step(7.6) { complete = true; log.add("H7P_DONE") }
         }
-        .sheet(isPresented: $sheet1) { H7ProbeSheet(name: "S1", log: log, nested: $nested) }
-        .sheet(isPresented: $sheet2) { H7ProbeSheet(name: "S2", log: log, nested: .constant(false)) }
+        .sheet(isPresented: $sheet1, onDismiss: { log.add("H7P_DISMISS S1") }) {
+            H7ProbeSheet(name: "S1", log: log, nested: $nested)
+        }
+        .sheet(isPresented: $sheet2, onDismiss: { log.add("H7P_DISMISS S2") }) {
+            H7ProbeSheet(name: "S2", log: log, nested: .constant(false))
+        }
     }
 
     private func step(_ delay: Double, _ action: @escaping () -> Void) {
@@ -363,12 +372,24 @@ struct H7ProbeSheet: View {
     let name: String
     let log: H7ProbeLog
     @Binding var nested: Bool
+    @State private var framed = false
+
     var body: some View {
-        Text("sheet \(name)")
-            .onAppear { log.add("H7P_SHEET_APPEAR \(name)") }
-            .onDisappear { log.add("H7P_SHEET_DISAPPEAR \(name)") }
-            .sheet(isPresented: $nested) {
-                H7ProbeSheet(name: "N2", log: log, nested: .constant(false))
-            }
+        GeometryReader { geo in
+            Text("sheet \(name)")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .onAppear {
+                    if !framed {
+                        framed = true
+                        log.add("H7P_SHEET_FRAME \(name)=\(frameText(geo.frame(in: .global)))")
+                    }
+                }
+                .onDisappear { log.add("H7P_SHEET_DISAPPEAR \(name)") }
+        }
+        .sheet(isPresented: $nested) {
+            H7ProbeSheet(name: "N2", log: log, nested: .constant(false))
+        }
+        .onAppear { log.add("H7P_SHEET_APPEAR \(name)") }
+        .onDisappear { log.add("H7P_SHEET_GONE \(name)") }
     }
 }
