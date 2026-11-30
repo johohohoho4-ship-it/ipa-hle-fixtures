@@ -1,0 +1,7 @@
+{
+  "project": "NumberHash.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.numberhash",
+  "app_name": "NumberHash",
+  "minimum_ios": "15.0",
+  "scheme": "NumberHash"
+}
