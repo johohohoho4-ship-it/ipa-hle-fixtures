@@ -130,8 +130,8 @@ final class FixtureReferenceUITests: XCTestCase {
             usleep(100_000)
         }
         XCTAssertEqual(done.label, "complete")
-        let status = app.staticTexts["h7p.status"]
-        let report = (status.value as? String) ?? ""
+        let status = app.staticTexts["h7p.report"]
+        let report = status.label
         let attachment = XCTAttachment(string: report)
         attachment.name = "swiftui-presentation-h7-probe"
         attachment.lifetime = .keepAlways

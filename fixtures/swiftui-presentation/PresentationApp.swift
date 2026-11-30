@@ -320,7 +320,8 @@ struct H7ProbeView: View {
         VStack(spacing: 12) {
             Text("H7 probe")
                 .accessibilityIdentifier("h7p.status")
-                .accessibilityValue(log.text)
+            Text(log.text)
+                .accessibilityIdentifier("h7p.report")
             Text(complete ? "complete" : "running")
                 .accessibilityIdentifier("h7p.done")
             if branch == 0 {
