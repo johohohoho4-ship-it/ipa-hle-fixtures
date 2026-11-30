@@ -75,9 +75,41 @@ static void nh_pair(const char *name, NSNumber *left, NSNumber *right) {
     uint64_t left_hash = (uint64_t)left.hash;
     uint64_t right_hash = (uint64_t)right.hash;
     printf("NH_PAIR name=%s equal=%d hash_a=%llu hash_b=%llu hash_equal=%d\n",
-           name, left.isEqualToNumber(right) ? 1 : 0,
+           name, [left isEqualToNumber:right] ? 1 : 0,
            (unsigned long long)left_hash, (unsigned long long)right_hash,
            left_hash == right_hash ? 1 : 0);
+}
+
+// CoreFoundation's CFHashBytes (ELF hash) as used by __CFDataHash over at most 80 bytes.
+static uint32_t nh_hash_bytes(const uint8_t *bytes, size_t length) {
+    uint32_t value = 0;
+    for (size_t index = 0; index < length; index++) {
+        uint32_t step = ((value << 4) + bytes[index]) & 0xFFFFFFFFU;
+        uint32_t high = step & 0xF0000000U;
+        if (high) {
+            step ^= high >> 24;
+        }
+        value = step & ~high & 0xFFFFFFFFU;
+    }
+    return value;
+}
+
+static void nh_data(const char *name, NSData *data) {
+    size_t length = data.length;
+    size_t hashed = length < 80 ? length : 80;
+    uint64_t expected = nh_hash_bytes(data.bytes, hashed);
+    uint64_t actual = (uint64_t)data.hash;
+    printf("NH_DATA name=%s length=%zu hash=%llu expected=%llu match=%d\n",
+           name, length, (unsigned long long)actual, (unsigned long long)expected,
+           actual == expected ? 1 : 0);
+}
+
+static void nh_dictionary(const char *name, NSDictionary *dictionary) {
+    uint64_t expected = dictionary.count;
+    uint64_t actual = (uint64_t)dictionary.hash;
+    printf("NH_DICT name=%s count=%llu hash=%llu expected=%llu match=%d\n",
+           name, (unsigned long long)dictionary.count, (unsigned long long)actual,
+           (unsigned long long)expected, actual == expected ? 1 : 0);
 }
 
 void NHMeasure(void) {
@@ -117,6 +149,15 @@ void NHMeasure(void) {
     nh_pair("large_vs_double", large, [NSNumber numberWithDouble:9007199254740992.0]);
     nh_pair("uint64max_vs_neg1", uint64_max, [NSNumber numberWithInt:-1]);
     nh_pair("neg_vs_double", int32_negative, [NSNumber numberWithDouble:-42.0]);
+
+    uint8_t abc[] = {'a', 'b', 'c'};
+    uint8_t long_bytes[81];
+    for (size_t index = 0; index < sizeof(long_bytes); index++) {
+        long_bytes[index] = (uint8_t)('A' + (index % 26));
+    }
+    nh_data("abc", [NSData dataWithBytes:abc length:sizeof(abc)]);
+    nh_data("81_bytes", [NSData dataWithBytes:long_bytes length:sizeof(long_bytes)]);
+    nh_dictionary("two", @{@"k": @1, @"l": @2});
 
     printf("NH_DONE\n");
     fflush(stdout);
