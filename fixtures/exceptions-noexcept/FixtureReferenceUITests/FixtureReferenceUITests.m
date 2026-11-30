@@ -1,9 +1,51 @@
 #import <XCTest/XCTest.h>
+#import <dlfcn.h>
+#import <objc/runtime.h>
+
+// C7: the app is expected to crash on purpose (std::terminate from a noexcept
+// function). XCTest normally fails a test as soon as the app under test dies,
+// so the automatic crash report and the EDO connection error are replaced by
+// no-ops (the same recipe crash-on-action uses for intentional crashes). The
+// test then proves the terminated process itself with app.state.
+typedef void (^EDOClientErrorHandler)(NSError *error);
+typedef void (*EDOSetClientErrorHandlerFunction)(EDOClientErrorHandler handler);
 
 @interface FixtureReferenceUITests : XCTestCase
 @end
 
 @implementation FixtureReferenceUITests
+
++ (void)setUp {
+    [super setUp];
+    [self swizzleSelector:@selector(handleCrashUnderSymbol:)
+                 ofClass:(Class)objc_getClass("XCUIApplicationImpl")];
+    [self swizzleSelector:@selector(mayTerminateOutOfBandWithoutCrashReport)
+                 ofClass:(Class)objc_getClass("XCUIApplicationProcess")];
+    EDOSetClientErrorHandlerFunction setErrorHandler =
+        (EDOSetClientErrorHandlerFunction)dlsym(RTLD_DEFAULT, "EDOSetClientErrorHandler");
+    if (setErrorHandler != NULL) {
+        setErrorHandler(^(NSError *error) {});   // the app's death is expected, not an error
+    }
+}
+
++ (void)swizzleSelector:(SEL)selector ofClass:(Class)target {
+    if (target == Nil) {
+        return;
+    }
+    Method original = class_getInstanceMethod(target, selector);
+    Method replacement = class_getInstanceMethod([self class], selector);
+    if (original == NULL || replacement == NULL) {
+        return;
+    }
+    method_exchangeImplementations(original, replacement);
+}
+
+- (void)handleCrashUnderSymbol:(id)symbol {
+}
+
+- (BOOL)mayTerminateOutOfBandWithoutCrashReport {
+    return YES;
+}
 
 - (void)setUp {
     [super setUp];
@@ -33,12 +75,8 @@
     XCTAssertTrue([button waitForExistenceWithTimeout:5.0]);
     [button tap];
 
-    NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:30.0];
-    while (app.state != XCUIApplicationStateNotRunning && [deadline timeIntervalSinceNow] > 0.0) {
-        [NSThread sleepForTimeInterval:0.5];
-    }
-    XCTAssertEqual(app.state, XCUIApplicationStateNotRunning,
-                   @"A throw out of a noexcept function must terminate the app");
+    XCTAssertTrue([app waitForState:XCUIApplicationStateNotRunning timeout:20.0],
+                  @"A throw out of a noexcept function must terminate the app");
 }
 
 @end

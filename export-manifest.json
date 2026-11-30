@@ -3362,7 +3362,7 @@
     "fixtures/exceptions-noexcept/AppDelegate.m": "85f180a14c7e0b2959ab71778c05f22dae0271f762abba3653884e5d8329804d",
     "fixtures/exceptions-noexcept/Exceptions3.xcodeproj/project.pbxproj": "a7459e12dd2d63cf95f371c85ca7d3b59324ffbbfeb460ade7d814c82a0457bc",
     "fixtures/exceptions-noexcept/Exceptions3.xcodeproj/xcshareddata/xcschemes/Exceptions3.xcscheme": "167edc072d0a9ed6ef0c44706f6de6f6c40fbd0737f0467d7ec04705f206be12",
-    "fixtures/exceptions-noexcept/FixtureReferenceUITests/FixtureReferenceUITests.m": "ea46c58423431f90e0b3495b7fcafbbd59108a1dfc026a7e9af7516ecf8ce7cc",
+    "fixtures/exceptions-noexcept/FixtureReferenceUITests/FixtureReferenceUITests.m": "911fedd83b2a42416a1304db8c15d0155d1e009f8351ab89fea1d7fd777f713e",
     "fixtures/exceptions-noexcept/Info.plist": "d07091e680678c10cc602ca716d4e36572eb3f9322b1dd9bb3c54c5bf299a8c8",
     "fixtures/exceptions-noexcept/ViewController.h": "fd8483f5e9de1375b677a2a8ef7e0a37d9f79885266677ceb6735dac7e126744",
     "fixtures/exceptions-noexcept/ViewController.mm": "443a49d7c3a761d40b68cb4c61fbdc05de53b69be77df1314454a699e0f556b5",
