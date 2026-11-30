@@ -43,6 +43,8 @@ func valueLayoutCNoop() {}
     let setIndexLayout = MemoryLayout<SetIndexProbe<Int>>.size
     let dictionaryIndexLayout = MemoryLayout<DictionaryIndexProbe<Int>>.size
     let stringIndexLayout = MemoryLayout<StringIndexProbe<Int>>.size
+    let blockClass = BlockClassProbe(callback: {}, value: 7)
+    let thinClass = ThinClassProbe(callback: valueLayoutNoop, value: 7)
     return [
         "VL_CALL=\(probe.value)",
         "VL_SIZE=\(valueLayoutSize(probe))",
@@ -55,6 +57,10 @@ func valueLayoutCNoop() {}
         "VL_SET_INDEX_SIZE=\(setIndexLayout)",
         "VL_DICT_INDEX_SIZE=\(dictionaryIndexLayout)",
         "VL_STRING_INDEX_SIZE=\(stringIndexLayout)",
+        "VL_BLOCK_CLASS=\(blockClass.value)",
+        "VL_BLOCK_CLASS_SIZE=\(MemoryLayout<BlockClassProbe<Int>>.size)",
+        "VL_THIN_CLASS=\(thinClass.value)",
+        "VL_THIN_CLASS_SIZE=\(MemoryLayout<ThinClassProbe<Int>>.size)",
     ]
 }
 
@@ -92,4 +98,24 @@ struct StringIndexProbe<T> {
 
 @inline(never) func stringIndexSize<T>(_ probe: StringIndexProbe<T>) -> Int {
     MemoryLayout<StringIndexProbe<T>>.size
+}
+
+final class BlockClassProbe<T> {
+    var callback: @convention(block) () -> Void
+    var value: T
+
+    init(callback: @escaping @convention(block) () -> Void, value: T) {
+        self.callback = callback
+        self.value = value
+    }
+}
+
+final class ThinClassProbe<T> {
+    var callback: @convention(thin) () -> Void
+    var value: T
+
+    init(callback: @escaping @convention(thin) () -> Void, value: T) {
+        self.callback = callback
+        self.value = value
+    }
 }
