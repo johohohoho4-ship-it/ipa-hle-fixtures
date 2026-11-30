@@ -4,6 +4,8 @@ import Foundation
 /// completion lays the fields out via `swift_initStructMetadata`; a value
 /// witness table of an imported function type must not be mistaken for one
 /// the HLE models.
+@_alignment(16) struct EmptyAligned {}
+
 struct ThinFunctionProbe<T> {
     var callback: @convention(thin) () -> Void
     var value: T
@@ -43,9 +45,13 @@ func valueLayoutCNoop() {}
     let setIndexLayout = MemoryLayout<SetIndexProbe<Int>>.size
     let dictionaryIndexLayout = MemoryLayout<DictionaryIndexProbe<Int>>.size
     let stringIndexLayout = MemoryLayout<StringIndexProbe<Int>>.size
+    let emptyAlignedSize = MemoryLayout<EmptyAligned>.size
+    let emptyAlignedStride = MemoryLayout<EmptyAligned>.stride
     let blockClass = BlockClassProbe(callback: {}, value: 7)
     let thinClass = ThinClassProbe(callback: valueLayoutNoop, value: 7)
     return [
+        "VL_EMPTY_SIZE=\(emptyAlignedSize)",
+        "VL_EMPTY_STRIDE=\(emptyAlignedStride)",
         "VL_CALL=\(probe.value)",
         "VL_SIZE=\(valueLayoutSize(probe))",
         "VL_BLOCK=\(block.value)",
