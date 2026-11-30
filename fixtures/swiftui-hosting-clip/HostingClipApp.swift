@@ -299,20 +299,134 @@ final class ViewController: UIViewController {
     }
 }
 
+/// A kept proxy and a count of calls to the GeometryReader's content closure.
+/// Recording either leaves the reader's observed revision unchanged.
+final class GlobalMoveSample: ObservableObject {
+    @Published var revision = 0
+    private(set) var first: GeometryProxy?
+    private(set) var latest = CGRect.zero
+    private(set) var calls = 0
+
+    func record(_ proxy: GeometryProxy) {
+        if first == nil { first = proxy }
+        latest = proxy.frame(in: .global)
+        calls += 1
+    }
+}
+
+struct GlobalMoveRoot: View {
+    @ObservedObject var sample: GlobalMoveSample
+
+    var body: some View {
+        let revision = sample.revision
+        return GeometryReader { proxy in
+            sample.record(proxy)
+            return Text("Geometry \(revision)")
+        }
+    }
+}
+
+/// An opt-in probe, isolated from the swipe fixture. Shift one UIKit frame at a
+/// time after the first layout, then invalidate SwiftUI explicitly in a separate step.
+final class GlobalMoveController: UIViewController {
+    private let sample = GlobalMoveSample()
+    private lazy var hosted = UIHostingController(rootView: GlobalMoveRoot(sample: sample))
+    private let parentView = UIView(frame: CGRect(x: 36, y: 112, width: 240, height: 216))
+    private let status = UILabel(frame: CGRect(x: 24, y: 68, width: 280, height: 28))
+    private let phases = ["before", "host", "host-state", "parent", "parent-state", "window", "window-state"]
+    private var lines: [String] = []
+    private var originalSize = CGSize.zero
+    private var originalInsets = UIEdgeInsets.zero
+    private var started = false
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .white
+        status.text = "running"
+        status.accessibilityIdentifier = "shc.global.result"
+        view.addSubview(status)
+        view.addSubview(parentView)
+
+        addChild(hosted)
+        hosted.view.frame = CGRect(x: 12, y: 16, width: 184, height: 96)
+        parentView.addSubview(hosted.view)
+        hosted.didMove(toParent: self)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard !started else { return }
+        started = true
+        schedule(0)
+    }
+
+    private func schedule(_ stage: Int) {
+        // Separate the mutation and observation by a main-queue turn with time
+        // for UIKit and SwiftUI to finish their scheduled layout.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { self.advance(stage) }
+    }
+
+    private func advance(_ stage: Int) {
+        guard let window = view.window, let first = sample.first else {
+            status.text = "missing window or proxy"
+            return
+        }
+        let host = hosted.view!
+        if stage == 0 {
+            originalSize = host.bounds.size
+            originalInsets = host.safeAreaInsets
+        }
+        let insets = host.safeAreaInsets
+        let same = host.bounds.size == originalSize && insets == originalInsets ? 1 : 0
+        let windowFrame = text(window.frame)
+        let hostInWindow = text(host.convert(host.bounds, to: window))
+        let saved = text(first.frame(in: .global))
+        let latest = text(sample.latest)
+        let insetText = String(format: "%.2f,%.2f,%.2f,%.2f", insets.top, insets.left, insets.bottom, insets.right)
+        let line = "SHCG_\(phases[stage]) host=\(hostInWindow) window=\(windowFrame) safe=\(insetText) same=\(same) saved=\(saved) latest=\(latest) calls=\(sample.calls) revision=\(sample.revision)"
+        lines.append(line)
+        fixtureLog(line)
+
+        switch stage {
+        case 0:
+            host.frame = host.frame.offsetBy(dx: 14, dy: 20)
+        case 2:
+            parentView.frame = parentView.frame.offsetBy(dx: 8, dy: 16)
+        case 4:
+            window.frame = window.frame.offsetBy(dx: 4, dy: 12)
+        case 6:
+            status.accessibilityValue = lines.joined(separator: "\n")
+            status.text = "complete"
+            return
+        default:
+            sample.revision += 1
+        }
+        view.layoutIfNeeded()
+        schedule(stage + 1)
+    }
+
+    private func text(_ rect: CGRect) -> String {
+        String(format: "%.2f,%.2f,%.2f,%.2f", rect.minX, rect.minY, rect.width, rect.height)
+    }
+}
+
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let measureGlobalMove = getenv("IPA_HLE_H6_GLOBAL_MOVE") != nil
 #if targetEnvironment(simulator)
-        let log = NSTemporaryDirectory() + "ipa-hle-console.log"
-        log.withCString { _ = freopen($0, "w", stdout) }
-        setvbuf(stdout, nil, _IONBF, 0)
+        if !measureGlobalMove {
+            let log = NSTemporaryDirectory() + "ipa-hle-console.log"
+            log.withCString { _ = freopen($0, "w", stdout) }
+            setvbuf(stdout, nil, _IONBF, 0)
+        }
 #endif
         fixtureLog("SHC_START")
         let window = UIWindow(frame: UIScreen.main.bounds)
-        window.rootViewController = ViewController()
+        window.rootViewController = measureGlobalMove ? GlobalMoveController() : ViewController()
         window.makeKeyAndVisible()
         self.window = window
         return true

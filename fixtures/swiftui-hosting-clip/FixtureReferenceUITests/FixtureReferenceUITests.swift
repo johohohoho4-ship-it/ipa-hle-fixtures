@@ -201,6 +201,29 @@ final class FixtureReferenceUITests: XCTestCase {
         add(frames)
     }
 
+    func testMovedHostGlobalGeometry() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["IPA_HLE_H6_GLOBAL_MOVE"] = "1"
+        app.launch()
+
+        let status = app.staticTexts["shc.global.result"]
+        XCTAssertTrue(status.waitForExistence(timeout: 20))
+        wait(for: status, "complete")
+        let report = try XCTUnwrap(status.value as? String)
+        let attachment = XCTAttachment(string: report + "\n")
+        attachment.name = "swiftui-hosting-global-move"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+
+        let phases = ["before", "host", "host-state", "parent", "parent-state", "window", "window-state"]
+        let rows = report.split(separator: "\n")
+        XCTAssertEqual(rows.count, phases.count)
+        for (row, phase) in zip(rows, phases) {
+            XCTAssertTrue(row.hasPrefix("SHCG_\(phase) "))
+            XCTAssertTrue(row.contains(" same=1 "), "The host size and its safe area must stay fixed: \(row)")
+        }
+    }
+
     private func text(_ frame: CGRect) -> String {
         String(format: "%.2f,%.2f,%.2f,%.2f", frame.minX, frame.minY, frame.width, frame.height)
     }
