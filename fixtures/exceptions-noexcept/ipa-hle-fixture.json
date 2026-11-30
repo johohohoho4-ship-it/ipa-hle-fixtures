@@ -1,0 +1,7 @@
+{
+  "project": "Exceptions3.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.exceptionsnoexcept",
+  "app_name": "Exceptions3",
+  "minimum_ios": "15.0",
+  "scheme": "Exceptions3"
+}
