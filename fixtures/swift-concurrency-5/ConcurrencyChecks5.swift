@@ -17,6 +17,10 @@ final class Counter: @unchecked Sendable {
     }
 }
 
+enum CC5BodyError: Error {
+    case body
+}
+
 func concurrencyChecks5() async -> [String] {
     var lines: [String] = []
     lines.append("CC5_START")
@@ -52,6 +56,16 @@ func concurrencyChecks5() async -> [String] {
         throwingDiscardingAfter = group.isCancelled
     }
     lines.append("CC5_THROWING_DISCARDING=before=\(throwingDiscardingBefore),after=\(throwingDiscardingAfter)")
+
+    var throwingBodyCaught = false
+    do {
+        try await withThrowingDiscardingTaskGroup { _ in
+            throw CC5BodyError.body
+        }
+    } catch {
+        throwingBodyCaught = true
+    }
+    lines.append("CC5_THROWING_DISCARDING_BODY=caught:\(throwingBodyCaught)")
 
     let cancelled = Task { () -> String in
         while !Task.isCancelled {

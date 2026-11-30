@@ -3871,7 +3871,7 @@
     "fixtures/swift-concurrency-5/AppDelegate.swift": "2b287947abd4e19883af264e479042898029a1698ccd280f557b2f59b8aeee73",
     "fixtures/swift-concurrency-5/Concurrency5.xcodeproj/project.pbxproj": "265cd9da778b147a50190dffb654ed9275dd4c95d925dc83dfb08dcb88aa5b91",
     "fixtures/swift-concurrency-5/Concurrency5.xcodeproj/xcshareddata/xcschemes/Concurrency5.xcscheme": "058d227287421dfdeff5e79f231c7f1c5b6bc4f95be8f4dbed0335fd78934689",
-    "fixtures/swift-concurrency-5/ConcurrencyChecks5.swift": "8834f117d3ac02422a422c7bffd1384fd2950a58665d6c6e8d8abe20ecfc7fc3",
+    "fixtures/swift-concurrency-5/ConcurrencyChecks5.swift": "00c5402da439e402f6b9a5f4f33a335f77e1d74404bf0a1475f019508d2f6236",
     "fixtures/swift-concurrency-5/FixtureReferenceUITests/FixtureReferenceUITests.swift": "e6ee87d7d86c68c80ceaf34d6b594654cf0369872540aa15260e5cadc46d7da4",
     "fixtures/swift-concurrency-5/Info.plist": "6b9804886534390e17dffa265f67f27e1386517207264df5fed5c446512e3e39",
     "fixtures/swift-concurrency-5/ViewController.swift": "19082a6a1282226b7358b06f73dfc84db7a0786d17fe82945ba2f5bf7d20fe89",
