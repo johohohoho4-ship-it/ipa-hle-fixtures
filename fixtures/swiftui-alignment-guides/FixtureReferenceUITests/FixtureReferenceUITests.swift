@@ -35,7 +35,7 @@ final class FixtureReferenceUITests: XCTestCase {
         add(screenshot)
     }
 
-    func testAlignmentEdgesReportFramesAndLayoutCalls() {
+    func testZAlignmentEdgesReportFramesAndLayoutCalls() {
         let app = XCUIApplication()
         app.launch()
 

@@ -3901,7 +3901,7 @@
     "fixtures/swift-string-compare/ViewController.swift": "e474997ccff3bc9f7f952d8f51866c7880759f272c752af50605b48b93b0b392",
     "fixtures/swift-string-compare/ipa-hle-fixture.json": "133b4946354081c50f95e657540cc725d01c3e6f8fd302a1703d245f0d215df2",
     "fixtures/swiftui-alignment-guides/AlignmentGuidesApp.swift": "2cef21800b6ae1c15c5061e8e3ea88564db553f5245463ed171bec1aa138d6df",
-    "fixtures/swiftui-alignment-guides/FixtureReferenceUITests/FixtureReferenceUITests.swift": "f10a120c82681f8f2bcd6e4d80ec76f12b4767af711b70d56c1f8d4037475b53",
+    "fixtures/swiftui-alignment-guides/FixtureReferenceUITests/FixtureReferenceUITests.swift": "0c12ef9e4d4792fd8eaf25a35c72b8ce74108eca02a6fe541b4eef58e6b9b2c2",
     "fixtures/swiftui-alignment-guides/Info.plist": "6a4f5c0f0d5e3e773977749be142c45135516880f035974f128dbd1338cc13ed",
     "fixtures/swiftui-alignment-guides/SwiftUIAlignmentGuides.xcodeproj/project.pbxproj": "7f24c18b92b93d95bc6debb5c0cb580f2597ba2bed56d26aa47c449d75ad9fe1",
     "fixtures/swiftui-alignment-guides/SwiftUIAlignmentGuides.xcodeproj/xcshareddata/xcschemes/SwiftUIAlignmentGuides.xcscheme": "794634c1d242ef7e81e06764f0bc68ca000b9c299d09874e414872c38b409cba",
