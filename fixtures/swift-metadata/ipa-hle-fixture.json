@@ -1,0 +1,7 @@
+{
+  "project": "SwiftMetadata.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftmetadata",
+  "app_name": "SwiftMetadata",
+  "minimum_ios": "15.0",
+  "scheme": "SwiftMetadata"
+}
