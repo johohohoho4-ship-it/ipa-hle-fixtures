@@ -1,0 +1,7 @@
+{
+  "project": "SwiftObjCDeinit.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftobjcdeinit",
+  "app_name": "SwiftObjCDeinit",
+  "minimum_ios": "15.0",
+  "scheme": "SwiftObjCDeinit"
+}
