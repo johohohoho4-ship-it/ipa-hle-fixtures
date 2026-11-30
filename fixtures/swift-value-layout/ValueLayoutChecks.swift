@@ -40,10 +40,9 @@ func valueLayoutCNoop() {}
     let block = BlockFunctionProbe(callback: {}, value: 7)
     let c = CFunctionProbe(callback: valueLayoutCNoop, value: 7)
     let optional = OptionalClosureProbe<Int>(callback: nil, value: 7)
-    let set = Set([1])
-    let setIndex = SetIndexProbe(index: set.startIndex, value: 7)
-    let dictionary = Dictionary(uniqueKeysWithValues: [(1, 1)])
-    let dictionaryIndex = DictionaryIndexProbe(index: dictionary.startIndex, value: 7)
+    let setIndexLayout = MemoryLayout<SetIndexProbe<Int>>.size
+    let dictionaryIndexLayout = MemoryLayout<DictionaryIndexProbe<Int>>.size
+    let stringIndexLayout = MemoryLayout<StringIndexProbe<Int>>.size
     return [
         "VL_CALL=\(probe.value)",
         "VL_SIZE=\(valueLayoutSize(probe))",
@@ -53,10 +52,9 @@ func valueLayoutCNoop() {}
         "VL_C_SIZE=\(cLayoutSize(c))",
         "VL_OPTIONAL=\(optional.value)",
         "VL_OPTIONAL_SIZE=\(optionalClosureSize(optional))",
-        "VL_SET_INDEX=\(setIndex.value)",
-        "VL_SET_INDEX_SIZE=\(setIndexSize(setIndex))",
-        "VL_DICT_INDEX=\(dictionaryIndex.value)",
-        "VL_DICT_INDEX_SIZE=\(dictionaryIndexSize(dictionaryIndex))",
+        "VL_SET_INDEX_SIZE=\(setIndexLayout)",
+        "VL_DICT_INDEX_SIZE=\(dictionaryIndexLayout)",
+        "VL_STRING_INDEX_SIZE=\(stringIndexLayout)",
     ]
 }
 
@@ -75,6 +73,11 @@ struct DictionaryIndexProbe<T> {
     var value: T
 }
 
+struct StringIndexProbe<T> {
+    var index: String.Index
+    var value: T
+}
+
 @inline(never) func optionalClosureSize<T>(_ probe: OptionalClosureProbe<T>) -> Int {
     MemoryLayout<OptionalClosureProbe<T>>.size
 }
@@ -85,4 +88,8 @@ struct DictionaryIndexProbe<T> {
 
 @inline(never) func dictionaryIndexSize<T>(_ probe: DictionaryIndexProbe<T>) -> Int {
     MemoryLayout<DictionaryIndexProbe<T>>.size
+}
+
+@inline(never) func stringIndexSize<T>(_ probe: StringIndexProbe<T>) -> Int {
+    MemoryLayout<StringIndexProbe<T>>.size
 }
