@@ -99,6 +99,7 @@ struct SwiftUIAlignmentGuidesApp: App {
 struct ContentView: View {
     @ObservedObject private var log = FrameLog.shared
     @State private var showSheet = false
+    @State private var showEdges = false
 
     var body: some View {
         // a GeometryReader places its content at its top-leading corner without asking its guides
@@ -252,6 +253,12 @@ struct ContentView: View {
         }
         .background(Color.white)
         .measured("root")
+        .overlay(alignment: .topTrailing) {
+            Button("Edges") { showEdges = true }
+                .accessibilityIdentifier("guides.edges")
+                .padding()
+                .sheet(isPresented: $showEdges) { EdgesProbe() }
+        }
         .sheet(isPresented: $showSheet) { SheetProbe() }
     }
 }
@@ -361,6 +368,123 @@ struct SheetProbe: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                 SheetFrameLog.shared.flush()
                 fixtureLog("SWA_SHEET_CALLS=\(SheetGuideCalls.shared.count)")
+            }
+        }
+    }
+}
+
+
+/// Calls of the custom ``Layout``'s ``sizeThatFits`` in the edges probe.
+final class EdgeLayoutCalls {
+    static let shared = EdgeLayoutCalls()
+    private let lock = NSLock()
+    private var calls = 0
+
+    func bump() {
+        lock.lock()
+        calls += 1
+        lock.unlock()
+    }
+
+    var count: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return calls
+    }
+}
+
+/// A small custom ``Layout``: its frame is fixed, but the number of times SwiftUI asks it is
+/// the transitive call count that H3 left open.
+struct CountingLayout: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        EdgeLayoutCalls.shared.bump()
+        return CGSize(width: 40, height: 20)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for subview in subviews {
+            subview.place(at: bounds.origin, proposal: ProposedViewSize(width: 40, height: 20))
+        }
+    }
+}
+
+/// Frames of the edges sheet, flushed after its own layout pass.
+final class EdgeFrameLog {
+    static let shared = EdgeFrameLog()
+    private var frames: [String: String] = [:]
+    private let lock = NSLock()
+
+    func record(_ name: String, _ frame: CGRect) {
+        let text = String(format: "%.2f,%.2f,%.2f,%.2f",
+                          frame.minX, frame.minY, frame.width, frame.height)
+        lock.lock()
+        frames[name] = text
+        lock.unlock()
+    }
+
+    func flush() {
+        lock.lock()
+        let snapshot = frames
+        lock.unlock()
+        for name in snapshot.keys.sorted() {
+            fixtureLog("SWE_\(name)=\(snapshot[name]!)")
+        }
+        fixtureLog("SWE_DONE")
+    }
+}
+
+struct EdgeMeasured: ViewModifier {
+    let name: String
+
+    func body(content: Content) -> some View {
+        content.background(GeometryReader { proxy in
+            Color.clear.onAppear {
+                EdgeFrameLog.shared.record(name, proxy.frame(in: .global))
+            }
+        })
+    }
+}
+
+extension View {
+    func edgeMeasured(_ name: String) -> some View {
+        modifier(EdgeMeasured(name: name))
+    }
+}
+
+/// A second sheet for the two remaining H3 gaps: a multi-child stack whose two children both
+/// carry explicit guides, and the transitive call count of a custom ``Layout`` in three nests.
+struct EdgesProbe: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top, spacing: 0) {
+                Color.red.frame(width: 20, height: 10)
+                    .alignmentGuide(.top) { _ in 5 }
+                    .edgeMeasured("pair.a")
+                Color.blue.frame(width: 20, height: 10)
+                    .alignmentGuide(.top) { _ in 15 }
+                    .edgeMeasured("pair.b")
+                Color.green.frame(width: 20, height: 20)
+                    .edgeMeasured("pair.c")
+            }.edgeMeasured("pair.row")
+            VStack(spacing: 0) {
+                VStack(spacing: 0) {
+                    VStack(spacing: 0) {
+                        CountingLayout {
+                            Color.red.frame(width: 40, height: 20)
+                        }.edgeMeasured("custom.layout")
+                    }.edgeMeasured("custom.v3")
+                }.edgeMeasured("custom.v2")
+            }.edgeMeasured("custom.v1")
+            Text("SWE_DONE")
+                .accessibilityIdentifier("edges.status")
+        }
+        .padding(16)
+        .background(Color.white)
+        .edgeMeasured("edges.content")
+        .onAppear {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                EdgeFrameLog.shared.flush()
+                fixtureLog("SWE_custom_calls=\(EdgeLayoutCalls.shared.count)")
             }
         }
     }
