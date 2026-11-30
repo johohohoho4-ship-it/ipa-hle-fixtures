@@ -313,7 +313,7 @@ static NSUInteger F2IndexOf(NSString *step) {
                              @"hiddenLeaf", @"sibling", @"unclipped"]) {
         NSString *step = [@"layout:" stringByAppendingString:name];
         F2Check([@"order_has_" stringByAppendingString:name],
-                [F2Order containsObject:step],
+                F2IndexOf(step) != NSNotFound,
                 [NSString stringWithFormat:@"index=%lu count=%lu",
                  (unsigned long)F2IndexOf(step),
                  (unsigned long)[F2Order count]]);
