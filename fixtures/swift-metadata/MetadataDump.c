@@ -218,30 +218,50 @@ void md_dump(void) {
         printf("MD_ERROR no_image\n");
         return;
     }
-    const struct segment_command_64 *text = NULL;
     const uint8_t *cursor = (const uint8_t *)header + sizeof(*header);
+    uintptr_t text_vmaddr = 0;
+    uint64_t last_vmaddr = 0;
     for (uint32_t index = 0; index < header->ncmds; index++) {
         const struct load_command *command = (const struct load_command *)cursor;
         if (command->cmd == LC_SEGMENT_64) {
             const struct segment_command_64 *segment = (const struct segment_command_64 *)cursor;
             if (strncmp(segment->segname, "__TEXT", sizeof(segment->segname)) == 0) {
-                text = segment;
-                break;
+                text_vmaddr = segment->vmaddr;
+            }
+            if (segment->vmaddr + segment->vmsize > last_vmaddr) {
+                last_vmaddr = segment->vmaddr + segment->vmsize;
             }
         }
         cursor += command->cmdsize;
     }
-    if (text == NULL) {
+    if (text_vmaddr == 0) {
         printf("MD_ERROR no_text\n");
         return;
     }
-    uintptr_t slide = (uintptr_t)header - (uintptr_t)text->vmaddr;
+    uintptr_t slide = (uintptr_t)header - text_vmaddr;
     g_image_base = (const uint8_t *)header;
-    g_image_end = g_image_base + text->vmsize;
+    g_image_end = (const uint8_t *)(slide + last_vmaddr);
 
-    const struct section_64 *types_section = md_find_section(text, "__swift5_types");
-    const struct section_64 *fieldmd_section = md_find_section(text, "__swift5_fieldmd");
-    const struct section_64 *proto_section = md_find_section(text, "__swift5_proto");
+    const struct section_64 *types_section = NULL;
+    const struct section_64 *fieldmd_section = NULL;
+    const struct section_64 *proto_section = NULL;
+    cursor = (const uint8_t *)header + sizeof(*header);
+    for (uint32_t index = 0; index < header->ncmds; index++) {
+        const struct load_command *command = (const struct load_command *)cursor;
+        if (command->cmd == LC_SEGMENT_64) {
+            const struct segment_command_64 *segment = (const struct segment_command_64 *)cursor;
+            if (types_section == NULL) {
+                types_section = md_find_section(segment, "__swift5_types");
+            }
+            if (fieldmd_section == NULL) {
+                fieldmd_section = md_find_section(segment, "__swift5_fieldmd");
+            }
+            if (proto_section == NULL) {
+                proto_section = md_find_section(segment, "__swift5_proto");
+            }
+        }
+        cursor += command->cmdsize;
+    }
     if (types_section == NULL || proto_section == NULL) {
         printf("MD_ERROR sections types=%d proto=%d\n",
                types_section != NULL, proto_section != NULL);
