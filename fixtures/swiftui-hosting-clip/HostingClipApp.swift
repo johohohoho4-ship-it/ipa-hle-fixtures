@@ -416,7 +416,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let measureGlobalMove = getenv("IPA_HLE_H6_GLOBAL_MOVE") != nil
+        let measureGlobalMove = "IPA_HLE_H6_GLOBAL_MOVE".withCString { getenv($0) != nil }
 #if targetEnvironment(simulator)
         if !measureGlobalMove {
             let log = NSTemporaryDirectory() + "ipa-hle-console.log"
