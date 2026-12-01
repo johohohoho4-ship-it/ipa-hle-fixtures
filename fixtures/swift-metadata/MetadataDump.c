@@ -218,6 +218,7 @@ void md_dump(void) {
         printf("MD_ERROR no_image\n");
         return;
     }
+    printf("MD_HEADER ncmds=%u sizeofcmds=%u\n", header->ncmds, header->sizeofcmds);
     const uint8_t *cursor = (const uint8_t *)header + sizeof(*header);
     uintptr_t text_vmaddr = 0;
     uint64_t last_vmaddr = 0;
@@ -225,6 +226,8 @@ void md_dump(void) {
         const struct load_command *command = (const struct load_command *)cursor;
         if (command->cmd == LC_SEGMENT_64) {
             const struct segment_command_64 *segment = (const struct segment_command_64 *)cursor;
+            printf("MD_SEG %s nsects=%u vmaddr=%llu\n", segment->segname, segment->nsects,
+                   (unsigned long long)segment->vmaddr);
             if (strncmp(segment->segname, "__TEXT", sizeof(segment->segname)) == 0) {
                 text_vmaddr = segment->vmaddr;
             }

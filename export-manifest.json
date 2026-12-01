@@ -3952,7 +3952,7 @@
     "fixtures/swift-metadata/AppDelegate.m": "85f180a14c7e0b2959ab71778c05f22dae0271f762abba3653884e5d8329804d",
     "fixtures/swift-metadata/FixtureReferenceUITests/FixtureReferenceUITests.m": "6ea3f80e149e442871e5bd10e9e2bb93ab7a195da53f0775161e13a2dac3a10e",
     "fixtures/swift-metadata/Info.plist": "76380c0df1e1c9ec5a86b669ec1cbeb247b243eb077ce646e98740678bd1a932",
-    "fixtures/swift-metadata/MetadataDump.c": "b13a4787ac556a8ca691e3fa22cecdef742c74c175d7ddbdecebb2f4e8a46ef5",
+    "fixtures/swift-metadata/MetadataDump.c": "eda066201b3a7add6e293380784099ab2d503b956e6fa6e6b8ee7a04201959fe",
     "fixtures/swift-metadata/MetadataDump.h": "ec56a3975f6430486637532383defeb5f73d050f95d6862014b9af5317e7b828",
     "fixtures/swift-metadata/SwiftMetadata.xcodeproj/project.pbxproj": "9c2f77f087d4d80560f63cb2a1cb79db99a517d8a928f62a6d0b17d49c3460fd",
     "fixtures/swift-metadata/SwiftMetadata.xcodeproj/xcshareddata/xcschemes/SwiftMetadata.xcscheme": "2d5219968a9c8bc6dfa5c7674eb148a79a1c087fa8debe5d7bebdee8e5318c1b",
