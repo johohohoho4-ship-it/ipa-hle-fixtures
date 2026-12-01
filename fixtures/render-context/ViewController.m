@@ -152,7 +152,7 @@
 
     UIGraphicsBeginImageContextWithOptions(CGSizeMake(64, 48), YES, 1.0);
     CGContextRef context = UIGraphicsGetCurrentContext();
-    CGContextSetRGBFillColor(context, 0, 0, 0, 1);
+    CGContextSetRGBFillColor(context, 1, 1, 1, 1);
     CGContextFillRect(context, CGRectMake(0, 0, 64, 48));
     [text renderInContext:context];
     UIImage *image = UIGraphicsGetImageFromCurrentImageContext();
@@ -165,7 +165,15 @@
                                                 kCGImageAlphaPremultipliedLast);
     CGContextDrawImage(bitmap, CGRectMake(0, 0, width, height), image.CGImage);
     size_t center = (24 * width + 32) * 4;
-    printf("RC_TEXT_PIXEL center=%d,%d,%d\n", pixels[center], pixels[center + 1], pixels[center + 2]);
+    size_t ink = 0;
+    for (size_t y = 8; y < 40; y++) {
+        for (size_t x = 8; x < 56; x++) {
+            size_t at = (y * width + x) * 4;
+            if (pixels[at] < 250 || pixels[at + 1] < 250 || pixels[at + 2] < 250) ink++;
+        }
+    }
+    printf("RC_TEXT_PIXEL center=%d,%d,%d ink=%lu\n", pixels[center], pixels[center + 1], pixels[center + 2],
+           (unsigned long)ink);
     CGContextRelease(bitmap);
     CGColorSpaceRelease(space);
     free(pixels);
@@ -197,8 +205,8 @@
     CGContextRef bitmap = CGBitmapContextCreate(pixels, width, height, 8, width * 4, space,
                                                 kCGImageAlphaPremultipliedLast);
     CGContextDrawImage(bitmap, CGRectMake(0, 0, width, height), image.CGImage);
-    size_t points[5] = {0, 40, 40 * width, 40 * width + 40, 20 * width + 20};
-    printf("RC_FRAC_PIXEL");
+    size_t points[5] = {20, 20 * width, 20 * width + 40, 40 * width + 20, 20 * width + 20};
+    printf("RC_FRAC_PIXEL edges_center");
     for (int i = 0; i < 5; i++) {
         size_t at = points[i] * 4;
         printf(" %d,%d,%d", pixels[at], pixels[at + 1], pixels[at + 2]);

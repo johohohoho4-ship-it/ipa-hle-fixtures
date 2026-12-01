@@ -3692,7 +3692,7 @@
     "fixtures/render-context/RenderContext.xcodeproj/project.pbxproj": "7bb1dada4cca69930664728f28dd6c558fa72e699c4f37a5005a66ac0bd6e27a",
     "fixtures/render-context/RenderContext.xcodeproj/xcshareddata/xcschemes/RenderContext.xcscheme": "3008b6d1545c51b39a893b339bc8baf01ccabc68598a8d001db15edf495e5798",
     "fixtures/render-context/ViewController.h": "fd8483f5e9de1375b677a2a8ef7e0a37d9f79885266677ceb6735dac7e126744",
-    "fixtures/render-context/ViewController.m": "04fd26b6e0a41191599a6f5ad0a162540b1eb87890798d146b542c0ab3b11ba8",
+    "fixtures/render-context/ViewController.m": "aea45711aea863698b79c8d8b4ca78f17efb445ce1ad7371a578571e1e6f54fa",
     "fixtures/render-context/ipa-hle-fixture.json": "01867898d874c193c3199f12c7dac35de806a44071a500f153a17fcdc357d8f0",
     "fixtures/render-context/main.m": "e0aee4dc85a552fdd461ebf461bf548c972d1a3d126f57c380100b05906efc4a",
     "fixtures/runloop-clock-order/AppDelegate.h": "1ebacce07b7c240555dc01e5835784e4bf43a010e539cccb281481f17f0b6be8",
