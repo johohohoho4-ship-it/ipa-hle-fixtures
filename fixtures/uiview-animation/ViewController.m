@@ -58,10 +58,8 @@
     self.bucket = bucket;
     CALayer *presented = self.square.layer.presentationLayer;
     CALayer *layer = presented ?: self.square.layer;
-    CGRect frame = layer.frame;
-    printf("UVA_SAMPLE phase=%s t=%.3f model_alpha=%.3f presented_alpha=%.3f model_x=%.3f presented_x=%.3f\n",
-           self.phase.UTF8String, elapsed, self.square.alpha, layer.opacity,
-           self.square.frame.origin.x, frame.origin.x);
+    printf("UVA_SAMPLE phase=%s t=%.3f model_alpha=%.3f presented_alpha=%.3f\n",
+           self.phase.UTF8String, elapsed, self.square.alpha, layer.opacity);
 }
 
 - (void)linear:(id)sender {
