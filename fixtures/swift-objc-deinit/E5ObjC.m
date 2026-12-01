@@ -26,6 +26,32 @@ void e5_log_count(const char *tag, id object) {
     e5_log(buffer);
 }
 
+static const char *e5_text(int code) {
+    switch (code) {
+        case 0: return "E5_START";
+        case 1: return "E5_CAST_MIDDLE=1";
+        case 2: return "E5_CAST_MIDDLE=0";
+        case 3: return "E5_CAST_CONTROLLER=1";
+        case 4: return "E5_CAST_CONTROLLER=0";
+        case 5: return "E5_COUNT_INITIAL";
+        case 6: return "E5_COUNT_RETAINED";
+        case 7: return "E5_COUNT_RELEASED";
+        case 8: return "E5_RELEASE_BEGIN";
+        case 9: return "E5_RELEASE_END";
+        case 10: return "E5_DONE";
+        case 11: return "E5_DEINIT E5Leaf";
+        default: return "E5_UNKNOWN";
+    }
+}
+
+void e5_mark(int code) {
+    e5_log(e5_text(code));
+}
+
+void e5_mark_count(int code, id object) {
+    e5_log_count(e5_text(code), object);
+}
+
 void e5_retain(id object) {
     if (object != nil) {
         (void)CFRetain((__bridge CFTypeRef)object);
