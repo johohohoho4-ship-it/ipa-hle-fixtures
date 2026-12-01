@@ -128,9 +128,9 @@
 }
 
 - (void)startTransition:(id)sender {
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 200 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
         CFTimeInterval start = CACurrentMediaTime();
-        printf("UVAR_TRANSITION begin\n");
+        printf("UVAR_TRANSITION begin wall=%.6f\n", NSDate.date.timeIntervalSince1970);
         [UIView transitionWithView:self.square duration:6.0 options:UIViewAnimationOptionTransitionCrossDissolve
                         animations:^{ self.square.backgroundColor = UIColor.blueColor; }
                         completion:^(BOOL finished) {

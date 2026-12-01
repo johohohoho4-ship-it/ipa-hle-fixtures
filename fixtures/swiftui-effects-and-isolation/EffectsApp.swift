@@ -2,8 +2,8 @@ import SwiftUI
 import Darwin
 
 private func log(_ name: String, _ rect: CGRect) {
-    let line = String(format: "H3R_%@=%.2f,%.2f,%.2f,%.2f\n",
-                      name, rect.minX, rect.minY, rect.width, rect.height)
+    let frame = String(format: "%.2f,%.2f,%.2f,%.2f", rect.minX, rect.minY, rect.width, rect.height)
+    let line = "H3R_\(name)=\(frame)\n"
     _ = line.withCString { write(1, $0, strlen($0)) }
 }
 
@@ -39,7 +39,7 @@ private struct EffectGrid: View {
                     return effect.offset(x: 18, y: 10)
                 }
                 .measured("offset")
-            Color.black
+            Color.primary
                 .aspectRatio(2, contentMode: .fit)
                 .measured("aspect.content")
                 .frame(width: 80, height: 16)
@@ -81,7 +81,7 @@ private struct IsolationGrid: View {
     }
 }
 
-private struct Content: View {
+private struct ProbeContent: View {
     @State private var showGuides = false
 
     var body: some View {
@@ -108,6 +108,6 @@ struct SwiftUIEffectsIsolationApp: App {
     }
 
     var body: some Scene {
-        WindowGroup { Content() }
+        WindowGroup { ProbeContent() }
     }
 }

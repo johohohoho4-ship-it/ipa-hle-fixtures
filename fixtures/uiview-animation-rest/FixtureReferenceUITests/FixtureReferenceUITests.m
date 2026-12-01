@@ -21,7 +21,7 @@
     [NSThread sleepForTimeInterval:1.0];
     [self attachScreen:@"rest-transition-initial"];
     [app.buttons[@"rest.transition"] tap];
-    [NSThread sleepForTimeInterval:1.2];
+    [NSThread sleepForTimeInterval:2.4];
     [self attachScreen:@"rest-transition-early"];
     [NSThread sleepForTimeInterval:1.7];
     [self attachScreen:@"rest-transition-middle"];

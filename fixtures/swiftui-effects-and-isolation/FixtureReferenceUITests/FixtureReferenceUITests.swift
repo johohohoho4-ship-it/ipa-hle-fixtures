@@ -15,7 +15,8 @@ final class FixtureReferenceUITests: XCTestCase {
         XCTAssertTrue(toggle.waitForExistence(timeout: 20))
         capture("h3-effects")
         toggle.tap()
-        XCTAssertTrue(app.buttons["Show effects"].waitForExistence(timeout: 10))
+        expectation(for: NSPredicate(format: "label == %@", "Show effects"), evaluatedWith: toggle)
+        waitForExpectations(timeout: 10)
         capture("h3-guide-boundaries")
     }
 }
