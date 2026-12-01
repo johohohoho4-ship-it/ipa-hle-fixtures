@@ -1,0 +1,7 @@
+{
+  "project": "KeychainPersistence.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.keychainpersistence",
+  "app_name": "KeychainPersistence",
+  "minimum_ios": "15.0",
+  "scheme": "KeychainPersistence"
+}

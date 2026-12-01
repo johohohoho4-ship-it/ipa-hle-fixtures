@@ -1,0 +1,7 @@
+{
+  "project": "PasteboardServices.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.pasteboardservices",
+  "app_name": "PasteboardServices",
+  "minimum_ios": "15.0",
+  "scheme": "PasteboardServices"
+}
