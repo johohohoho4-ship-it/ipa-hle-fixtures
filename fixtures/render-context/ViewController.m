@@ -17,6 +17,9 @@
     [self capacityChecks];
     [self randomChecks];
     [self renderChecks];
+    [self g1LayerChecks];
+    [self g1TextChecks];
+    [self g1FractionalChecks];
     UILabel *status = [[UILabel alloc] initWithFrame:CGRectMake(20, 520, 340, 40)];
     status.text = @"RC_DONE";
     status.accessibilityIdentifier = @"rc.status";
@@ -87,6 +90,120 @@
            pixels[red], pixels[red + 1], pixels[red + 2],
            pixels[blue], pixels[blue + 1], pixels[blue + 2],
            pixels[outside], pixels[outside + 1], pixels[outside + 2]);
+    CGContextRelease(bitmap);
+    CGColorSpaceRelease(space);
+    free(pixels);
+}
+
+@end
+
+// G1-native additions: +layer subclasses, CATextLayer with foregroundColor=nil,
+// and a fractional renderInContext bounds with an offset bounds origin.
+@interface RCPlainLayer : CALayer
+@end
+@implementation RCPlainLayer
+@end
+
+@interface RCGradientLayer : CAGradientLayer
+@end
+@implementation RCGradientLayer
+@end
+
+@interface RCShapeLayer : CAShapeLayer
+@end
+@implementation RCShapeLayer
+@end
+
+@interface RCView : UIView
+@end
+@implementation RCView
++ (Class)layerClass {
+    return [RCPlainLayer class];
+}
+@end
+
+@interface ViewController (G1Native)
+- (void)g1LayerChecks;
+- (void)g1TextChecks;
+- (void)g1FractionalChecks;
+@end
+
+@implementation ViewController (G1Native)
+
+- (void)g1LayerChecks {
+    RCPlainLayer *plain = [RCPlainLayer layer];
+    RCGradientLayer *gradient = [RCGradientLayer layer];
+    RCShapeLayer *shape = [RCShapeLayer layer];
+    RCView *view = [[RCView alloc] initWithFrame:CGRectMake(0, 0, 10, 10)];
+    printf("RC_LAYER plain=%s gradient=%s shape=%s view=%s base=%s new=%s\n",
+           object_getClassName(plain), object_getClassName(gradient), object_getClassName(shape),
+           object_getClassName(view.layer), object_getClassName([CALayer layer]),
+           object_getClassName([[RCPlainLayer alloc] init]));
+}
+
+- (void)g1TextChecks {
+    CATextLayer *text = [CATextLayer layer];
+    text.frame = CGRectMake(0, 0, 64, 48);
+    text.string = @"A";
+    text.fontSize = 36;
+    text.foregroundColor = nil;
+    printf("RC_TEXT nil=%d string=%s fontSize=%.1f\n", text.foregroundColor == NULL,
+           [(NSString *)text.string UTF8String], text.fontSize);
+
+    UIGraphicsBeginImageContextWithOptions(CGSizeMake(64, 48), YES, 1.0);
+    CGContextRef context = UIGraphicsGetCurrentContext();
+    CGContextSetRGBFillColor(context, 0, 0, 0, 1);
+    CGContextFillRect(context, CGRectMake(0, 0, 64, 48));
+    [text renderInContext:context];
+    UIImage *image = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+
+    size_t width = 64, height = 48;
+    unsigned char *pixels = calloc(width * height * 4, 1);
+    CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
+    CGContextRef bitmap = CGBitmapContextCreate(pixels, width, height, 8, width * 4, space,
+                                                kCGImageAlphaPremultipliedLast);
+    CGContextDrawImage(bitmap, CGRectMake(0, 0, width, height), image.CGImage);
+    size_t center = (24 * width + 32) * 4;
+    printf("RC_TEXT_PIXEL center=%d,%d,%d\n", pixels[center], pixels[center + 1], pixels[center + 2]);
+    CGContextRelease(bitmap);
+    CGColorSpaceRelease(space);
+    free(pixels);
+}
+
+- (void)g1FractionalChecks {
+    UIView *tree = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 40.5, 40.5)];
+    tree.backgroundColor = [UIColor colorWithRed:1 green:0 blue:0 alpha:1];
+    tree.layer.cornerRadius = 8;
+    tree.layer.bounds = CGRectMake(0.5, 0.25, 40.5, 40.5);
+    UIView *child = [[UIView alloc] initWithFrame:CGRectMake(10.25, 10.25, 20, 20)];
+    child.backgroundColor = [UIColor colorWithRed:0 green:0 blue:1 alpha:1];
+    [tree addSubview:child];
+
+    CGSize size = CGSizeMake(ceil(40.5), ceil(40.5));
+    UIGraphicsBeginImageContextWithOptions(size, YES, 1.0);
+    CGContextRef context = UIGraphicsGetCurrentContext();
+    [tree.layer renderInContext:context];
+    UIImage *image = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    printf("RC_FRAC bounds=%.1f,%.1f,%.1f,%.1f image=%.1f,%.1f pixels=%lu\n",
+           tree.layer.bounds.origin.x, tree.layer.bounds.origin.y, tree.layer.bounds.size.width,
+           tree.layer.bounds.size.height, image.size.width, image.size.height,
+           (unsigned long)(image.CGImage ? CGImageGetWidth(image.CGImage) : 0));
+
+    size_t width = 41, height = 41;
+    unsigned char *pixels = calloc(width * height * 4, 1);
+    CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
+    CGContextRef bitmap = CGBitmapContextCreate(pixels, width, height, 8, width * 4, space,
+                                                kCGImageAlphaPremultipliedLast);
+    CGContextDrawImage(bitmap, CGRectMake(0, 0, width, height), image.CGImage);
+    size_t points[5] = {0, 40, 40 * width, 40 * width + 40, 20 * width + 20};
+    printf("RC_FRAC_PIXEL");
+    for (int i = 0; i < 5; i++) {
+        size_t at = points[i] * 4;
+        printf(" %d,%d,%d", pixels[at], pixels[at + 1], pixels[at + 2]);
+    }
+    printf("\n");
     CGContextRelease(bitmap);
     CGColorSpaceRelease(space);
     free(pixels);
