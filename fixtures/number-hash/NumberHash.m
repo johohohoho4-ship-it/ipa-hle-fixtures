@@ -69,7 +69,7 @@ static void nh_pair(const char *name, NSNumber *left, NSNumber *right) {
     uint64_t left_hash = (uint64_t)left.hash;
     uint64_t right_hash = (uint64_t)right.hash;
     printf("NH_PAIR name=%s equal=%d hash_a=%llu hash_b=%llu hash_equal=%d\n",
-           name, [left isEqualToNumber:right] ? 1 : 0,
+           name, [left isEqual:right] ? 1 : 0,
            (unsigned long long)left_hash, (unsigned long long)right_hash,
            left_hash == right_hash ? 1 : 0);
 }
