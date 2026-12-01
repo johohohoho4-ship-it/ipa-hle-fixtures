@@ -1,0 +1,7 @@
+{
+  "project": "PDFImages.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.pdfimages",
+  "app_name": "PDFImages",
+  "minimum_ios": "15.0",
+  "scheme": "PDFImages"
+}
