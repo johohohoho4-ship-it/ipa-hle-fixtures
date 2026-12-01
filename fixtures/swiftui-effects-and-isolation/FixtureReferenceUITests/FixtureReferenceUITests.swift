@@ -18,5 +18,11 @@ final class FixtureReferenceUITests: XCTestCase {
         expectation(for: NSPredicate(format: "label == %@", "Show effects"), evaluatedWith: toggle)
         waitForExpectations(timeout: 10)
         capture("h3-guide-boundaries")
+        let vertical = app.buttons["h3r.vertical"]
+        XCTAssertTrue(vertical.waitForExistence(timeout: 10))
+        vertical.tap()
+        expectation(for: NSPredicate(format: "label == %@", "Show horizontal guides"), evaluatedWith: vertical)
+        waitForExpectations(timeout: 10)
+        capture("h3-vertical-guides")
     }
 }

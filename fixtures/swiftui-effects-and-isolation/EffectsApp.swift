@@ -81,15 +81,62 @@ private struct IsolationGrid: View {
     }
 }
 
+private struct VerticalIsolationGrid: View {
+    private func guide(_ name: String, _ alignment: VerticalAlignment) -> some View {
+        Color.red.frame(width: 52, height: 16)
+            .measured(name)
+            .alignmentGuide(alignment) { _ in 7 }
+    }
+
+    private func row<Content: View>(_ name: String, _ alignment: VerticalAlignment,
+                                    @ViewBuilder _ content: () -> Content) -> some View {
+        HStack(alignment: alignment, spacing: 0) {
+            content().measured(name + ".container")
+            Color.blue.frame(width: 4, height: 20).measured(name + ".neighbor")
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 2) {
+            row("vtop.control", .top) { guide("vtop.control.inner", .top) }
+            row("vtop.geometry", .top) { GeometryReader { _ in guide("vtop.geometry.inner", .top) }.frame(width: 100, height: 30) }
+            row("vtop.scroll", .top) { ScrollView { guide("vtop.scroll.inner", .top) }.frame(width: 100, height: 30) }
+            row("vtop.list", .top) { List { guide("vtop.list.inner", .top) }.listStyle(.plain).frame(width: 100, height: 30) }
+            row("vtop.form", .top) { Form { guide("vtop.form.inner", .top) }.frame(width: 100, height: 30) }
+            row("vtop.nav", .top) { NavigationStack { guide("vtop.nav.inner", .top) }.frame(width: 100, height: 30) }
+            row("vtop.tabs", .top) { TabView { guide("vtop.tabs.inner", .top) }.frame(width: 100, height: 30) }
+
+            row("vbottom.control", .bottom) { guide("vbottom.control.inner", .bottom) }
+            row("vbottom.geometry", .bottom) { GeometryReader { _ in guide("vbottom.geometry.inner", .bottom) }.frame(width: 100, height: 30) }
+            row("vbottom.scroll", .bottom) { ScrollView { guide("vbottom.scroll.inner", .bottom) }.frame(width: 100, height: 30) }
+            row("vbottom.list", .bottom) { List { guide("vbottom.list.inner", .bottom) }.listStyle(.plain).frame(width: 100, height: 30) }
+            row("vbottom.form", .bottom) { Form { guide("vbottom.form.inner", .bottom) }.frame(width: 100, height: 30) }
+            row("vbottom.nav", .bottom) { NavigationStack { guide("vbottom.nav.inner", .bottom) }.frame(width: 100, height: 30) }
+            row("vbottom.tabs", .bottom) { TabView { guide("vbottom.tabs.inner", .bottom) }.frame(width: 100, height: 30) }
+        }
+        .frame(width: 240, alignment: .leading)
+        .measured("vertical-isolation")
+    }
+}
+
 private struct ProbeContent: View {
     @State private var showGuides = false
+    @State private var showVertical = false
 
     var body: some View {
         VStack {
             Button(showGuides ? "Show effects" : "Show guide boundaries") { showGuides.toggle() }
                 .accessibilityIdentifier("h3r.switch")
             if showGuides {
-                IsolationGrid()
+                Button(showVertical ? "Show horizontal guides" : "Show vertical guides") {
+                    showVertical.toggle()
+                }
+                .accessibilityIdentifier("h3r.vertical")
+                if showVertical {
+                    VerticalIsolationGrid()
+                } else {
+                    IsolationGrid()
+                }
             } else {
                 EffectGrid()
             }
