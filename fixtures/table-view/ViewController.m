@@ -116,20 +116,24 @@ static NSString *rgba(UIColor *c) {
         [self cellGeometry:10];
         [self selectedBackgroundGeometry:10 phase:@"reused"];
     } else if (self.step == 3) {                            // programmatic selection
-        NSIndexPath *path = [NSIndexPath indexPathForRow:1 inSection:0];
+        NSIndexPath *path = [NSIndexPath indexPathForRow:10 inSection:0];
         [self.table selectRowAtIndexPath:path animated:NO scrollPosition:UITableViewScrollPositionNone];
+        [self.table layoutIfNeeded];
         printf("TBL_SELECT selected=%ld\n", (long)self.table.indexPathForSelectedRow.row);
-        [self selectedBackgroundGeometry:1 phase:@"selected"];
+        [self selectedBackgroundGeometry:10 phase:@"selected"];
         [self.table deselectRowAtIndexPath:path animated:NO];
+        [self.table layoutIfNeeded];
         printf("TBL_SELECT selected=%d\n", self.table.indexPathForSelectedRow != nil);
-        [self selectedBackgroundGeometry:1 phase:@"deselected"];
+        [self selectedBackgroundGeometry:10 phase:@"deselected"];
 
         path = [NSIndexPath indexPathForRow:11 inSection:0];
         [self.table selectRowAtIndexPath:path animated:NO scrollPosition:UITableViewScrollPositionNone];
+        [self.table layoutIfNeeded];
         printf("TBL_SELECT selected=%ld\n", (long)self.table.indexPathForSelectedRow.row);
         [self cellGeometry:11];
         [self selectedBackgroundGeometry:11 phase:@"selected"];
         [self.table deselectRowAtIndexPath:path animated:NO];
+        [self.table layoutIfNeeded];
         printf("TBL_SELECT selected=%d\n", self.table.indexPathForSelectedRow != nil);
         [self selectedBackgroundGeometry:11 phase:@"deselected"];
     } else if (self.step == 4) {                            // scroll positions
