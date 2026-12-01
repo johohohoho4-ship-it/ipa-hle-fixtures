@@ -1,0 +1,7 @@
+{
+  "project": "NumberValues.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.numbervalues",
+  "app_name": "NumberValues",
+  "minimum_ios": "15.0",
+  "scheme": "NumberValues"
+}
