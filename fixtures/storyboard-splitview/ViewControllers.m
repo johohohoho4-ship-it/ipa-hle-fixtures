@@ -13,6 +13,7 @@ static NSMutableDictionary<NSString *, NSNumber *> *gPhaseSeqs = nil;
 static NSString *gPhase = @"portrait";
 static BOOL gSawLandscape = NO;
 static BOOL gDidInitialReport = NO;
+static BOOL gDidMeasureDisplayMode = NO;
 
 static const char *cstr(NSString *value) { return value ? value.UTF8String : "nil"; }
 
@@ -197,6 +198,21 @@ static NSString *storyboardIdentifier(UIViewController *controller) {
         printf("SPV_READY phase=%s viewControllers=%lu collapsed=%d displayMode=%ld\n",
                cstr(gPhase), (unsigned long)self.viewControllers.count, self.collapsed,
                (long)self.displayMode);
+        if (!gDidMeasureDisplayMode) {
+            gDidMeasureDisplayMode = YES;
+            UIBarButtonItem *item = self.displayModeButtonItem;
+            printf("SPV_DISPLAY phase=%s item=%d title=%s enabled=%d targetIsSplit=%d action=%s customView=%s style=%ld\n",
+                   cstr(gPhase), item != nil, item.title.length ? item.title.UTF8String : "nil",
+                   item.enabled, item.target == self,
+                   item.action ? NSStringFromSelector(item.action) : "nil",
+                   item.customView ? object_getClassName(item.customView) : "none",
+                   (long)item.style);
+            [self.view setNeedsLayout];
+            [self.view layoutIfNeeded];
+            printf("SPV_DISPLAY phase=%s afterLayout displayMode=%ld collapsed=%d itemTitle=%s\n",
+                   cstr(gPhase), (long)self.displayMode, self.collapsed,
+                   item.title.length ? item.title.UTF8String : "nil");
+        }
     }
 }
 
