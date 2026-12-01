@@ -13,6 +13,7 @@ static NSString *const kCell = @"cell";
 @property(nonatomic) NSInteger rows;
 @property(nonatomic) NSInteger step;
 @property(nonatomic) BOOL logCalls;
+@property(nonatomic) BOOL configureSelected;
 @end
 
 @implementation ViewController
@@ -43,6 +44,19 @@ static NSString *rgba(UIColor *c) {
            label.text.UTF8String, label.font.pointSize, rgba(label.textColor).UTF8String, rgba(cell.backgroundColor).UTF8String,
            rgba(cell.selectedBackgroundView.backgroundColor).UTF8String, cell.reuseIdentifier.UTF8String,
            (unsigned long)cell.subviews.count);
+}
+
+- (void)selectedBackgroundGeometry:(NSInteger)row phase:(NSString *)phase {
+    UITableViewCell *cell = [self.table cellForRowAtIndexPath:[NSIndexPath indexPathForRow:row inSection:0]];
+    UIView *view = cell.selectedBackgroundView;
+    if (!view) {
+        printf("TBL_SELBG row=%ld phase=%s view=none\n", (long)row, phase.UTF8String);
+        return;
+    }
+    printf("TBL_SELBG row=%ld phase=%s view=yes tag=%ld frame=%s hidden=%d alpha=%.3f color=%s inContent=%d inCell=%d\n",
+           (long)row, phase.UTF8String, (long)view.tag, rect(view.frame).UTF8String, view.hidden,
+           view.alpha, rgba(view.backgroundColor).UTF8String,
+           view.superview == cell.contentView, view.superview == cell);
 }
 
 - (void)viewDidLoad {
@@ -80,10 +94,12 @@ static NSString *rgba(UIColor *c) {
     printf("TBL_BEFORE step=%ld\n", (long)self.step);
     self.logCalls = YES;
     if (self.step == 1) {                                   // first load
+        self.configureSelected = YES;
         [self.table reloadData];
         [self.table layoutIfNeeded];
         [self state:@"loaded"];
         for (NSInteger row = 0; row < 3; row++) [self cellGeometry:row];
+        for (NSInteger row = 0; row < 3; row++) [self selectedBackgroundGeometry:row phase:@"loaded"];
         printf("TBL_RECT header=%s row0=%s row1=%s row6=%s\n", rect([self.table rectForHeaderInSection:0]).UTF8String,
                rect([self.table rectForRowAtIndexPath:[NSIndexPath indexPathForRow:0 inSection:0]]).UTF8String,
                rect([self.table rectForRowAtIndexPath:[NSIndexPath indexPathForRow:1 inSection:0]]).UTF8String,
@@ -98,13 +114,24 @@ static NSString *rgba(UIColor *c) {
         for (UITableViewCell *cell in self.table.visibleCells) reused += [before containsObject:@((NSUInteger)cell)];
         printf("TBL_REUSE reused=%lu of=%lu\n", (unsigned long)reused, (unsigned long)self.table.visibleCells.count);
         [self cellGeometry:10];
+        [self selectedBackgroundGeometry:10 phase:@"reused"];
     } else if (self.step == 3) {                            // programmatic selection
-        NSIndexPath *path = [NSIndexPath indexPathForRow:11 inSection:0];
+        NSIndexPath *path = [NSIndexPath indexPathForRow:1 inSection:0];
+        [self.table selectRowAtIndexPath:path animated:NO scrollPosition:UITableViewScrollPositionNone];
+        printf("TBL_SELECT selected=%ld\n", (long)self.table.indexPathForSelectedRow.row);
+        [self selectedBackgroundGeometry:1 phase:@"selected"];
+        [self.table deselectRowAtIndexPath:path animated:NO];
+        printf("TBL_SELECT selected=%d\n", self.table.indexPathForSelectedRow != nil);
+        [self selectedBackgroundGeometry:1 phase:@"deselected"];
+
+        path = [NSIndexPath indexPathForRow:11 inSection:0];
         [self.table selectRowAtIndexPath:path animated:NO scrollPosition:UITableViewScrollPositionNone];
         printf("TBL_SELECT selected=%ld\n", (long)self.table.indexPathForSelectedRow.row);
         [self cellGeometry:11];
+        [self selectedBackgroundGeometry:11 phase:@"selected"];
         [self.table deselectRowAtIndexPath:path animated:NO];
         printf("TBL_SELECT selected=%d\n", self.table.indexPathForSelectedRow != nil);
+        [self selectedBackgroundGeometry:11 phase:@"deselected"];
     } else if (self.step == 4) {                            // scroll positions
         NSIndexPath *path = [NSIndexPath indexPathForRow:50 inSection:0];
         UITableViewScrollPosition positions[] = {UITableViewScrollPositionTop, UITableViewScrollPositionMiddle,
@@ -131,6 +158,7 @@ static NSString *rgba(UIColor *c) {
             printf("TBL_KEEP row=%ld same_as_old_row=%ld\n", (long)row, (long)[before indexOfObject:@((NSUInteger)cell)]);
         }
         [self cellGeometry:2];
+        [self selectedBackgroundGeometry:2 phase:@"after-delete"];
     }
     self.logCalls = NO;
     printf("TBL_AFTER step=%ld\n", (long)self.step);
@@ -153,6 +181,21 @@ static NSString *rgba(UIColor *c) {
 }
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:kCell forIndexPath:indexPath];
+    if (self.configureSelected) {
+        if (self.logCalls) {
+            UIView *old = cell.selectedBackgroundView;
+            printf("TBL_SELBG_DEQUEUE row=%ld old=%s\n", (long)indexPath.row,
+                   old ? [NSString stringWithFormat:@"tag:%ld", (long)old.tag].UTF8String : "none");
+        }
+        UIView *selectedBackground = [[UIView alloc] initWithFrame:cell.bounds];
+        selectedBackground.tag = 700 + indexPath.row;
+        selectedBackground.backgroundColor = [UIColor colorWithRed:0.85 green:0.25 blue:0.15 alpha:1.0];
+        cell.selectedBackgroundView = selectedBackground;
+        if (self.logCalls) {
+            printf("TBL_SELBG_CONFIGURE row=%ld tag=%ld frame=%s\n", (long)indexPath.row,
+                   (long)selectedBackground.tag, rect(selectedBackground.frame).UTF8String);
+        }
+    }
     cell.textLabel.text = [NSString stringWithFormat:@"Row %ld", (long)indexPath.row];
     if (self.logCalls) printf("TBL_SRC cell row=%ld\n", (long)indexPath.row);
     return cell;

@@ -4173,7 +4173,7 @@
     "fixtures/table-view/TableViewFixture.xcodeproj/project.pbxproj": "4092dff1c6edf6caa5fd4824711b591ce52102a9fb6b80a75647724ebc7ed337",
     "fixtures/table-view/TableViewFixture.xcodeproj/xcshareddata/xcschemes/TableViewFixture.xcscheme": "45773e71ec79a8fa6c49095a54f2946db60019d4b416121b0abfdf5960c5e7e8",
     "fixtures/table-view/ViewController.h": "fd8483f5e9de1375b677a2a8ef7e0a37d9f79885266677ceb6735dac7e126744",
-    "fixtures/table-view/ViewController.m": "ccd6ef898ad7e6f476a0651112279e44d1ec0d5b940c77cb2d2d068e62a388fd",
+    "fixtures/table-view/ViewController.m": "820269c7f88f6b4682c5fa9b68aa2efcd286a78b823cb8b4b730f606789e1bc6",
     "fixtures/table-view/ipa-hle-fixture.json": "3e17ab78e5405b189a87ce690ab6470ed7e75f2678ceef28451c3115fba6733d",
     "fixtures/table-view/main.m": "e0aee4dc85a552fdd461ebf461bf548c972d1a3d126f57c380100b05906efc4a",
     "fixtures/tap-sequences/AppDelegate.h": "91288b6c1fb002191dc7e56388518bd96dafa7ececdd55b5cf27eae90d285dc0",
