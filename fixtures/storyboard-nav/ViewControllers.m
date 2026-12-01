@@ -147,16 +147,6 @@ static NSString *itemAction(UIBarButtonItem *item) {
         self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
         [self.navigationController.view layoutIfNeeded];
         printf("SB_REST collapse restoredTop=%.3f\n", self.view.safeAreaInsets.top);
-
-        UIBarButtonItem *imageItem = [[UIBarButtonItem alloc]
-            initWithImage:[[UIImage alloc] init] style:UIBarButtonItemStylePlain
-            target:self action:@selector(barAction:)];
-        UIBarButtonItem *customItem = [[UIBarButtonItem alloc]
-            initWithCustomView:[[UISwitch alloc] initWithFrame:CGRectMake(0, 0, 51, 31)]];
-        printf("SB_REST baritem image=%d imageTitle=%s imageEnabled=%d customView=%s customTitle=%s\n",
-               imageItem.image != nil, imageItem.title.length ? imageItem.title.UTF8String : "nil",
-               imageItem.enabled, customItem.customView ? object_getClassName(customItem.customView) : "none",
-               customItem.title.length ? customItem.title.UTF8String : "nil");
     }
 }
 - (void)viewDidDisappear:(BOOL)animated {
@@ -166,6 +156,18 @@ static NSString *itemAction(UIBarButtonItem *item) {
 - (IBAction)go:(id)sender {
     printf("SB_EVENT root go\n");
     [self performSegueWithIdentifier:@"toDetail" sender:sender];
+}
+- (IBAction)barItems:(id)sender {
+    printf("SB_EVENT root baritems\n");
+    UIBarButtonItem *imageItem = [[UIBarButtonItem alloc]
+        initWithImage:[[UIImage alloc] init] style:UIBarButtonItemStylePlain
+        target:self action:@selector(barAction:)];
+    UIBarButtonItem *customItem = [[UIBarButtonItem alloc]
+        initWithCustomView:[[UISwitch alloc] initWithFrame:CGRectMake(0, 0, 51, 31)]];
+    printf("SB_REST baritem image=%d imageTitle=%s imageEnabled=%d customView=%s customTitle=%s\n",
+           imageItem.image != nil, imageItem.title.length ? imageItem.title.UTF8String : "nil",
+           imageItem.enabled, customItem.customView ? object_getClassName(customItem.customView) : "none",
+           customItem.title.length ? customItem.title.UTF8String : "nil");
 }
 - (IBAction)barAction:(id)sender {
     printf("SB_REST barAction title=%s\n", ((UIBarButtonItem *)sender).title.UTF8String ?: "nil");

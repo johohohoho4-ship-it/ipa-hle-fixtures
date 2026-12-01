@@ -56,6 +56,14 @@
                                     <segue destination="modalVC" kind="presentation" identifier="toModal" id="modalSegue"/>
                                 </connections>
                             </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="baritemsButton">
+                                <rect key="frame" x="20" y="650" width="140" height="44"/>
+                                <accessibility key="accessibilityConfiguration" identifier="nav.baritems"/>
+                                <state key="normal" title="BarItems"/>
+                                <connections>
+                                    <action selector="barItems:" destination="rootVC" eventType="touchUpInside" id="baritemsAction"/>
+                                </connections>
+                            </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="customButton">
                                 <rect key="frame" x="20" y="285" width="140" height="44"/>
                                 <accessibility key="accessibilityConfiguration" identifier="nav.custom"/>
@@ -84,6 +92,10 @@
                             <constraint firstItem="customButton" firstAttribute="leading" secondItem="showButton" secondAttribute="leading" id="r14"/>
                             <constraint firstItem="customButton" firstAttribute="width" constant="140" id="r15"/>
                             <constraint firstItem="customButton" firstAttribute="height" constant="44" id="r16"/>
+                            <constraint firstItem="baritemsButton" firstAttribute="top" secondItem="customButton" secondAttribute="bottom" constant="10" id="r17"/>
+                            <constraint firstItem="baritemsButton" firstAttribute="leading" secondItem="showButton" secondAttribute="leading" id="r18"/>
+                            <constraint firstItem="baritemsButton" firstAttribute="width" constant="140" id="r19"/>
+                            <constraint firstItem="baritemsButton" firstAttribute="height" constant="44" id="r20"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Root" id="rootItem">

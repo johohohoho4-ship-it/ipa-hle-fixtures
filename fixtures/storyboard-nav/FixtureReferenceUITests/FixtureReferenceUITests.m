@@ -35,5 +35,6 @@
     [self shot:app name:@"5-custom"];
     [app.buttons[@"nav.pop"] tap];
     XCTAssertTrue([app.navigationBars[@"Root"] waitForExistenceWithTimeout:5]);
+    [app.buttons[@"nav.baritems"] tap];
 }
 @end

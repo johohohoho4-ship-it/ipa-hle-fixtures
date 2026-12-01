@@ -10,6 +10,7 @@
 @interface NavRootViewController : UIViewController
 - (IBAction)go:(id)sender;
 - (IBAction)barAction:(id)sender;
+- (IBAction)barItems:(id)sender;
 - (IBAction)unwindToRoot:(UIStoryboardSegue *)segue;
 @end
 
