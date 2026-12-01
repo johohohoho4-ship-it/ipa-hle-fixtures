@@ -3842,7 +3842,7 @@
     "fixtures/swift-arc/AppDelegate.swift": "2b287947abd4e19883af264e479042898029a1698ccd280f557b2f59b8aeee73",
     "fixtures/swift-arc/FixtureReferenceUITests/FixtureReferenceUITests.swift": "ec0cbde859b04eebb831c3fb49c52561c4eb25f955e8869173cf58551d207f96",
     "fixtures/swift-arc/Info.plist": "2514b3d2854a750be30736f67bfb66f274e89a382ad346d408c5f17f96de2489",
-    "fixtures/swift-arc/SwiftARC.xcodeproj/project.pbxproj": "75694603660e0ff1de889cf82c0f49554352b04f9e27bd139983233c3c982867",
+    "fixtures/swift-arc/SwiftARC.xcodeproj/project.pbxproj": "879746162cb85cc99e06cc6e8f8fd8ffa4207793e428cb3db1ca2280505068f5",
     "fixtures/swift-arc/SwiftARC.xcodeproj/xcshareddata/xcschemes/SwiftARC.xcscheme": "fa267a10e9d0ffd1bde8f1a4f1945e5cd17aa092358c180a88eb8a1cee3bc481",
     "fixtures/swift-arc/ViewController.swift": "46a92f303ec0286f04df408d4551d58fdcd277907b2ecde58836e865f024bd5c",
     "fixtures/swift-arc/ipa-hle-fixture.json": "103aa4e6682c208132f491051d09cd6383942fd4614131054e85da41b90b92f7",
