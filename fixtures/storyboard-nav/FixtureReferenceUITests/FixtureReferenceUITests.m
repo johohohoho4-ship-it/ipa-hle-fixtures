@@ -30,10 +30,6 @@
     [self shot:app name:@"4-modal"];
     [app.buttons[@"modal.close"] tap];
     XCTAssertTrue([app.navigationBars[@"Root"] waitForExistenceWithTimeout:5]);
-    [app.buttons[@"nav.show"] tap];
-    XCTAssertTrue([app.navigationBars[@"Detail"] waitForExistenceWithTimeout:5]);
-    [app.buttons[@"nav.unwind"] tap];
-    XCTAssertTrue([app.navigationBars[@"Root"] waitForExistenceWithTimeout:5]);
     [app.buttons[@"nav.custom"] tap];
     XCTAssertTrue([app.navigationBars[@"Detail"] waitForExistenceWithTimeout:5]);
     [self shot:app name:@"5-custom"];

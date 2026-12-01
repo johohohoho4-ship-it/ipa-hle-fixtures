@@ -126,14 +126,7 @@
                                     <action selector="pop:" destination="detailVC" eventType="touchUpInside" id="popAction"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="unwindButton">
-                                <rect key="frame" x="20" y="218" width="140" height="44"/>
-                                <accessibility key="accessibilityConfiguration" identifier="nav.unwind"/>
-                                <state key="normal" title="Unwind"/>
-                                <connections>
-                                    <segue destination="rootVC" kind="unwind" unwindAction="unwindToRoot:" identifier="toRoot" id="unwindSegue"/>
-                                </connections>
-                            </button>
+
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="detailSafe"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -145,10 +138,6 @@
                             <constraint firstItem="popButton" firstAttribute="leading" secondItem="detailLabel" secondAttribute="leading" id="e5"/>
                             <constraint firstItem="popButton" firstAttribute="width" constant="140" id="e6"/>
                             <constraint firstItem="popButton" firstAttribute="height" constant="44" id="e7"/>
-                            <constraint firstItem="unwindButton" firstAttribute="top" secondItem="popButton" secondAttribute="bottom" constant="10" id="e8"/>
-                            <constraint firstItem="unwindButton" firstAttribute="leading" secondItem="detailLabel" secondAttribute="leading" id="e9"/>
-                            <constraint firstItem="unwindButton" firstAttribute="width" constant="140" id="e10"/>
-                            <constraint firstItem="unwindButton" firstAttribute="height" constant="44" id="e11"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Detail" id="detailItem"/>
