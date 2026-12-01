@@ -1,0 +1,7 @@
+{
+  "project": "SwiftARC.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftarc",
+  "app_name": "SwiftARC",
+  "minimum_ios": "15.0",
+  "scheme": "SwiftARC"
+}
