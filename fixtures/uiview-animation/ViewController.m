@@ -53,6 +53,12 @@
 - (void)tick:(CADisplayLink *)link {
     if (self.phase.length == 0) return;
     CFTimeInterval elapsed = CACurrentMediaTime() - self.phaseStart;
+    if (elapsed >= 0.75) {
+        printf("UVA_GRID_END phase=%s samples=%ld\n",
+               self.phase.UTF8String, (long)(self.bucket + 1));
+        self.phase = @"";
+        return;
+    }
     NSInteger bucket = (NSInteger)(elapsed * 10.0);
     if (bucket == self.bucket) return;
     self.bucket = bucket;
@@ -67,7 +73,6 @@
         self.square.frame = CGRectMake(220, 140, 120, 120);
     } completion:^(BOOL finished) {
         printf("UVA_END phase=linear finished=%d\n", finished);
-        self.phase = @"";
     }];
 }
 
@@ -79,7 +84,6 @@
         self.square.frame = CGRectMake(40, 140, 180, 60);
     } completion:^(BOOL finished) {
         printf("UVA_END phase=spring finished=%d\n", finished);
-        self.phase = @"";
     }];
 }
 
@@ -90,7 +94,6 @@
         self.square.alpha = 0.35;
     } completion:^(BOOL finished) {
         printf("UVA_END phase=transition finished=%d\n", finished);
-        self.phase = @"";
     }];
 }
 @end
