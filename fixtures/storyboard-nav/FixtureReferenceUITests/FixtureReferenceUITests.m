@@ -40,5 +40,13 @@
     XCTAssertTrue([app.buttons[@"nav.unwind"] waitForExistenceWithTimeout:5]);
     [app.buttons[@"nav.unwind"] tap];
     XCTAssertTrue([app.navigationBars[@"Root"] waitForExistenceWithTimeout:5]);
+    [app.buttons[@"nav.profiles"] tap];
+    XCTAssertTrue([app.staticTexts[@"nav.embedded"] waitForExistenceWithTimeout:5]);
+    [self shot:app name:@"6-embed"];
+    [app.buttons[@"nav.popover"] tap];
+    XCTAssertTrue([app.buttons[@"popover.close"] waitForExistenceWithTimeout:5]);
+    [self shot:app name:@"7-popover"];
+    [app.buttons[@"popover.close"] tap];
+    XCTAssertTrue([app.staticTexts[@"nav.embedded"] waitForExistenceWithTimeout:5]);
 }
 @end

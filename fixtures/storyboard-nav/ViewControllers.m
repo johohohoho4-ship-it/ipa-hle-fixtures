@@ -222,3 +222,65 @@ static NSString *itemAction(UIBarButtonItem *item) {
     [self dismissViewControllerAnimated:NO completion:nil];
 }
 @end
+
+@interface NavEmbeddedViewController : UIViewController
+@property(nonatomic, copy) NSString *message;
+@end
+
+@implementation NavEmbeddedViewController
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    printf("SB_SEGUE embed child load prepared=%d parent=%d\n", self.message != nil,
+           self.parentViewController != nil);
+}
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    printf("SB_SEGUE embed child appear window=%d\n", self.view.window != nil);
+}
+@end
+
+@interface NavSegueHostViewController : UIViewController
+@property(nonatomic, weak) IBOutlet UIView *container;
+@property(nonatomic, weak) IBOutlet UIButton *popoverButton;
+@end
+
+@implementation NavSegueHostViewController
+- (BOOL)shouldPerformSegueWithIdentifier:(NSString *)identifier sender:(id)sender {
+    printf("SB_SEGUE host should id=%s button=%d\n", identifier.UTF8String, sender == self.popoverButton);
+    return YES;
+}
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    UIViewController *destination = segue.destinationViewController;
+    printf("SB_SEGUE host prepare id=%s dest=%s senderClass=%s\n", segue.identifier.UTF8String,
+           object_getClassName(destination), sender ? object_getClassName(sender) : "nil");
+    if ([segue.identifier isEqualToString:@"embedChild"]) {
+        ((NavEmbeddedViewController *)destination).message = @"prepared";
+    } else if ([segue.identifier isEqualToString:@"toPopover"]) {
+        UIPopoverPresentationController *presentation = destination.popoverPresentationController;
+        printf("SB_SEGUE popover prepare style=%ld controller=%d anchor=%d\n", (long)destination.modalPresentationStyle,
+               presentation != nil, presentation.sourceView == self.popoverButton);
+    }
+}
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    UIViewController *child = self.childViewControllers.firstObject;
+    CGRect frame = child.view.frame;
+    printf("SB_SEGUE host child count=%lu parent=%d mounted=%d bounds=%.0f,%.0f\n",
+           (unsigned long)self.childViewControllers.count, child.parentViewController == self,
+           child.view.superview == self.container, frame.size.width, frame.size.height);
+}
+@end
+
+@interface NavPopoverViewController : UIViewController
+@end
+
+@implementation NavPopoverViewController
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    printf("SB_SEGUE popover appear presenter=%d style=%ld window=%d\n",
+           self.presentingViewController != nil, (long)self.modalPresentationStyle, self.view.window != nil);
+}
+- (IBAction)close:(id)sender {
+    [self dismissViewControllerAnimated:NO completion:nil];
+}
+@end
