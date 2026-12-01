@@ -62,8 +62,11 @@
     NSInteger bucket = (NSInteger)(elapsed * 10.0);
     if (bucket == self.bucket) return;
     self.bucket = bucket;
-    printf("UVA_SAMPLE phase=%s t=%.3f model_alpha=%.3f layer_alpha=%.3f\n",
-           self.phase.UTF8String, elapsed, self.square.alpha, self.square.layer.opacity);
+    CALayer *presented = self.square.layer.presentationLayer;
+    CGFloat presentedAlpha = presented ? presented.opacity : -1.0;
+    printf("UVA_SAMPLE phase=%s t=%.3f model_alpha=%.3f layer_alpha=%.3f presented_alpha=%.3f\n",
+           self.phase.UTF8String, elapsed, self.square.alpha, self.square.layer.opacity,
+           presentedAlpha);
 }
 
 - (void)linear:(id)sender {

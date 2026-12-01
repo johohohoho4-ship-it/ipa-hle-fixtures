@@ -9,16 +9,11 @@
     XCTAssertTrue([app.staticTexts[@"uva.status"] waitForExistenceWithTimeout:15]);
     for (NSString *name in @[@"linear", @"spring", @"transition"]) {
         [app.buttons[[NSString stringWithFormat:@"uva.%@", name]] tap];
-        [NSThread sleepForTimeInterval:0.2];
-        XCTAttachment *during = [XCTAttachment attachmentWithScreenshot:app.screenshot];
-        during.name = [NSString stringWithFormat:@"uiview-animation-%@-during", name];
-        during.lifetime = XCTAttachmentLifetimeKeepAlways;
-        [self addAttachment:during];
-        [NSThread sleepForTimeInterval:1.4];
-        XCTAttachment *after = [XCTAttachment attachmentWithScreenshot:app.screenshot];
-        after.name = [NSString stringWithFormat:@"uiview-animation-%@-after", name];
-        after.lifetime = XCTAttachmentLifetimeKeepAlways;
-        [self addAttachment:after];
+        [NSThread sleepForTimeInterval:2.2];
+        XCTAttachment *settled = [XCTAttachment attachmentWithScreenshot:app.screenshot];
+        settled.name = [NSString stringWithFormat:@"uiview-animation-%@-settled", name];
+        settled.lifetime = XCTAttachmentLifetimeKeepAlways;
+        [self addAttachment:settled];
     }
 }
 @end
