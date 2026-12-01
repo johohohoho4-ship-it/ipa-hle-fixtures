@@ -48,6 +48,22 @@
                                     <action selector="go:" destination="rootVC" eventType="touchUpInside" id="goAction"/>
                                 </connections>
                             </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="modalButton">
+                                <rect key="frame" x="20" y="231" width="140" height="44"/>
+                                <accessibility key="accessibilityConfiguration" identifier="nav.modal"/>
+                                <state key="normal" title="Modal"/>
+                                <connections>
+                                    <segue destination="modalVC" kind="presentation" identifier="toModal" id="modalSegue"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="customButton">
+                                <rect key="frame" x="20" y="285" width="140" height="44"/>
+                                <accessibility key="accessibilityConfiguration" identifier="nav.custom"/>
+                                <state key="normal" title="Custom"/>
+                                <connections>
+                                    <segue destination="detailVC" kind="custom" customClass="NavCustomSegue" identifier="toCustom" id="customSegue"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="rootSafe"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -60,9 +76,28 @@
                             <constraint firstItem="goButton" firstAttribute="leading" secondItem="showButton" secondAttribute="leading" id="r6"/>
                             <constraint firstItem="goButton" firstAttribute="width" constant="140" id="r7"/>
                             <constraint firstItem="goButton" firstAttribute="height" constant="44" id="r8"/>
+                            <constraint firstItem="modalButton" firstAttribute="top" secondItem="goButton" secondAttribute="bottom" constant="10" id="r9"/>
+                            <constraint firstItem="modalButton" firstAttribute="leading" secondItem="showButton" secondAttribute="leading" id="r10"/>
+                            <constraint firstItem="modalButton" firstAttribute="width" constant="140" id="r11"/>
+                            <constraint firstItem="modalButton" firstAttribute="height" constant="44" id="r12"/>
+                            <constraint firstItem="customButton" firstAttribute="top" secondItem="modalButton" secondAttribute="bottom" constant="10" id="r13"/>
+                            <constraint firstItem="customButton" firstAttribute="leading" secondItem="showButton" secondAttribute="leading" id="r14"/>
+                            <constraint firstItem="customButton" firstAttribute="width" constant="140" id="r15"/>
+                            <constraint firstItem="customButton" firstAttribute="height" constant="44" id="r16"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Root" id="rootItem"/>
+                    <navigationItem key="navigationItem" title="Root" id="rootItem">
+                        <barButtonItem key="leftBarButtonItem" systemItem="add" enabled="YES" id="leftAdd">
+                            <connections>
+                                <action selector="barAction:" destination="rootVC" id="leftAct"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" title="Edit" enabled="YES" id="rightEdit">
+                            <connections>
+                                <action selector="barAction:" destination="rootVC" id="rightAct"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="frRoot" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -104,7 +139,13 @@
                             <constraint firstItem="popButton" firstAttribute="height" constant="44" id="e7"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Detail" id="detailItem"/>
+                    <navigationItem key="navigationItem" title="Detail" id="detailItem">
+                        <barButtonItem key="rightBarButtonItem" title="Unwind" enabled="YES" id="unwindBar">
+                            <connections>
+                                <segue destination="rootVC" kind="unwind" unwindAction="unwindToRoot:" identifier="toRoot" id="unwindSegue"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
                         <outlet property="detailLabel" destination="detailLabel" id="outDetail"/>
                     </connections>
@@ -112,6 +153,46 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="frDetail" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1200.0" y="0.0"/>
+        </scene>
+        <!--Modal-->
+        <scene sceneID="sceneModal">
+            <objects>
+                <viewController storyboardIdentifier="modal" id="modalVC" customClass="NavModalViewController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="modalView">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Modal" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="modalLabel">
+                                <rect key="frame" x="20" y="123" width="80" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="modalClose">
+                                <rect key="frame" x="20" y="164" width="140" height="44"/>
+                                <accessibility key="accessibilityConfiguration" identifier="modal.close"/>
+                                <state key="normal" title="Close"/>
+                                <connections>
+                                    <action selector="close:" destination="modalVC" eventType="touchUpInside" id="modalCloseAction"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="modalSafe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="modalLabel" firstAttribute="top" secondItem="modalSafe" secondAttribute="top" constant="20" id="m1"/>
+                            <constraint firstItem="modalLabel" firstAttribute="leading" secondItem="modalSafe" secondAttribute="leading" constant="20" id="m2"/>
+                            <constraint firstItem="modalClose" firstAttribute="top" secondItem="modalLabel" secondAttribute="bottom" constant="20" id="m3"/>
+                            <constraint firstItem="modalClose" firstAttribute="leading" secondItem="modalLabel" secondAttribute="leading" id="m4"/>
+                            <constraint firstItem="modalClose" firstAttribute="width" constant="140" id="m5"/>
+                            <constraint firstItem="modalClose" firstAttribute="height" constant="44" id="m6"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Modal" id="modalItem"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="frModal" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1800.0" y="0.0"/>
         </scene>
     </scenes>
     <resources>

@@ -25,5 +25,19 @@
     [app.navigationBars[@"Detail"].buttons.firstMatch tap];
     XCTAssertTrue([app.navigationBars[@"Root"] waitForExistenceWithTimeout:5]);
     [self shot:app name:@"3-back"];
+    [app.buttons[@"nav.modal"] tap];
+    XCTAssertTrue([app.buttons[@"modal.close"] waitForExistenceWithTimeout:5]);
+    [self shot:app name:@"4-modal"];
+    [app.buttons[@"modal.close"] tap];
+    XCTAssertTrue([app.navigationBars[@"Root"] waitForExistenceWithTimeout:5]);
+    [app.buttons[@"nav.show"] tap];
+    XCTAssertTrue([app.navigationBars[@"Detail"] waitForExistenceWithTimeout:5]);
+    [app.navigationBars[@"Detail"].buttons[@"Unwind"] tap];
+    XCTAssertTrue([app.navigationBars[@"Root"] waitForExistenceWithTimeout:5]);
+    [app.buttons[@"nav.custom"] tap];
+    XCTAssertTrue([app.navigationBars[@"Detail"] waitForExistenceWithTimeout:5]);
+    [self shot:app name:@"5-custom"];
+    [app.buttons[@"nav.pop"] tap];
+    XCTAssertTrue([app.navigationBars[@"Root"] waitForExistenceWithTimeout:5]);
 }
 @end

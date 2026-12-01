@@ -7,19 +7,122 @@
 @implementation CardOwner
 @end
 
+@implementation NavCustomSegue
+- (void)perform {
+    printf("SB_REST custom perform id=%s source=%s dest=%s\n",
+           self.identifier.UTF8String, object_getClassName(self.sourceViewController),
+           object_getClassName(self.destinationViewController));
+    UINavigationController *nav = self.sourceViewController.navigationController;
+    [nav pushViewController:self.destinationViewController animated:NO];
+}
+@end
+
+@interface NavRootViewController ()
+@property(nonatomic, strong) UISlider *restSlider;
+@property(nonatomic, strong) UIStepper *restStepper;
+@property(nonatomic, strong) UISegmentedControl *restSegments;
+@property(nonatomic, strong) UIProgressView *restProgress;
+@property(nonatomic, strong) UIPageControl *restPages;
+@property(nonatomic, strong) UIActivityIndicatorView *restActivity;
+@end
+
 static void Log(const char *who, const char *what, UIViewController *vc) {
     printf("SB_EVENT %s %s nav=%d stack=%lu\n", who, what, vc.navigationController != nil,
            (unsigned long)vc.navigationController.viewControllers.count);
+}
+
+static NSString *itemTitle(UIBarButtonItem *item) {
+    return item.title.length ? item.title : @"nil";
+}
+
+static NSString *itemAction(UIBarButtonItem *item) {
+    return item.action ? NSStringFromSelector(item.action) : @"nil";
 }
 
 @implementation NavRootViewController
 - (void)viewDidLoad {
     [super viewDidLoad];
     Log("root", "viewDidLoad", self);
+    self.navigationController.navigationBar.prefersLargeTitles = YES;
+    self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
+
+    UIBarButtonItem *act = [[UIBarButtonItem alloc] initWithTitle:@"Act"
+        style:UIBarButtonItemStylePlain target:self action:@selector(barAction:)];
+    act.accessibilityIdentifier = @"nav.bar.act";
+    UIBarButtonItem *off = [[UIBarButtonItem alloc] initWithTitle:@"Off"
+        style:UIBarButtonItemStylePlain target:nil action:NULL];
+    off.enabled = NO;
+    NSMutableArray *right = [self.navigationItem.rightBarButtonItems mutableCopy] ?: [NSMutableArray array];
+    [right addObject:off];
+    [right addObject:act];
+    self.navigationItem.rightBarButtonItems = right;
+
+    self.restSlider = [[UISlider alloc] initWithFrame:CGRectMake(20, 339, 200, 31)];
+    self.restSlider.minimumValue = 0.0;
+    self.restSlider.maximumValue = 10.0;
+    self.restSlider.value = 3.5;
+    [self.view addSubview:self.restSlider];
+
+    self.restStepper = [[UIStepper alloc] initWithFrame:CGRectMake(240, 339, 94, 32)];
+    self.restStepper.minimumValue = 1.0;
+    self.restStepper.maximumValue = 5.0;
+    self.restStepper.stepValue = 1.0;
+    self.restStepper.value = 2.0;
+    [self.view addSubview:self.restStepper];
+
+    self.restSegments = [[UISegmentedControl alloc] initWithItems:@[@"A", @"B", @"C"]];
+    self.restSegments.frame = CGRectMake(20, 380, 240, 32);
+    self.restSegments.selectedSegmentIndex = 1;
+    [self.view addSubview:self.restSegments];
+
+    self.restProgress = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
+    self.restProgress.frame = CGRectMake(20, 424, 240, 4);
+    self.restProgress.progress = 0.4;
+    [self.view addSubview:self.restProgress];
+
+    self.restPages = [[UIPageControl alloc] initWithFrame:CGRectMake(20, 440, 120, 30)];
+    self.restPages.numberOfPages = 4;
+    self.restPages.currentPage = 2;
+    [self.view addSubview:self.restPages];
+
+    self.restActivity = [[UIActivityIndicatorView alloc]
+        initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
+    self.restActivity.frame = CGRectMake(160, 440, 30, 30);
+    [self.restActivity startAnimating];
+    [self.view addSubview:self.restActivity];
 }
+
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     printf("SB_EVENT root didAppear animated=%d title=%s\n", animated, self.navigationItem.title.UTF8String);
+    static BOOL printed = NO;
+    if (!printed) {
+        printed = YES;
+        [self.navigationController.view layoutIfNeeded];
+        UINavigationBar *bar = self.navigationController.navigationBar;
+        CGRect frame = bar.frame;
+        CGRect bounds = bar.bounds;
+        printf("SB_REST bar large=%d frame=%.3f,%.3f,%.3f,%.3f bounds=%.3f,%.3f,%.3f,%.3f largeMode=%ld\n",
+               bar.prefersLargeTitles, frame.origin.x, frame.origin.y, frame.size.width, frame.size.height,
+               bounds.origin.x, bounds.origin.y, bounds.size.width, bounds.size.height,
+               (long)self.navigationItem.largeTitleDisplayMode);
+        UIBarButtonItem *left = self.navigationItem.leftBarButtonItem;
+        printf("SB_REST item side=left title=%s enabled=%d targetSelf=%d action=%s\n",
+               itemTitle(left).UTF8String, left.enabled, left.target == self, itemAction(left).UTF8String);
+        NSArray<UIBarButtonItem *> *right = self.navigationItem.rightBarButtonItems;
+        for (NSUInteger index = 0; index < right.count; index++) {
+            UIBarButtonItem *item = right[index];
+            printf("SB_REST item side=right index=%lu title=%s enabled=%d targetSelf=%d action=%s\n",
+                   (unsigned long)index, itemTitle(item).UTF8String, item.enabled,
+                   item.target == self, itemAction(item).UTF8String);
+        }
+        printf("SB_REST controls slider=%.3f min=%.3f max=%.3f stepper=%.3f step=%.3f segs=%lu selected=%ld progress=%.3f page=%ld/%ld activity=%d\n",
+               self.restSlider.value, self.restSlider.minimumValue, self.restSlider.maximumValue,
+               self.restStepper.value, self.restStepper.stepValue,
+               (unsigned long)self.restSegments.numberOfSegments, (long)self.restSegments.selectedSegmentIndex,
+               self.restProgress.progress, (long)self.restPages.currentPage,
+               (long)self.restPages.numberOfPages, self.restActivity.isAnimating);
+    }
 }
 - (void)viewDidDisappear:(BOOL)animated {
     [super viewDidDisappear:animated];
@@ -29,6 +132,14 @@ static void Log(const char *who, const char *what, UIViewController *vc) {
     printf("SB_EVENT root go\n");
     [self performSegueWithIdentifier:@"toDetail" sender:sender];
 }
+- (IBAction)barAction:(id)sender {
+    printf("SB_REST barAction title=%s\n", ((UIBarButtonItem *)sender).title.UTF8String ?: "nil");
+}
+- (IBAction)unwindToRoot:(UIStoryboardSegue *)segue {
+    printf("SB_REST unwind id=%s source=%s dest=%s\n", segue.identifier.UTF8String,
+           object_getClassName(segue.sourceViewController),
+           object_getClassName(segue.destinationViewController));
+}
 - (BOOL)shouldPerformSegueWithIdentifier:(NSString *)identifier sender:(id)sender {
     printf("SB_EVENT root should id=%s\n", identifier.UTF8String);
     return YES;
@@ -37,7 +148,9 @@ static void Log(const char *who, const char *what, UIViewController *vc) {
     printf("SB_EVENT root prepare id=%s dest=%s source=%s nav=%d\n", segue.identifier.UTF8String,
            object_getClassName(segue.destinationViewController), object_getClassName(segue.sourceViewController),
            self.navigationController != nil);
-    ((NavDetailViewController *)segue.destinationViewController).message = @"from root";
+    if ([segue.destinationViewController isKindOfClass:[NavDetailViewController class]]) {
+        ((NavDetailViewController *)segue.destinationViewController).message = @"from root";
+    }
 }
 @end
 
@@ -59,5 +172,16 @@ static void Log(const char *who, const char *what, UIViewController *vc) {
 - (IBAction)pop:(id)sender {
     printf("SB_EVENT detail pop\n");
     [self.navigationController popViewControllerAnimated:NO];
+}
+@end
+
+@implementation NavModalViewController
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    printf("SB_REST modal viewDidLoad presented=%d\n", self.isBeingPresented);
+}
+- (IBAction)close:(id)sender {
+    printf("SB_REST modal close\n");
+    [self dismissViewControllerAnimated:NO completion:nil];
 }
 @end
