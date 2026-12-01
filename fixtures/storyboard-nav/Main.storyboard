@@ -139,6 +139,14 @@
                                 </connections>
                             </button>
 
+                            <button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="unwindButton">
+                                <rect key="frame" x="20" y="218" width="140" height="44"/>
+                                <accessibility key="accessibilityConfiguration" identifier="nav.unwind"/>
+                                <state key="normal" title="Unwind"/>
+                                <connections>
+                                    <segue destination="detailExit" kind="unwind" identifier="toRoot" unwindAction="unwindToRoot:" id="unwindSegue"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="detailSafe"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -150,6 +158,10 @@
                             <constraint firstItem="popButton" firstAttribute="leading" secondItem="detailLabel" secondAttribute="leading" id="e5"/>
                             <constraint firstItem="popButton" firstAttribute="width" constant="140" id="e6"/>
                             <constraint firstItem="popButton" firstAttribute="height" constant="44" id="e7"/>
+                            <constraint firstItem="unwindButton" firstAttribute="top" secondItem="popButton" secondAttribute="bottom" constant="10" id="unwindTop"/>
+                            <constraint firstItem="unwindButton" firstAttribute="leading" secondItem="popButton" secondAttribute="leading" id="unwindLeading"/>
+                            <constraint firstItem="unwindButton" firstAttribute="width" constant="140" id="unwindWidth"/>
+                            <constraint firstItem="unwindButton" firstAttribute="height" constant="44" id="unwindHeight"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Detail" id="detailItem"/>
@@ -158,6 +170,7 @@
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="frDetail" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <exit id="detailExit" userLabel="Exit" sceneMemberID="exit"/>
             </objects>
             <point key="canvasLocation" x="1200.0" y="0.0"/>
         </scene>

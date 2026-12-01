@@ -71,7 +71,7 @@ private struct IsolationGrid: View {
             row("control") { guide("control.inner") }
             row("geometry") { GeometryReader { _ in guide("geometry.inner") }.frame(width: 150, height: 40) }
             row("scroll") { ScrollView { guide("scroll.inner") }.frame(width: 150, height: 48) }
-            row("list") { List { guide("list.inner") }.frame(width: 150, height: 84) }
+            row("list") { List { guide("list.inner") }.listStyle(.plain).frame(width: 150, height: 84) }
             row("form") { Form { guide("form.inner") }.frame(width: 150, height: 98) }
             row("nav") { NavigationStack { guide("nav.inner") }.frame(width: 150, height: 92) }
             row("tabs") { TabView { guide("tabs.inner") }.frame(width: 150, height: 92) }

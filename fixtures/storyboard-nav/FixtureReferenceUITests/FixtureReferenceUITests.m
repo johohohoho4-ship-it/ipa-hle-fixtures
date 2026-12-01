@@ -36,5 +36,9 @@
     [app.buttons[@"nav.pop"] tap];
     XCTAssertTrue([app.navigationBars[@"Root"] waitForExistenceWithTimeout:5]);
     [app.buttons[@"nav.baritems"] tap];
+    [app.buttons[@"nav.show"] tap];
+    XCTAssertTrue([app.buttons[@"nav.unwind"] waitForExistenceWithTimeout:5]);
+    [app.buttons[@"nav.unwind"] tap];
+    XCTAssertTrue([app.navigationBars[@"Root"] waitForExistenceWithTimeout:5]);
 }
 @end
