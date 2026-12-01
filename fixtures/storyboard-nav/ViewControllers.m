@@ -24,6 +24,8 @@
 @property(nonatomic, strong) UIProgressView *restProgress;
 @property(nonatomic, strong) UIPageControl *restPages;
 @property(nonatomic, strong) UIActivityIndicatorView *restActivity;
+@property(nonatomic, strong) UIDatePicker *restDate;
+@property(nonatomic, strong) UISearchBar *restSearch;
 @end
 
 static void Log(const char *who, const char *what, UIViewController *vc) {
@@ -57,13 +59,13 @@ static NSString *itemAction(UIBarButtonItem *item) {
     [right addObject:act];
     self.navigationItem.rightBarButtonItems = right;
 
-    self.restSlider = [[UISlider alloc] initWithFrame:CGRectMake(20, 339, 200, 31)];
+    self.restSlider = [[UISlider alloc] initWithFrame:CGRectMake(20, 420, 200, 31)];
     self.restSlider.minimumValue = 0.0;
     self.restSlider.maximumValue = 10.0;
     self.restSlider.value = 3.5;
     [self.view addSubview:self.restSlider];
 
-    self.restStepper = [[UIStepper alloc] initWithFrame:CGRectMake(240, 339, 94, 32)];
+    self.restStepper = [[UIStepper alloc] initWithFrame:CGRectMake(240, 420, 94, 32)];
     self.restStepper.minimumValue = 1.0;
     self.restStepper.maximumValue = 5.0;
     self.restStepper.stepValue = 1.0;
@@ -71,25 +73,34 @@ static NSString *itemAction(UIBarButtonItem *item) {
     [self.view addSubview:self.restStepper];
 
     self.restSegments = [[UISegmentedControl alloc] initWithItems:@[@"A", @"B", @"C"]];
-    self.restSegments.frame = CGRectMake(20, 380, 240, 32);
+    self.restSegments.frame = CGRectMake(20, 460, 240, 32);
     self.restSegments.selectedSegmentIndex = 1;
     [self.view addSubview:self.restSegments];
 
     self.restProgress = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
-    self.restProgress.frame = CGRectMake(20, 424, 240, 4);
+    self.restProgress.frame = CGRectMake(20, 504, 240, 4);
     self.restProgress.progress = 0.4;
     [self.view addSubview:self.restProgress];
 
-    self.restPages = [[UIPageControl alloc] initWithFrame:CGRectMake(20, 440, 120, 30)];
+    self.restPages = [[UIPageControl alloc] initWithFrame:CGRectMake(20, 520, 120, 30)];
     self.restPages.numberOfPages = 4;
     self.restPages.currentPage = 2;
     [self.view addSubview:self.restPages];
 
     self.restActivity = [[UIActivityIndicatorView alloc]
         initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
-    self.restActivity.frame = CGRectMake(160, 440, 30, 30);
+    self.restActivity.frame = CGRectMake(160, 520, 30, 30);
     [self.restActivity startAnimating];
     [self.view addSubview:self.restActivity];
+
+    self.restDate = [[UIDatePicker alloc] initWithFrame:CGRectMake(20, 570, 200, 32)];
+    self.restDate.datePickerMode = UIDatePickerModeDate;
+    [self.view addSubview:self.restDate];
+
+    self.restSearch = [[UISearchBar alloc] initWithFrame:CGRectMake(20, 610, 300, 44)];
+    self.restSearch.placeholder = @"Rest search";
+    self.restSearch.text = @"query";
+    [self.view addSubview:self.restSearch];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -122,6 +133,30 @@ static NSString *itemAction(UIBarButtonItem *item) {
                (unsigned long)self.restSegments.numberOfSegments, (long)self.restSegments.selectedSegmentIndex,
                self.restProgress.progress, (long)self.restPages.currentPage,
                (long)self.restPages.numberOfPages, self.restActivity.isAnimating);
+        printf("SB_REST controls2 dateMode=%ld dateStyle=%ld searchPlaceholder=%s searchText=%s searchStyle=%ld\n",
+               (long)self.restDate.datePickerMode, (long)self.restDate.preferredDatePickerStyle,
+               self.restSearch.placeholder.UTF8String ?: "nil",
+               self.restSearch.text.UTF8String ?: "nil",
+               (long)self.restSearch.searchBarStyle);
+        CGFloat largeTop = self.view.safeAreaInsets.top;
+        self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeNever;
+        [self.navigationController.view layoutIfNeeded];
+        CGFloat inlineTop = self.view.safeAreaInsets.top;
+        printf("SB_REST collapse largeTop=%.3f inlineTop=%.3f delta=%.3f\n",
+               largeTop, inlineTop, largeTop - inlineTop);
+        self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
+        [self.navigationController.view layoutIfNeeded];
+        printf("SB_REST collapse restoredTop=%.3f\n", self.view.safeAreaInsets.top);
+
+        UIBarButtonItem *imageItem = [[UIBarButtonItem alloc]
+            initWithImage:[[UIImage alloc] init] style:UIBarButtonItemStylePlain
+            target:self action:@selector(barAction:)];
+        UIBarButtonItem *customItem = [[UIBarButtonItem alloc]
+            initWithCustomView:[[UISwitch alloc] initWithFrame:CGRectMake(0, 0, 51, 31)]];
+        printf("SB_REST baritem image=%d imageTitle=%s imageEnabled=%d customView=%s customTitle=%s\n",
+               imageItem.image != nil, imageItem.title.length ? imageItem.title.UTF8String : "nil",
+               imageItem.enabled, customItem.customView ? object_getClassName(customItem.customView) : "none",
+               customItem.title.length ? customItem.title.UTF8String : "nil");
     }
 }
 - (void)viewDidDisappear:(BOOL)animated {
