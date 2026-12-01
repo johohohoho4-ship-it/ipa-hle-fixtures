@@ -1,0 +1,7 @@
+{
+  "project": "UIViewAnimationFixture.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.uiviewanimation",
+  "app_name": "UIViewAnimationFixture",
+  "minimum_ios": "15.0",
+  "scheme": "UIViewAnimationFixture"
+}
