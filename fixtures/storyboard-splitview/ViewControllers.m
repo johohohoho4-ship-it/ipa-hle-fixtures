@@ -25,6 +25,10 @@ static NSString *sizeStr(CGSize s) {
     return [NSString stringWithFormat:@"%.3f,%.3f", s.width, s.height];
 }
 
+static const char *actionName(SEL action) {
+    return action ? sel_getName(action) : "nil";
+}
+
 static NSString *className(id object) {
     return object ? [NSString stringWithUTF8String:object_getClassName(object)] : @"none";
 }
@@ -204,7 +208,7 @@ static NSString *storyboardIdentifier(UIViewController *controller) {
             printf("SPV_DISPLAY phase=%s item=%d title=%s enabled=%d targetIsSplit=%d action=%s customView=%s style=%ld\n",
                    cstr(gPhase), item != nil, item.title.length ? item.title.UTF8String : "nil",
                    item.enabled, item.target == self,
-                   item.action ? NSStringFromSelector(item.action) : "nil",
+                   actionName(item.action),
                    item.customView ? object_getClassName(item.customView) : "none",
                    (long)item.style);
             [self.view setNeedsLayout];

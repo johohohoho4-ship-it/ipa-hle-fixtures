@@ -3834,7 +3834,7 @@
     "fixtures/storyboard-splitview/StoryboardSplitviewFixture.xcodeproj/project.pbxproj": "6f3105bff3e3ce44642a236fce9bcff64082e8299c162bd6a80bd939d6ea004a",
     "fixtures/storyboard-splitview/StoryboardSplitviewFixture.xcodeproj/xcshareddata/xcschemes/StoryboardSplitviewFixture.xcscheme": "d8bf480b45068fb25150b2f165655a2d9728342b8945f4621b0f66b7739761f9",
     "fixtures/storyboard-splitview/ViewControllers.h": "54c2e239f140bd80765f50c54cfb1c19c7cb8061742df26cda853eb0eeeba841",
-    "fixtures/storyboard-splitview/ViewControllers.m": "92b54c5d042404dded8878b4bf2502cc48bed550b8292b46d5c74ef424381ed3",
+    "fixtures/storyboard-splitview/ViewControllers.m": "bde0fab1b1a8093a7a25093a08f8ade94018b7c3212d23d9f196d6fc99c01d51",
     "fixtures/storyboard-splitview/compiled/Main.storyboardc/Info.plist": "e71c548d12830f89eea925eff14be24ef4069c946741579af688d3840132a958",
     "fixtures/storyboard-splitview/ipa-hle-fixture.json": "32ce4554b8c9c6b50eec647758566b8d3443614d684677b5759582c187016687",
     "fixtures/storyboard-splitview/main.m": "e0aee4dc85a552fdd461ebf461bf548c972d1a3d126f57c380100b05906efc4a",
