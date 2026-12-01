@@ -11,6 +11,7 @@
 		A10000000000000000000003 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* main.m */; };
 		B10000000000000000000001 /* FixtureReferenceUITests.m in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* FixtureReferenceUITests.m */; };
 		D10000000000000000000001 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000001 /* Main.storyboard */; };
+		D10000000000000000000002 /* ControlsSplit.xib in Resources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000002 /* ControlsSplit.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,6 +35,7 @@
 		B20000000000000000000001 /* FixtureReferenceUITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FixtureReferenceUITests.m; sourceTree = "<group>"; };
 		B20000000000000000000002 /* FixtureReferenceUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FixtureReferenceUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D20000000000000000000001 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
+		D20000000000000000000002 /* ControlsSplit.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ControlsSplit.xib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -49,7 +51,7 @@
 		};
 		A40000000000000000000002 /* StoryboardControlsFixture */ = {
 			isa = PBXGroup;
-			children = (A20000000000000000000004 /* AppDelegate.h */, A20000000000000000000001 /* AppDelegate.m */, A20000000000000000000005 /* ViewControllers.h */, A20000000000000000000002 /* ViewControllers.m */, A20000000000000000000003 /* main.m */, A20000000000000000000006 /* Info.plist */, D20000000000000000000001 /* Main.storyboard */, A20000000000000000000008 /* Main.storyboard */, A20000000000000000000009 /* Card.xib */);
+			children = (A20000000000000000000004 /* AppDelegate.h */, A20000000000000000000001 /* AppDelegate.m */, A20000000000000000000005 /* ViewControllers.h */, A20000000000000000000002 /* ViewControllers.m */, A20000000000000000000003 /* main.m */, A20000000000000000000006 /* Info.plist */, D20000000000000000000001 /* Main.storyboard */, D20000000000000000000002 /* ControlsSplit.xib */, A20000000000000000000008 /* Main.storyboard */, A20000000000000000000009 /* Card.xib */);
 			path = .;
 			sourceTree = "<group>";
 		};
@@ -109,7 +111,7 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A60000000000000000000002 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (D10000000000000000000001 /* Main.storyboard in Resources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		A60000000000000000000002 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (D10000000000000000000001 /* Main.storyboard in Resources */, D10000000000000000000002 /* ControlsSplit.xib in Resources */, ); runOnlyForDeploymentPostprocessing = 0; };
 		B60000000000000000000002 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 

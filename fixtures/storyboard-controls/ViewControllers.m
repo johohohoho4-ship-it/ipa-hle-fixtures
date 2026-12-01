@@ -45,6 +45,24 @@ static NSString *Frame(CGRect r) { return [NSString stringWithFormat:@"%g,%g,%g,
     printf("SBCTL frame stack=%s field=%s toggle=%s tap=%s\n", Frame(self.stackView.frame).UTF8String,
            Frame(self.nameField.frame).UTF8String, Frame(self.toggle.frame).UTF8String, Frame(self.tapView.frame).UTF8String);
     for (UILabel *label in self.labels) printf("SBCTL label %s frame=%s\n", label.text.UTF8String, Frame(label.frame).UTF8String);
+
+    UINib *splitNib = [UINib nibWithNibName:@"ControlsSplit" bundle:[NSBundle mainBundle]];
+    UIView *splitView = [[splitNib instantiateWithOwner:self options:nil] firstObject];
+    splitView.frame = CGRectMake(20, 400, 350, 220);
+    [self.view addSubview:splitView];
+    printf("SBCTL split outlets stack=%d field=%d toggle=%d labels=%lu\n", self.splitStack != nil,
+           self.splitField != nil, self.splitSwitch != nil, (unsigned long)self.splitLabels.count);
+    printf("SBCTL split stack axis=%ld spacing=%g distribution=%ld alignment=%ld arranged=%lu\n",
+           (long)self.splitStack.axis, self.splitStack.spacing, (long)self.splitStack.distribution,
+           (long)self.splitStack.alignment, (unsigned long)self.splitStack.arrangedSubviews.count);
+    printf("SBCTL split field text=%s placeholder=%s border=%ld\n",
+           self.splitField.text ? self.splitField.text.UTF8String : "(nil)",
+           self.splitField.placeholder ? self.splitField.placeholder.UTF8String : "(nil)",
+           (long)self.splitField.borderStyle);
+    printf("SBCTL split switch on=%d\n", self.splitSwitch.on);
+    for (UILabel *label in self.splitLabels) {
+        printf("SBCTL split label text=%s tag=%ld\n", label.text.UTF8String, (long)label.tag);
+    }
 }
 
 - (void)tapped:(UITapGestureRecognizer *)sender {
