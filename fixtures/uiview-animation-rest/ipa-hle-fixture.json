@@ -1,0 +1,7 @@
+{
+  "project": "UIViewAnimationRestFixture.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.uiviewanimationrest",
+  "app_name": "UIViewAnimationRestFixture",
+  "minimum_ios": "15.0",
+  "scheme": "UIViewAnimationRestFixture"
+}

@@ -1,0 +1,7 @@
+{
+  "project": "SwiftUIEffectsIsolation.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftuieffectsisolation",
+  "app_name": "SwiftUIEffectsIsolation",
+  "minimum_ios": "17.0",
+  "scheme": "SwiftUIEffectsIsolation"
+}
