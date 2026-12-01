@@ -71,6 +71,8 @@ struct ContentView: View {
     @State private var showDetail = false
     @StateObject private var model = NameModel()
     @Environment(\.colorScheme) private var colorScheme
+    @State private var tags: Set<String> = ["beta", "alpha"]
+    @State private var scores: [String: Int] = ["b": 2, "a": 1]
 
     var body: some View {
         VStack(spacing: 12) {
@@ -101,10 +103,29 @@ struct ContentView: View {
                 Text("Row \(index)")
                     .accessibilityIdentifier("state.row.\(index)")
             }
+            ForEach(tags.sorted(), id: \.self) { tag in
+                Text("Tag \(tag)")
+                    .accessibilityIdentifier("state.tag.\(tag)")
+            }
+            ForEach(scores.keys.sorted(), id: \.self) { key in
+                Text("Score \(key): \(scores[key] ?? 0)")
+                    .accessibilityIdentifier("state.score.\(key)")
+            }
+            Button("Update collections") {
+                tags.insert("gamma")
+                scores["c"] = 3
+                let tagList = tags.sorted().joined(separator: ",")
+                let scoreList = scores.keys.sorted().map { "\($0)=\(scores[$0] ?? 0)" }.joined(separator: ",")
+                fixtureLog("SWU_TAP collections tags=\(tagList) scores=\(scoreList)")
+            }
+            .accessibilityIdentifier("state.collections")
         }
         .padding()
         .onAppear {
             fixtureLog("SWU_STATE_APPEAR count=\(count) scheme=\(colorScheme == .dark ? "dark" : "light")")
+            let tagList = tags.sorted().joined(separator: ",")
+            let scoreList = scores.keys.sorted().map { "\($0)=\(scores[$0] ?? 0)" }.joined(separator: ",")
+            fixtureLog("SWU_COLLECTIONS tags=\(tagList) scores=\(scoreList)")
         }
         .onChange(of: count) { value in
             fixtureLog("SWU_CHANGE count=\(value)")

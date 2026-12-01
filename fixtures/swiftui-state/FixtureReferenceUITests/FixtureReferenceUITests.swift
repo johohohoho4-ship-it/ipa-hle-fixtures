@@ -28,7 +28,14 @@ final class FixtureReferenceUITests: XCTestCase {
         XCTAssertEqual(count.label, "Count: 0")
         XCTAssertEqual(app.staticTexts["state.name"].label, "Name: Ada")
         XCTAssertFalse(app.staticTexts["state.detail"].exists)
-        for name in ["count", "decrement", "increment", "toggle", "name", "rename"] {
+        XCTAssertEqual(app.staticTexts["state.tag.alpha"].label, "Tag alpha")
+        XCTAssertEqual(app.staticTexts["state.tag.beta"].label, "Tag beta")
+        XCTAssertFalse(app.staticTexts["state.tag.gamma"].exists)
+        XCTAssertEqual(app.staticTexts["state.score.a"].label, "Score a: 1")
+        XCTAssertEqual(app.staticTexts["state.score.b"].label, "Score b: 2")
+        XCTAssertFalse(app.staticTexts["state.score.c"].exists)
+        for name in ["count", "decrement", "increment", "toggle", "name", "rename",
+                     "tag.alpha", "tag.beta", "score.a", "score.b", "collections"] {
             let element = app.descendants(matching: .any)["state.\(name)"]
             logFrame(element, name)
         }
@@ -54,6 +61,13 @@ final class FixtureReferenceUITests: XCTestCase {
         // @StateObject/@ObservedObject: a @Published change redraws the child.
         app.buttons["state.rename"].tap()
         XCTAssertEqual(app.staticTexts["state.name"].label, "Name: Grace")
+
+        // ForEach over Set and Dictionary: mutating both adds the new rows.
+        app.buttons["state.collections"].tap()
+        XCTAssertTrue(app.staticTexts["state.tag.gamma"].waitForExistence(timeout: 2))
+        XCTAssertEqual(app.staticTexts["state.tag.gamma"].label, "Tag gamma")
+        XCTAssertTrue(app.staticTexts["state.score.c"].waitForExistence(timeout: 2))
+        XCTAssertEqual(app.staticTexts["state.score.c"].label, "Score c: 3")
         shot(app, "swiftui-state-end")
     }
 }
