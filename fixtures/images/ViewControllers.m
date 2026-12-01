@@ -22,6 +22,72 @@ static UIImageView *Cell(UIView *parent, UIImage *image, UIViewContentMode mode,
     return view;
 }
 
+
+static UIImage *NinePatchSource(void) {
+    UIGraphicsBeginImageContextWithOptions(CGSizeMake(8, 8), YES, 1.0);
+    UIColor *red = [UIColor colorWithRed:1 green:0 blue:0 alpha:1];
+    UIColor *green = [UIColor colorWithRed:0 green:1 blue:0 alpha:1];
+    UIColor *blue = [UIColor colorWithRed:0 green:0 blue:1 alpha:1];
+    UIColor *yellow = [UIColor colorWithRed:1 green:1 blue:0 alpha:1];
+    UIColor *magenta = [UIColor colorWithRed:1 green:0 blue:1 alpha:1];
+    UIColor *cyan = [UIColor colorWithRed:0 green:1 blue:1 alpha:1];
+    UIColor *orange = [UIColor colorWithRed:1 green:0.5 blue:0 alpha:1];
+    UIColor *purple = [UIColor colorWithRed:0.5 green:0 blue:1 alpha:1];
+    UIColor *black = [UIColor blackColor];
+    UIColor *white = [UIColor whiteColor];
+    [red setFill];    UIRectFill(CGRectMake(0, 0, 2, 2));
+    [green setFill];  UIRectFill(CGRectMake(6, 0, 2, 2));
+    [blue setFill];   UIRectFill(CGRectMake(0, 6, 2, 2));
+    [yellow setFill]; UIRectFill(CGRectMake(6, 6, 2, 2));
+    [magenta setFill]; UIRectFill(CGRectMake(2, 0, 4, 2));
+    [cyan setFill];    UIRectFill(CGRectMake(2, 6, 4, 2));
+    [orange setFill];  UIRectFill(CGRectMake(0, 2, 2, 4));
+    [purple setFill];  UIRectFill(CGRectMake(6, 2, 2, 4));
+    [black setFill];   UIRectFill(CGRectMake(2, 2, 2, 2));
+    [white setFill];   UIRectFill(CGRectMake(4, 2, 2, 2));
+    [white setFill];   UIRectFill(CGRectMake(2, 4, 2, 2));
+    [black setFill];   UIRectFill(CGRectMake(4, 4, 2, 2));
+    UIImage *image = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    return image;
+}
+
+static void DescribeResizable(const char *what, UIImage *image) {
+    UIEdgeInsets insets = image.capInsets;
+    printf("IMG_RES %s size=%gx%g scale=%g pixels=%zux%zu caps=%.3f,%.3f,%.3f,%.3f mode=%d leftCap=%ld topCap=%ld\n",
+           what, image.size.width, image.size.height, image.scale,
+           CGImageGetWidth(image.CGImage), CGImageGetHeight(image.CGImage),
+           insets.top, insets.left, insets.bottom, insets.right, (int)image.resizingMode,
+           (long)image.leftCapWidth, (long)image.topCapHeight);
+}
+
+static void SampleResizable(const char *name, UIImage *image, CGFloat width, CGFloat height) {
+    UIGraphicsBeginImageContextWithOptions(CGSizeMake(width, height), YES, 1.0);
+    [image drawInRect:CGRectMake(0, 0, width, height)];
+    UIImage *rendered = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    size_t w = (size_t)width, h = (size_t)height;
+    static unsigned char pixels[24 * 24 * 4];
+    CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
+    CGContextRef context = CGBitmapContextCreate(pixels, w, h, 8, w * 4, space,
+                                                 kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big);
+    if (!context) {
+        printf("IMG_RPIX %s unavailable=1\n", name);
+        CGColorSpaceRelease(space);
+        return;
+    }
+    CGContextDrawImage(context, CGRectMake(0, 0, width, height), rendered.CGImage);
+    int points[][2] = {{1,1},{22,1},{1,22},{22,22},{12,1},{12,22},{1,12},{22,12},
+                       {8,8},{10,8},{12,8},{14,8},{16,8},{8,12},{12,12},{16,12}};
+    for (size_t i = 0; i < sizeof(points) / sizeof(points[0]); i++) {
+        int x = points[i][0], y = points[i][1];
+        unsigned char *p = pixels + ((size_t)y * w + (size_t)x) * 4;
+        printf("IMG_RPIX %s x=%d y=%d rgba=%d,%d,%d,%d\n", name, x, y, p[0], p[1], p[2], p[3]);
+    }
+    CGContextRelease(context);
+    CGColorSpaceRelease(space);
+}
+
 @implementation ImagesViewController
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -79,5 +145,38 @@ static UIImageView *Cell(UIView *parent, UIImage *image, UIViewContentMode mode,
     Cell(self.view, frames, UIViewContentModeScaleToFill, CGRectOffset(cell, x0, y + 4 * dy), @"images.gif");
     Cell(self.view, pic, UIViewContentModeScaleAspectFit, CGRectOffset(cell, x1, y + 4 * dy), @"images.heic");
     Cell(self.view, badge, UIViewContentModeCenter, CGRectOffset(cell, x0, y + 5 * dy), @"images.badge");
+
+    UIImage *nine = NinePatchSource();
+    Describe("ninepatch source", nine);
+    UIImage *tile = [nine resizableImageWithCapInsets:UIEdgeInsetsMake(2, 2, 2, 2)];
+    UIImage *stretch = [nine resizableImageWithCapInsets:UIEdgeInsetsMake(2, 2, 2, 2)
+                                             resizingMode:UIImageResizingModeStretch];
+    UIImage *legacy = [nine stretchableImageWithLeftCapWidth:2 topCapHeight:2];
+    DescribeResizable("tile", tile);
+    DescribeResizable("stretch", stretch);
+    DescribeResizable("legacy", legacy);
+    SampleResizable("tile", tile, 24, 24);
+    SampleResizable("stretch", stretch, 24, 24);
+
+    UIImage *animated = [UIImage animatedImageWithImages:@[badge, halves, glyph] duration:0.30];
+    printf("IMG_ANIM image frames=%lu duration=%.3f size=%gx%g
+",
+           (unsigned long)animated.images.count, animated.duration,
+           animated.size.width, animated.size.height);
+    UIImageView *animatedView = Cell(self.view, badge, UIViewContentModeCenter,
+                                     CGRectOffset(cell, x1, y + 5 * dy), @"images.animated");
+    animatedView.animationImages = @[badge, halves, glyph];
+    animatedView.animationDuration = 0.30;
+    animatedView.animationRepeatCount = 2;
+    printf("IMG_ANIM view frames=%lu duration=%.3f repeat=%ld before=%d
+",
+           (unsigned long)animatedView.animationImages.count, animatedView.animationDuration,
+           (long)animatedView.animationRepeatCount, animatedView.isAnimating);
+    [animatedView startAnimating];
+    printf("IMG_ANIM view start running=%d
+", animatedView.isAnimating);
+    [animatedView stopAnimating];
+    printf("IMG_ANIM view stop running=%d
+", animatedView.isAnimating);
 }
 @end
