@@ -221,6 +221,7 @@ void md_dump(void) {
     printf("MD_HEADER ncmds=%u sizeofcmds=%u\n", header->ncmds, header->sizeofcmds);
     const uint8_t *cursor = (const uint8_t *)header + sizeof(*header);
     uintptr_t text_vmaddr = 0;
+    bool text_found = false;
     uint64_t last_vmaddr = 0;
     for (uint32_t index = 0; index < header->ncmds; index++) {
         const struct load_command *command = (const struct load_command *)cursor;
@@ -230,6 +231,7 @@ void md_dump(void) {
                    (unsigned long long)segment->vmaddr);
             if (strncmp(segment->segname, "__TEXT", sizeof(segment->segname)) == 0) {
                 text_vmaddr = segment->vmaddr;
+                text_found = true;
             }
             if (segment->vmaddr + segment->vmsize > last_vmaddr) {
                 last_vmaddr = segment->vmaddr + segment->vmsize;
@@ -237,7 +239,7 @@ void md_dump(void) {
         }
         cursor += command->cmdsize;
     }
-    if (text_vmaddr == 0) {
+    if (!text_found) {
         printf("MD_ERROR no_text\n");
         return;
     }
