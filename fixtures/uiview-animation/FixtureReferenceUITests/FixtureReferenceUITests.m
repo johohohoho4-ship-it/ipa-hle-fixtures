@@ -14,7 +14,7 @@
         during.name = [NSString stringWithFormat:@"uiview-animation-%@-during", name];
         during.lifetime = XCTAttachmentLifetimeKeepAlways;
         [self addAttachment:during];
-        [NSThread sleepForTimeInterval:0.7];
+        [NSThread sleepForTimeInterval:1.4];
         XCTAttachment *after = [XCTAttachment attachmentWithScreenshot:app.screenshot];
         after.name = [NSString stringWithFormat:@"uiview-animation-%@-after", name];
         after.lifetime = XCTAttachmentLifetimeKeepAlways;

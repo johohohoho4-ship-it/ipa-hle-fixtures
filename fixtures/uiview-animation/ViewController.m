@@ -53,7 +53,7 @@
 - (void)tick:(CADisplayLink *)link {
     if (self.phase.length == 0) return;
     CFTimeInterval elapsed = CACurrentMediaTime() - self.phaseStart;
-    if (elapsed >= 0.75) {
+    if (elapsed >= 1.5) {
         printf("UVA_GRID_END phase=%s samples=%ld\n",
                self.phase.UTF8String, (long)(self.bucket + 1));
         self.phase = @"";
@@ -68,7 +68,7 @@
 
 - (void)linear:(id)sender {
     [self begin:@"linear"];
-    [UIView animateWithDuration:0.6 delay:0 options:UIViewAnimationOptionCurveLinear animations:^{
+    [UIView animateWithDuration:2.0 delay:0 options:UIViewAnimationOptionCurveLinear animations:^{
         self.square.alpha = 0.25;
         self.square.frame = CGRectMake(220, 140, 120, 120);
     } completion:^(BOOL finished) {
@@ -78,7 +78,7 @@
 
 - (void)spring:(id)sender {
     [self begin:@"spring"];
-    [UIView animateWithDuration:0.7 delay:0 usingSpringWithDamping:0.45 initialSpringVelocity:0.8
+    [UIView animateWithDuration:2.0 delay:0 usingSpringWithDamping:0.45 initialSpringVelocity:0.8
                         options:0 animations:^{
         self.square.alpha = 0.8;
         self.square.frame = CGRectMake(40, 140, 180, 60);
@@ -89,7 +89,7 @@
 
 - (void)transition:(id)sender {
     [self begin:@"transition"];
-    [UIView transitionWithView:self.square duration:0.5 options:UIViewAnimationOptionTransitionCrossDissolve
+    [UIView transitionWithView:self.square duration:2.0 options:UIViewAnimationOptionTransitionCrossDissolve
                     animations:^{
         self.square.alpha = 0.35;
     } completion:^(BOOL finished) {
