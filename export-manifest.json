@@ -4381,7 +4381,7 @@
     "fixtures/trait-collections/ipa-hle-fixture.json": "c83906ce80ec1549e1b83dd30a54a07a53cf6180baf8d5864f790f2144edc09c",
     "fixtures/trait-collections/main.m": "e0aee4dc85a552fdd461ebf461bf548c972d1a3d126f57c380100b05906efc4a",
     "fixtures/uikit-form/AppDelegate.h": "1ebacce07b7c240555dc01e5835784e4bf43a010e539cccb281481f17f0b6be8",
-    "fixtures/uikit-form/AppDelegate.m": "85f180a14c7e0b2959ab71778c05f22dae0271f762abba3653884e5d8329804d",
+    "fixtures/uikit-form/AppDelegate.m": "8b3f44d17e8e3477784a593cad8953c19482509d34a5ad9b4d549a90fa3bd021",
     "fixtures/uikit-form/Info.plist": "ebd10dc78bbf28adde02b010da000d2a1c3aa5eb2b0e0476204aa2110c41d811",
     "fixtures/uikit-form/UIKitForm.xcodeproj/project.pbxproj": "a5719848e4c0e1dfacf22e64cbfcf585b0ba77b562793f6379aa9d9a1661f8be",
     "fixtures/uikit-form/UIKitForm.xcodeproj/xcshareddata/xcschemes/UIKitForm.xcscheme": "88c98d030d7795dd0cf188f20847b2b7c7e81274b5c5100bd26b20d110b3ee9b",
