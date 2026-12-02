@@ -36,6 +36,18 @@ static void ProbeImage(const char *tag, UIImage *image) {
            tag, image.size.width, image.size.height, image.scale, w, h, r, g, b, a);
 }
 
+static void ProbeColor(const char *tag, UIColor *color, UITraitCollection *traits) {
+    if (!color) {
+        printf("AC_COLOR name=%s nil=1\n", tag);
+        return;
+    }
+    UIColor *resolved = traits ? [color resolvedColorWithTraitCollection:traits] : color;
+    CGFloat r = -1, g = -1, b = -1, a = -1;
+    BOOL ok = [resolved getRed:&r green:&g blue:&b alpha:&a];
+    printf("AC_COLOR name=%s ok=%d rgba=%.3f,%.3f,%.3f,%.3f\n",
+           tag, ok ? 1 : 0, (double)r, (double)g, (double)b, (double)a);
+}
+
 static UIImageView *AddTile(UIView *parent, UIImage *image, CGRect frame, NSString *identifier) {
     UIImageView *view = [[UIImageView alloc] initWithFrame:frame];
     view.contentMode = UIViewContentModeScaleAspectFit;
@@ -72,6 +84,8 @@ static UIImageView *AddTile(UIView *parent, UIImage *image, CGRect frame, NSStri
     UIImage *groupB = [UIImage imageNamed:@"GroupB/Mark"];
     UIImage *unqualified = [UIImage imageNamed:@"Mark"];
     UIImage *missing = [UIImage imageNamed:@"Missing"];
+    UIColor *accent = [UIColor colorNamed:@"AccentColor"];
+    UIColor *missingColor = [UIColor colorNamed:@"MissingColor"];
 
     ProbeImage("ScaleAll", scaleAll);
     ProbeImage("ScaleTwo", scaleTwo);
@@ -85,6 +99,9 @@ static UIImageView *AddTile(UIView *parent, UIImage *image, CGRect frame, NSStri
     ProbeImage("GroupB/Mark", groupB);
     ProbeImage("Mark", unqualified);
     ProbeImage("Missing", missing);
+    ProbeColor("AccentColor.light", accent, lightTraits);
+    ProbeColor("AccentColor.dark", accent, darkTraits);
+    ProbeColor("MissingColor", missingColor, nil);
     printf("AC_DONE\n");
 
     UILabel *status = [[UILabel alloc] initWithFrame:CGRectMake(20, 64, 340, 32)];
@@ -106,6 +123,11 @@ static UIImageView *AddTile(UIView *parent, UIImage *image, CGRect frame, NSStri
     AddTile(self.view, groupB, CGRectMake(308, 304, 60, 80), @"ac.groupB");
 
     AddTile(self.view, banner, CGRectMake(20, 404, 240, 80), @"ac.banner");
+
+    UIView *accentSwatch = [[UIView alloc] initWithFrame:CGRectMake(20, 500, 120, 36)];
+    accentSwatch.backgroundColor = accent;
+    accentSwatch.accessibilityIdentifier = @"ac.accentColor";
+    [self.view addSubview:accentSwatch];
 }
 
 @end
