@@ -176,6 +176,7 @@ void F14Print(NSString *format, ...) {
 
     self.datePicker.preferredDatePickerStyle = UIDatePickerStyleInline;
     NSInteger inlineStyle = self.datePicker.datePickerStyle;
+    self.datePicker.preferredDatePickerStyle = UIDatePickerStyleAutomatic;
     self.datePicker.datePickerMode = UIDatePickerModeCountDownTimer;
     NSInteger countdownStyle = self.datePicker.datePickerStyle;
     F14Print(@"F14_DP_STYLE inline=%ld countdown=%ld", (long)inlineStyle, (long)countdownStyle);

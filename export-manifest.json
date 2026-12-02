@@ -435,7 +435,7 @@
     "fixtures/controls-2/AppDelegate.h": "91288b6c1fb002191dc7e56388518bd96dafa7ececdd55b5cf27eae90d285dc0",
     "fixtures/controls-2/AppDelegate.m": "ac6bb12c9231add4d99d2b0b3c7dfbd0ac99f7369603d67692d1f1b4e6e53ef8",
     "fixtures/controls-2/Controllers.h": "d17f4ac3df6f03150f5b112eaf8d3f842a4327bbd8201d6438a69f79d15d1739",
-    "fixtures/controls-2/Controllers.m": "4a58f000761b66dffef600ea738ce8ea361e233e3640fe6827ab2ce0ede7355d",
+    "fixtures/controls-2/Controllers.m": "06585be67ed501c90f80ce9be6c9bcad4c4e49f1b93d684c540af9c1311c5ea2",
     "fixtures/controls-2/Controls2Fixture.xcodeproj/project.pbxproj": "fd3f0235c5c5f346790f435aff7186337caecde838a84bb92fcac50a04048ddb",
     "fixtures/controls-2/Controls2Fixture.xcodeproj/xcshareddata/xcschemes/Controls2Fixture.xcscheme": "4f48b207ebfb73ee03ecd4bf55b1699eae99bc8d1190b16ec9784db815cd670e",
     "fixtures/controls-2/FixtureReferenceUITests/FixtureReferenceUITests.m": "96dcb5680f66fd40d69b6e5577dbd7877335a2387d174da8b6df5bccd3c2a2c1",
