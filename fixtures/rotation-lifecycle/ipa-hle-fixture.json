@@ -1,0 +1,7 @@
+{
+  "project": "RotationLifecycle.xcodeproj",
+  "scheme": "RotationLifecycle",
+  "app_name": "RotationLifecycle",
+  "bundle_id": "org.ipahle.fixture.rotationlifecycle",
+  "minimum_ios": "15.0"
+}
