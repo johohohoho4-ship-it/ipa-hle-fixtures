@@ -3746,7 +3746,7 @@
     "fixtures/rotation-lifecycle/AppDelegate.m": "467e9b500cebcc54eabc765f15008229c5b8dcb1ae2982ed1ea1ff5b455ee0ac",
     "fixtures/rotation-lifecycle/FixtureReferenceUITests/FixtureReferenceUITests.m": "bc5db29108de368f54e670cfeef878130432c9f21c2a7a3ad725836b13547e24",
     "fixtures/rotation-lifecycle/Info.plist": "9b26ae9975084162846f6137dbbe7c8278eb5a02c35999c70cba0544e0e4d2a5",
-    "fixtures/rotation-lifecycle/RotationLifecycle.xcodeproj/project.pbxproj": "b21fd51f312a9d6afea6a3d25a8c00998c94de0e8d8d7db8c5f98e37e4501097",
+    "fixtures/rotation-lifecycle/RotationLifecycle.xcodeproj/project.pbxproj": "b1eb64a5c16184a9bdfb15580bed826e7e0284e1483caeca3af1b00fb9743e6a",
     "fixtures/rotation-lifecycle/RotationLifecycle.xcodeproj/xcshareddata/xcschemes/RotationLifecycle.xcscheme": "df5d43172ad7413b1565cb452c33845addc5581981accd49aac3d192667fad47",
     "fixtures/rotation-lifecycle/ViewController.h": "d29c64fb13f130bbfc3af396f12e9308d874eabc0a1bec2e9b7ec156b1d5081d",
     "fixtures/rotation-lifecycle/ViewController.m": "28685985f2813b72f8d41e66e3debf9b97a81ae2ebcc2a8b96d9921cd42918a2",
