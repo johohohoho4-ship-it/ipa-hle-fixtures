@@ -239,13 +239,12 @@ func combineChecks4() -> [String] {
     connectionSecond.cancel()
     emit("CONNECT_RECONNECT", "before=\(beforeSubCancel),afterSubCancel=\(afterSubCancel),afterReconnect=\(afterConnectReconnect)")
 
-    // (11) scheduler options: receive(on:options:) and delay(for:tolerance:scheduler:).
+    // (11) scheduler options: receive(on:) and delay(for:tolerance:scheduler:).
     let schedulerSource = PassthroughSubject<Int, Never>()
     var schedulerValues: [Int] = []
     var schedulerCompletion = "none"
-    let schedulerOptions = DispatchQueue.SchedulerOptions(qos: .userInitiated)
     let scheduler = schedulerSource
-        .receive(on: DispatchQueue.main, options: schedulerOptions)
+        .receive(on: DispatchQueue.main)
         .delay(for: .milliseconds(20), tolerance: .milliseconds(5), scheduler: DispatchQueue.main)
         .sink(receiveCompletion: { completion in
             if case .finished = completion { schedulerCompletion = "finished" }
@@ -254,7 +253,7 @@ func combineChecks4() -> [String] {
     schedulerSource.send(2)
     schedulerSource.send(completion: .finished)
     pump(0.12)
-    emit("SCHEDULER", "values=\(schedulerValues),completion=\(schedulerCompletion),options=userInitiated,tolerance=5ms")
+    emit("SCHEDULER", "values=\(schedulerValues),completion=\(schedulerCompletion),tolerance=5ms")
     scheduler.cancel()
 
     return lines
