@@ -1,0 +1,7 @@
+{
+  "project": "SceneRestoration.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.scenerestoration",
+  "app_name": "SceneRestoration",
+  "minimum_ios": "15.0",
+  "scheme": "SceneRestoration"
+}

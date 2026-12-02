@@ -1,0 +1,7 @@
+{
+  "project": "ControllerRestoration.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.controllerrestoration",
+  "app_name": "ControllerRestoration",
+  "minimum_ios": "15.0",
+  "scheme": "ControllerRestoration"
+}
