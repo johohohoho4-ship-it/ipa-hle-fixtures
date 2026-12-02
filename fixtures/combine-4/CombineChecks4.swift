@@ -200,5 +200,62 @@ func combineChecks4() -> [String] {
     emit("FLATMAP_ASYNC", "mapCalls=\(asyncMapCalls),values=\(asyncValues),completion=\(asyncCompletion),transforms=\(asyncTransforms)")
     flatAsync.cancel()
 
+    // (9) autoconnect timer: cancel after two ticks, stay cancelled for a while, then a new sink.
+    let reconnect = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
+    var reconnectValues = 0
+    var reconnectFirst: AnyCancellable?
+    reconnectFirst = reconnect.sink { _ in
+        reconnectValues += 1
+        if reconnectValues == 2 { reconnectFirst?.cancel() }
+    }
+    pump(0.18)
+    let beforeCancel = reconnectValues
+    pump(0.15)
+    let afterCancel = reconnectValues
+    let reconnectSecond = reconnect.sink { _ in reconnectValues += 1 }
+    pump(0.18)
+    let afterReconnect = reconnectValues
+    reconnectSecond.cancel()
+    reconnectFirst?.cancel()
+    emit("RECONNECT", "before=\(beforeCancel),afterCancel=\(afterCancel),afterReconnect=\(afterReconnect)")
+
+    // (10) connectable timer without autoconnect: cancel the subscription, keep the connection,
+    // then cancel the connection and reconnect with a fresh subscription.
+    let reconnectable = Timer.publish(every: 0.05, on: .main, in: .common)
+    var connectValues = 0
+    let connectFirst = reconnectable.sink { _ in connectValues += 1 }
+    let connectionFirst = reconnectable.connect()
+    pump(0.12)
+    let beforeSubCancel = connectValues
+    connectFirst.cancel()
+    pump(0.08)
+    let afterSubCancel = connectValues
+    connectionFirst.cancel()
+    let connectSecond = reconnectable.sink { _ in connectValues += 1 }
+    let connectionSecond = reconnectable.connect()
+    pump(0.12)
+    let afterConnectReconnect = connectValues
+    connectSecond.cancel()
+    connectionSecond.cancel()
+    emit("CONNECT_RECONNECT", "before=\(beforeSubCancel),afterSubCancel=\(afterSubCancel),afterReconnect=\(afterConnectReconnect)")
+
+    // (11) scheduler options: receive(on:options:) and delay(for:tolerance:scheduler:).
+    let schedulerSource = PassthroughSubject<Int, Never>()
+    var schedulerValues: [Int] = []
+    var schedulerCompletion = "none"
+    let schedulerOptions = DispatchQueue.SchedulerOptions(qos: .userInitiated)
+    let scheduler = schedulerSource
+        .receive(on: DispatchQueue.main, options: schedulerOptions)
+        .delay(for: .milliseconds(20), tolerance: .milliseconds(5), scheduler: DispatchQueue.main)
+        .sink(receiveCompletion: { completion in
+            if case .finished = completion { schedulerCompletion = "finished" }
+        }, receiveValue: { schedulerValues.append($0) })
+    schedulerSource.send(1)
+    schedulerSource.send(2)
+    schedulerSource.send(completion: .finished)
+    pump(0.12)
+    emit("SCHEDULER", "values=\(schedulerValues),completion=\(schedulerCompletion),options=userInitiated,tolerance=5ms")
+    scheduler.cancel()
+
     return lines
 }
