@@ -159,8 +159,7 @@ static void SampleResizable(const char *name, UIImage *image, CGFloat width, CGF
     SampleResizable("stretch", stretch, 24, 24);
 
     UIImage *animated = [UIImage animatedImageWithImages:@[badge, halves, glyph] duration:0.30];
-    printf("IMG_ANIM image frames=%lu duration=%.3f size=%gx%g
-",
+    printf("IMG_ANIM image frames=%lu duration=%.3f size=%gx%g\n",
            (unsigned long)animated.images.count, animated.duration,
            animated.size.width, animated.size.height);
     UIImageView *animatedView = Cell(self.view, badge, UIViewContentModeCenter,
@@ -168,15 +167,12 @@ static void SampleResizable(const char *name, UIImage *image, CGFloat width, CGF
     animatedView.animationImages = @[badge, halves, glyph];
     animatedView.animationDuration = 0.30;
     animatedView.animationRepeatCount = 2;
-    printf("IMG_ANIM view frames=%lu duration=%.3f repeat=%ld before=%d
-",
+    printf("IMG_ANIM view frames=%lu duration=%.3f repeat=%ld before=%d\n",
            (unsigned long)animatedView.animationImages.count, animatedView.animationDuration,
            (long)animatedView.animationRepeatCount, animatedView.isAnimating);
     [animatedView startAnimating];
-    printf("IMG_ANIM view start running=%d
-", animatedView.isAnimating);
+    printf("IMG_ANIM view start running=%d\n", animatedView.isAnimating);
     [animatedView stopAnimating];
-    printf("IMG_ANIM view stop running=%d
-", animatedView.isAnimating);
+    printf("IMG_ANIM view stop running=%d\n", animatedView.isAnimating);
 }
 @end
