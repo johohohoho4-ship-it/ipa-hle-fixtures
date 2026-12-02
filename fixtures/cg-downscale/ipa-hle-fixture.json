@@ -1,0 +1,7 @@
+{
+  "project": "CGDownscale.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.cgdownscale",
+  "app_name": "CGDownscale",
+  "minimum_ios": "15.0",
+  "scheme": "CGDownscale"
+}

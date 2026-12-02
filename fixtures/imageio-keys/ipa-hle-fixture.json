@@ -1,0 +1,7 @@
+{
+  "project": "ImageIOKeys.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.imageiokeys",
+  "app_name": "ImageIOKeys",
+  "minimum_ios": "15.0",
+  "scheme": "ImageIOKeys"
+}
