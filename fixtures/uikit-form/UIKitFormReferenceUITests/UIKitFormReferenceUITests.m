@@ -24,6 +24,11 @@
     [nameField tap];
     [nameField typeText:@"Mila\n"];
 
+    XCUIElement *notes = app.textViews[@"uikitForm.notes"];
+    XCTAssertTrue([notes waitForExistenceWithTimeout:5.0], @"Notes view must exist");
+    [notes tap];
+    [notes typeText:@"Note\n"];
+
     XCUIElement *enthusiasticSwitch = app.switches[@"uikitForm.enthusiastic"];
     XCTAssertTrue([enthusiasticSwitch waitForExistenceWithTimeout:5.0], @"Greeting switch must exist");
     [enthusiasticSwitch tap];

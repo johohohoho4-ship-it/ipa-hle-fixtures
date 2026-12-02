@@ -1,7 +1,10 @@
 #import "ViewController.h"
 
-@interface ViewController () <UITextFieldDelegate>
+#include <stdio.h>
+
+@interface ViewController () <UITextFieldDelegate, UITextViewDelegate>
 @property (nonatomic, strong) UITextField *nameField;
+@property (nonatomic, strong) UITextView *notesView;
 @property (nonatomic, strong) UISwitch *enthusiasticSwitch;
 @property (nonatomic, strong) UILabel *resultLabel;
 @end
@@ -12,6 +15,12 @@
     [super viewDidLoad];
     self.view.backgroundColor = UIColor.systemBackgroundColor;
     [self buildInterface];
+    NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
+    for (NSString *name in @[UIKeyboardWillShowNotification, UIKeyboardDidShowNotification,
+                             UIKeyboardWillHideNotification, UIKeyboardDidHideNotification]) {
+        [center addObserver:self selector:@selector(keyboardNotification:) name:name object:nil];
+    }
+    printf("F13_READY\n");
 }
 
 - (void)buildInterface {
@@ -55,6 +64,17 @@
     self.nameField.clearButtonMode = UITextFieldViewModeWhileEditing;
     [self.nameField.heightAnchor constraintGreaterThanOrEqualToConstant:48].active = YES;
     [form addArrangedSubview:self.nameField];
+
+    self.notesView = [[UITextView alloc] init];
+    self.notesView.accessibilityIdentifier = @"uikitForm.notes";
+    self.notesView.text = @"";
+    self.notesView.delegate = self;
+    self.notesView.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+    self.notesView.layer.borderColor = UIColor.separatorColor.CGColor;
+    self.notesView.layer.borderWidth = 1;
+    self.notesView.layer.cornerRadius = 6;
+    [self.notesView.heightAnchor constraintGreaterThanOrEqualToConstant:80].active = YES;
+    [form addArrangedSubview:self.notesView];
 
     UILabel *switchLabel = [[UILabel alloc] init];
     switchLabel.text = @"Erweiterte Begrüßung";
@@ -104,8 +124,76 @@
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    printf("F13_TF_EVENT=shouldReturn first=%d\n", textField.isFirstResponder);
     [textField resignFirstResponder];
     return YES;
+}
+
+- (BOOL)textFieldShouldBeginEditing:(UITextField *)textField {
+    printf("F13_TF_EVENT=shouldBegin\n");
+    return YES;
+}
+
+- (void)textFieldDidBeginEditing:(UITextField *)textField {
+    printf("F13_TF_EVENT=didBegin first=%d\n", textField.isFirstResponder);
+}
+
+- (BOOL)textFieldShouldEndEditing:(UITextField *)textField {
+    printf("F13_TF_EVENT=shouldEnd\n");
+    return YES;
+}
+
+- (void)textFieldDidEndEditing:(UITextField *)textField {
+    printf("F13_TF_EVENT=didEnd first=%d text=%s\n", textField.isFirstResponder,
+           textField.text.UTF8String ?: "nil");
+}
+
+- (BOOL)textFieldShouldClear:(UITextField *)textField {
+    printf("F13_TF_EVENT=shouldClear\n");
+    return YES;
+}
+
+- (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
+    printf("F13_TF_EVENT=change loc=%lu len=%lu text=%s\n", (unsigned long)range.location,
+           (unsigned long)range.length, string.UTF8String ?: "nil");
+    return YES;
+}
+
+- (BOOL)textViewShouldBeginEditing:(UITextView *)textView {
+    printf("F13_TV_EVENT=shouldBegin\n");
+    return YES;
+}
+
+- (void)textViewDidBeginEditing:(UITextView *)textView {
+    printf("F13_TV_EVENT=didBegin first=%d\n", textView.isFirstResponder);
+}
+
+- (BOOL)textViewShouldEndEditing:(UITextView *)textView {
+    printf("F13_TV_EVENT=shouldEnd\n");
+    return YES;
+}
+
+- (void)textViewDidEndEditing:(UITextView *)textView {
+    printf("F13_TV_EVENT=didEnd first=%d text=%s\n", textView.isFirstResponder,
+           textView.text.UTF8String ?: "nil");
+}
+
+- (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text {
+    printf("F13_TV_EVENT=change loc=%lu len=%lu text=%s\n", (unsigned long)range.location,
+           (unsigned long)range.length, text.UTF8String ?: "nil");
+    if ([text isEqualToString:@"\n"]) {
+        [textView resignFirstResponder];
+        return NO;
+    }
+    return YES;
+}
+
+- (void)keyboardNotification:(NSNotification *)note {
+    CGRect frame = [note.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue];
+    double duration = [note.userInfo[UIKeyboardAnimationDurationUserInfoKey] doubleValue];
+    printf("F13_KB name=%s frame=%.2f,%.2f,%.2f,%.2f duration=%.3f first=%d/%d\n",
+           note.name.UTF8String, frame.origin.x, frame.origin.y, frame.size.width, frame.size.height,
+           duration, self.nameField.isFirstResponder, self.notesView.isFirstResponder);
 }
 
 @end
