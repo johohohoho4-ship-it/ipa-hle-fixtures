@@ -1,0 +1,7 @@
+{
+  "project": "SwiftUIForEach.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftuiforeach",
+  "app_name": "SwiftUIForEach",
+  "minimum_ios": "15.0",
+  "scheme": "SwiftUIForEach"
+}
