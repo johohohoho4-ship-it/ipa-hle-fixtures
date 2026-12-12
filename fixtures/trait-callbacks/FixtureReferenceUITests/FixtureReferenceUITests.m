@@ -44,6 +44,14 @@
     lightShot.name = @"trait-callbacks-light";
     lightShot.lifetime = XCTAttachmentLifetimeKeepAlways;
     [self addAttachment:lightShot];
+
+    XCUIElement *chain9 = app.buttons[@"tcb.chain9"];
+    XCTAssertTrue([chain9 waitForExistenceWithTimeout:5.0], @"The chain-9 probe button must exist");
+    XCTAssertTrue(chain9.isHittable);
+    [chain9 tap];
+
+    XCUIElement *chain9Status = app.staticTexts[@"tcb.chain9_status"];
+    [self waitForLabel:chain9Status toBeginWith:@"Chain9: calls="];
 }
 
 @end
