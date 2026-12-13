@@ -2,6 +2,8 @@
 #include <stdarg.h>
 #include <stdio.h>
 
+BOOL TBLogDisappear = NO;
+
 void TBPrint(NSString *format, ...) {
     va_list arguments;
     va_start(arguments, format);
@@ -64,8 +66,10 @@ void TBPrint(NSString *format, ...) {
 
 - (void)viewDidDisappear:(BOOL)animated {
     [super viewDidDisappear:animated];
-    TBPrint(@"TB_GONE name=%@ selected=%ld", self.name ?: @"none",
-            (long)(self.tabBarController ? self.tabBarController.selectedIndex : 0));
+    if (TBLogDisappear) {
+        TBPrint(@"TB_GONE name=%@ selected=%ld", self.name ?: @"none",
+                (long)(self.tabBarController ? self.tabBarController.selectedIndex : 0));
+    }
 }
 
 @end

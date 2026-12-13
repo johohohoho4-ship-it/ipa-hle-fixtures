@@ -30,6 +30,7 @@
 }
 
 - (void)switchInAppear:(UIButton *)sender {
+    TBLogDisappear = YES;
     TBPrint(@"TB_SWITCH_ARM index=%ld", (long)self.tabs.selectedIndex);
     self.tabs.logHostAppearance = YES;
     self.tabs.switchInViewDidAppear = YES;

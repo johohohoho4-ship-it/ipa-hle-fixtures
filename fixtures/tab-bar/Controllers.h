@@ -1,6 +1,7 @@
 #import <UIKit/UIKit.h>
 
 void TBPrint(NSString *format, ...);
+extern BOOL TBLogDisappear;
 
 @protocol TabHostActions <NSObject>
 - (void)replaceControllers:(UIButton *)sender;
