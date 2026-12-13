@@ -68,6 +68,7 @@ void e5_release(id object) {
 
 - (void)dealloc {
     e5_log("E5_DEINIT E5Root");
+    [super dealloc];
 }
 
 @end
@@ -76,6 +77,7 @@ void e5_release(id object) {
 
 - (void)dealloc {
     e5_log("E5_DEINIT E5Middle");
+    [super dealloc];
 }
 
 @end
