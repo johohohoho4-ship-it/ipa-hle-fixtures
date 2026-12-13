@@ -224,6 +224,94 @@ final class FixtureReferenceUITests: XCTestCase {
         }
     }
 
+    /// The last two native H6 questions (P3-2/P3-4 of Sol's core review of
+    /// ``fcf4af23``), in the opt-in probe `IPA_HLE_H6_WIDE_STACKED`:
+    ///
+    /// 1. A wide List row (the full hosting width, two 74-point buttons) gets a
+    ///    drag of exactly 120 points. If that does not open the row, a drag of
+    ///    196.5 points (0.85 → 0.35 of the window) follows; the revealed
+    ///    ``Delete`` is tapped either way.
+    /// 2. A List inside two stacked vertical SwiftUI ``ScrollView``s gets the
+    ///    usual drag (0.9 → 0.2 of the row); the revealed ``Delete`` is tapped.
+    func testWideRowAndStackedScrollViews() {
+        let app = XCUIApplication()
+        app.launchEnvironment["IPA_HLE_H6_WIDE_STACKED"] = "1"
+        app.launch()
+
+        let status = app.staticTexts["shc.probe.status"]
+        XCTAssertTrue(status.waitForExistence(timeout: 20), "The wide/stacked probe must appear")
+        wait(for: status, "ready")
+
+        var lines: [String] = []
+
+        // 1. A 120-point drag on a wide two-button row.
+        let wide0 = app.staticTexts["Wide 0"]
+        XCTAssertTrue(wide0.waitForExistence(timeout: 10), "Wide 0 must exist")
+        lines.append("SHC_UI_W1_row=\(text(wide0.frame))")
+        let window = app.windows.firstMatch
+        let startX = window.frame.width * 0.85
+        let dragY = wide0.frame.midY
+        lines.append("SHC_UI_W1_drag_points=\(String(format: "%.2f", startX)),\(String(format: "%.2f", startX - 120)),\(String(format: "%.2f", dragY))")
+        dragExact(app, y: dragY, distance: 120)
+        Thread.sleep(forTimeInterval: 1.0)
+        let opened120 = app.buttons["Delete"].exists
+        lines.append("SHC_UI_W1_drag120=\(opened120 ? "open" : "closed")")
+        lines.append("SHC_UI_W1_status=\(status.label)")
+        if !opened120 {
+            drag(app, wide0, from: 0.85, to: 0.35)
+            let openedLong = app.buttons["Delete"].waitForExistence(timeout: 10)
+            Thread.sleep(forTimeInterval: 1.0)
+            lines.append("SHC_UI_W1_drag196=\(openedLong ? "open" : "closed")")
+        }
+        if app.buttons["Delete"].exists {
+            let delete = app.buttons["Delete"].frame
+            lines.append("SHC_UI_W1_button.Delete=\(text(delete))")
+            lines.append("SHC_UI_W1_button.Flag=\(text(app.buttons["Flag"].frame))")
+            shot(app, "swiftui-hosting-clip-wide-row")
+            app.buttons["Delete"].tap()
+            waitGone(app.buttons["Delete"])
+            Thread.sleep(forTimeInterval: 1.0)
+        }
+        lines.append("SHC_UI_W1_final_status=\(status.label)")
+
+        // 2. A List in two stacked vertical ScrollViews.
+        let stack0 = app.staticTexts["Stack 0"]
+        if stack0.waitForExistence(timeout: 5) {
+            lines.append("SHC_UI_S4_row=\(text(stack0.frame))")
+            dragRow(stack0)
+            let opened = app.buttons["Delete"].waitForExistence(timeout: 10)
+            Thread.sleep(forTimeInterval: 1.0)
+            lines.append("SHC_UI_S4_open=\(opened ? "open" : "closed")")
+            if opened {
+                let delete = app.buttons["Delete"].frame
+                lines.append("SHC_UI_S4_button.Delete=\(text(delete))")
+                shot(app, "swiftui-hosting-clip-stacked")
+                tapPoint(app, x: delete.midX, y: delete.midY)
+                waitGone(app.buttons["Delete"])
+                Thread.sleep(forTimeInterval: 1.0)
+            }
+            lines.append("SHC_UI_S4_status=\(status.label)")
+        } else {
+            lines.append("SHC_UI_S4_row=missing")
+        }
+
+        let report = lines.joined(separator: "\n") + "\n"
+        print(report)
+        let frames = XCTAttachment(string: report)
+        frames.name = "swiftui-hosting-clip-wide-stacked"
+        frames.lifetime = .keepAlways
+        add(frames)
+    }
+
+    private func dragExact(_ app: XCUIApplication, y: CGFloat, distance: CGFloat) {
+        let window = app.windows.firstMatch
+        let origin = window.coordinate(withNormalizedOffset: .zero)
+        let startX = window.frame.width * 0.85
+        let start = origin.withOffset(CGVector(dx: startX, dy: y - window.frame.minY))
+        let end = origin.withOffset(CGVector(dx: startX - distance, dy: y - window.frame.minY))
+        start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+    }
+
     private func text(_ frame: CGRect) -> String {
         String(format: "%.2f,%.2f,%.2f,%.2f", frame.minX, frame.minY, frame.width, frame.height)
     }

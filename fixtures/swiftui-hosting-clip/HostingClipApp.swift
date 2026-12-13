@@ -155,6 +155,47 @@ struct NestedUIKitRoot: View {
     }
 }
 
+/// A List in two stacked vertical SwiftUI `ScrollView`s (nested scrolling).
+struct StackedRoot: View {
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 0) {
+                ScrollView {
+                    VStack(spacing: 0) {
+                        Rows(prefix: "Stack", count: 2)
+                            .frame(height: 88)
+                        Color.clear.frame(height: 160)
+                    }
+                }
+                .frame(height: 120)
+                .measured("stacked.inner")
+                Color.clear.frame(height: 120)
+            }
+        }
+        .frame(height: 200)
+        .measured("stacked.outer")
+    }
+}
+
+/// The opt-in probe for the last two H6 questions: a wide row with two buttons
+/// (120-point drag) and a List in stacked vertical `ScrollView`s. It is isolated
+/// from the swipe fixture and only shown when `IPA_HLE_H6_WIDE_STACKED` is set.
+struct WideStackedRoot: View {
+    @ObservedObject var actions = Actions.shared
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(actions.status)
+                .accessibilityIdentifier("shc.probe.status")
+            Rows(prefix: "Wide", count: 2)
+                .frame(height: 104)
+            StackedRoot()
+            Spacer(minLength: 0)
+        }
+        .background(Color.white)
+    }
+}
+
 final class ViewController: UIViewController {
     private let hosted = UIHostingController(rootView: HostedRoot())
     private let clipped = UIHostingController(rootView: ClipRoot())
@@ -421,6 +462,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let measureGlobalMove = "IPA_HLE_H6_GLOBAL_MOVE".withCString { getenv($0) != nil }
+        let measureWideStacked = "IPA_HLE_H6_WIDE_STACKED".withCString { getenv($0) != nil }
 #if targetEnvironment(simulator)
         if !measureGlobalMove {
             let log = NSTemporaryDirectory() + "ipa-hle-console.log"
@@ -430,7 +472,13 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 #endif
         fixtureLog("SHC_START")
         let window = UIWindow(frame: UIScreen.main.bounds)
-        window.rootViewController = measureGlobalMove ? GlobalMoveController() : ViewController()
+        if measureGlobalMove {
+            window.rootViewController = GlobalMoveController()
+        } else if measureWideStacked {
+            window.rootViewController = UIHostingController(rootView: WideStackedRoot())
+        } else {
+            window.rootViewController = ViewController()
+        }
         window.makeKeyAndVisible()
         self.window = window
         return true
