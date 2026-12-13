@@ -4116,7 +4116,7 @@
     "fixtures/swift-objc-deinit/E5ObjC.m": "e767b3c4252ec194eaccc89d5862935bd92459a6a6bccdca83c52fe2a355e783",
     "fixtures/swift-objc-deinit/Fixture-Bridging-Header.h": "b5ea26aaa254aa8c654c06e46590da890d8bcf3690f64bf54409e18629e98029",
     "fixtures/swift-objc-deinit/FixtureReferenceUITests/FixtureReferenceUITests.swift": "545a531c2c3b1b07d7cbde2e64dcb3402d582c37afe81a410e25afe246a6cacb",
-    "fixtures/swift-objc-deinit/Hierarchy.swift": "375e136538aba3ed4184f50c92fe0b888e31f48464345bbf6a0783793e45c7e8",
+    "fixtures/swift-objc-deinit/Hierarchy.swift": "fbe14017e82bda7a983a53c150877c9fc77cb3a1a2ff1d17c9a4dad318722cde",
     "fixtures/swift-objc-deinit/Info.plist": "e48e82db58912019702b9e2d28fc490e1c746e31c8f8bb89b6bc0a88ccc5118d",
     "fixtures/swift-objc-deinit/SwiftObjCDeinit.xcodeproj/project.pbxproj": "6653de45d0e38c1ac5bf1d81d88e01156cbfed14693276ec0673bf12d69275e0",
     "fixtures/swift-objc-deinit/SwiftObjCDeinit.xcodeproj/xcshareddata/xcschemes/SwiftObjCDeinit.xcscheme": "1ee6b836f42cfc8f0df4521057098cf95cf12edd919cf230c6a54f4947261f49",
