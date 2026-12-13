@@ -186,6 +186,7 @@ static void logLoadedChildState(const char *state,
 @property (nonatomic, assign) NSInteger toggleStep;
 - (void)logProviderAndTraitProfiles;
 - (void)runLoadedUnattachedAndDetachProbes;
+- (void)markStartupReady;
 - (void)toggleAppearance;
 - (void)finishToggle;
 - (void)probeChainNine;
@@ -219,7 +220,7 @@ static void logLoadedChildState(const char *state,
 
     self.statusLabel = [[UILabel alloc] initWithFrame:CGRectMake(20, 160, 350, 40)];
     self.statusLabel.accessibilityIdentifier = @"tcb.status";
-    self.statusLabel.text = @"Style: Light (cb=0)";
+    self.statusLabel.text = @"Style: Booting";
     self.statusLabel.textColor = UIColor.secondaryLabelColor;
     [self.view addSubview:self.statusLabel];
 
@@ -352,6 +353,11 @@ static void logLoadedChildState(const char *state,
 
     [self runLoadedUnattachedAndDetachProbes];
 
+    gLoggingEnabled = NO;
+    [self performSelector:@selector(markStartupReady) withObject:nil afterDelay:0];
+}
+
+- (void)markStartupReady {
     self.statusLabel.text = [NSString stringWithFormat:@"Style: Light (cb=%ld)", (long)gCallbackCount];
 }
 
@@ -395,6 +401,7 @@ static void logLoadedChildState(const char *state,
     [lc willMoveToParentViewController:nil];
     [lcView removeFromSuperview];
     [lc removeFromParentViewController];
+    [window updateTraitsIfNeeded];
 }
 
 - (void)probeChainNine {
@@ -413,6 +420,7 @@ static void logLoadedChildState(const char *state,
 
 - (void)toggleAppearance {
     self.toggleStep += 1;
+    gLoggingEnabled = YES;
     UIWindow *window = self.view.window;
     UIUserInterfaceStyle next = (window.overrideUserInterfaceStyle == UIUserInterfaceStyleDark)
         ? UIUserInterfaceStyleLight : UIUserInterfaceStyleDark;
@@ -428,6 +436,7 @@ static void logLoadedChildState(const char *state,
     self.statusLabel.text = [NSString stringWithFormat:@"Style: %@ (cb=%ld)", name, (long)gCallbackCount];
     printf("TCB_MARK after_delay_%ld style=%ld cb=%ld\n",
            (long)self.toggleStep, (long)self.view.traitCollection.userInterfaceStyle, (long)gCallbackCount);
+    gLoggingEnabled = NO;
 }
 
 - (void)logProviderAndTraitProfiles {

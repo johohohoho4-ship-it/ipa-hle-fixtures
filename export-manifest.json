@@ -4377,7 +4377,7 @@
     "fixtures/trait-callbacks/TraitCallbacks.xcodeproj/project.pbxproj": "e8e68b09ffb4cfced775dbfd87da804c0c7b5b5f261a6b4f97076a402d78ac19",
     "fixtures/trait-callbacks/TraitCallbacks.xcodeproj/xcshareddata/xcschemes/TraitCallbacks.xcscheme": "888268ca0bdc1794ff90a4beb9de1e7e5ec3a9c1db85a175501910c8a0e147ca",
     "fixtures/trait-callbacks/ViewController.h": "d29c64fb13f130bbfc3af396f12e9308d874eabc0a1bec2e9b7ec156b1d5081d",
-    "fixtures/trait-callbacks/ViewController.m": "1a286a3a835948c0607e377bf033268ce63e3ba0db22fad51c56044a8e124aa5",
+    "fixtures/trait-callbacks/ViewController.m": "f82cbfd45acb11b76c222a36b6aeedb05b510a9ebe30d692a71fcc0821a34015",
     "fixtures/trait-callbacks/ipa-hle-fixture.json": "061ae7a336c538bdf70e583c6d9a528e4be2e8f79a93d4aa4e09e5b3f25c524f",
     "fixtures/trait-callbacks/main.m": "e0aee4dc85a552fdd461ebf461bf548c972d1a3d126f57c380100b05906efc4a",
     "fixtures/trait-collections/AppDelegate.h": "1ebacce07b7c240555dc01e5835784e4bf43a010e539cccb281481f17f0b6be8",
