@@ -40,6 +40,8 @@ static const char *e5_text(int code) {
         case 9: return "E5_RELEASE_END";
         case 10: return "E5_DONE";
         case 11: return "E5_DEINIT E5Leaf";
+        case 12: return "E5_CAST_PROBE=0";
+        case 13: return "E5_CAST_PROBE=1";
         default: return "E5_UNKNOWN";
     }
 }
