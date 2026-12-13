@@ -8,7 +8,7 @@
 /* Begin PBXBuildFile section */
 		A10000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* AppDelegate.swift */; };
 		A10000000000000000000002 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* ViewController.swift */; };
-		A10000000000000000000003 /* ConcurrencyChecks5.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* ConcurrencyChecks5.swift */; };
+		A10000000000000000000003 /* ConcurrencyChecks6.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* ConcurrencyChecks6.swift */; };
 		B10000000000000000000001 /* FixtureReferenceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* FixtureReferenceUITests.swift */; };
 /* End PBXBuildFile section */
 
@@ -25,7 +25,7 @@
 /* Begin PBXFileReference section */
 		A20000000000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		A20000000000000000000002 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		A20000000000000000000003 /* ConcurrencyChecks5.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConcurrencyChecks5.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* ConcurrencyChecks6.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConcurrencyChecks6.swift; sourceTree = "<group>"; };
 		A20000000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A20000000000000000000007 /* Concurrency6.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Concurrency6.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B20000000000000000000001 /* FixtureReferenceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FixtureReferenceUITests.swift; sourceTree = "<group>"; };
@@ -45,7 +45,7 @@
 		};
 		A40000000000000000000002 /* Concurrency6 */ = {
 			isa = PBXGroup;
-			children = (A20000000000000000000001 /* AppDelegate.swift */, A20000000000000000000002 /* ViewController.swift */, A20000000000000000000003 /* ConcurrencyChecks5.swift */, A20000000000000000000006 /* Info.plist */);
+			children = (A20000000000000000000001 /* AppDelegate.swift */, A20000000000000000000002 /* ViewController.swift */, A20000000000000000000003 /* ConcurrencyChecks6.swift */, A20000000000000000000006 /* Info.plist */);
 			path = .;
 			sourceTree = "<group>";
 		};
@@ -111,7 +111,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A60000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001 /* AppDelegate.swift in Sources */, A10000000000000000000002 /* ViewController.swift in Sources */, A10000000000000000000003 /* ConcurrencyChecks5.swift in Sources */,); runOnlyForDeploymentPostprocessing = 0; };
+		A60000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001 /* AppDelegate.swift in Sources */, A10000000000000000000002 /* ViewController.swift in Sources */, A10000000000000000000003 /* ConcurrencyChecks6.swift in Sources */,); runOnlyForDeploymentPostprocessing = 0; };
 		B60000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000001 /* FixtureReferenceUITests.swift in Sources */,); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
