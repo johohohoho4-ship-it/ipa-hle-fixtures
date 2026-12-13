@@ -1,0 +1,7 @@
+{
+  "project": "Concurrency6.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.swiftconcurrency6",
+  "app_name": "Concurrency6",
+  "minimum_ios": "17.0",
+  "scheme": "Concurrency6"
+}
