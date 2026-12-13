@@ -7,6 +7,7 @@ static BOOL gLoggingEnabled = NO;
 static NSInteger gCallbackCount = 0;
 static NSInteger gTintProviderCalls = 0;
 static NSInteger gPlainTintCalls = 0;
+static NSInteger gChainProviderCalls = 0;
 
 static void logTraitCallback(const char *who,
                              UITraitCollection *current,
@@ -66,15 +67,13 @@ static void logTraitCallback(const char *who,
 
 @end
 
-static UIColor *makeProviderChain(NSInteger length, void (^onCall)(void)) {
+static UIColor *makeProviderChain(NSInteger length) {
     UIColor *current = [UIColor colorWithRed:0.25 green:0.50 blue:0.75 alpha:1.0];
     for (NSInteger i = 0; i < length; i++) {
         UIColor *next = current;
         current = [UIColor colorWithDynamicProvider:^UIColor * _Nonnull(UITraitCollection * _Nonnull traits) {
             (void)traits;
-            if (onCall != nil) {
-                onCall();
-            }
+            gChainProviderCalls += 1;
             return next;
         }];
     }
@@ -402,12 +401,11 @@ static void logLoadedChildState(const char *state,
     printf("TCB_PHASE chain_9\n");
     fflush(stdout);
     UITraitCollection *dark = [UITraitCollection traitCollectionWithUserInterfaceStyle:UIUserInterfaceStyleDark];
-    __block NSInteger calls9 = 0;
-    UIColor *chain9 = makeProviderChain(9, ^{
-        calls9 += 1;
-    });
+    UIColor *chain9 = makeProviderChain(9);
     CGFloat r9 = 0, g9 = 0, b9 = 0, a9 = 0;
+    gChainProviderCalls = 0;
     [[chain9 resolvedColorWithTraitCollection:dark] getRed:&r9 green:&g9 blue:&b9 alpha:&a9];
+    NSInteger calls9 = gChainProviderCalls;
     printf("TCB_CHAIN len=9 rgba=%.3f,%.3f,%.3f,%.3f calls=%ld\n", r9, g9, b9, a9, (long)calls9);
     fflush(stdout);
     self.chain9Label.text = [NSString stringWithFormat:@"Chain9: calls=%ld", (long)calls9];
@@ -526,12 +524,11 @@ static void logLoadedChildState(const char *state,
            g.traitCollection.preferredContentSizeCategory.UTF8String ?: "",
            [stored isEqual:xxl] ? 1 : 0);
 
-    __block NSInteger calls8 = 0;
-    UIColor *chain8 = makeProviderChain(8, ^{
-        calls8 += 1;
-    });
+    UIColor *chain8 = makeProviderChain(8);
     CGFloat r8 = 0, g8 = 0, b8 = 0, a8 = 0;
+    gChainProviderCalls = 0;
     [[chain8 resolvedColorWithTraitCollection:dark] getRed:&r8 green:&g8 blue:&b8 alpha:&a8];
+    NSInteger calls8 = gChainProviderCalls;
     printf("TCB_CHAIN len=8 rgba=%.3f,%.3f,%.3f,%.3f calls=%ld\n", r8, g8, b8, a8, (long)calls8);
 }
 
