@@ -36,6 +36,19 @@
     [app.tabBars.buttons[@"One"] tap];
     [self expectStatus:@"TB_DONE selected=0" app:app];
     [self shot:app name:@"3-one-again"];
+
+    // P2-2: the tab controller selects another tab synchronously inside its own viewDidAppear:.
+    [app.buttons[@"tb.switch"] tap];
+    [self expectStatus:@"TB_DONE selected=1" app:app];
+    [self shot:app name:@"4-switch-in-appear"];
+
+    // P2-1: replace the list so the selected controller disappears while its index stays valid.
+    [app.buttons[@"tb.replace"] tap];
+    [self expectStatus:@"TB_DONE selected=1" app:app];
+    [self waitForExpectations:@[[self expectationForPredicate:
+        [NSPredicate predicateWithFormat:@"exists == true"]
+                                 evaluatedWithObject:app.tabBars.buttons[@"Four"] handler:nil]] timeout:20];
+    [self shot:app name:@"5-replace-list"];
 }
 
 @end

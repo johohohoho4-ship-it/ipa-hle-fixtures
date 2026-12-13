@@ -1,8 +1,8 @@
 #import "AppDelegate.h"
 #import "Controllers.h"
 
-@interface AppDelegate () <UITabBarControllerDelegate>
-@property (nonatomic, strong) UITabBarController *tabs;
+@interface AppDelegate () <UITabBarControllerDelegate, TabHostActions>
+@property (nonatomic, strong) TabHostController *tabs;
 @end
 
 @implementation AppDelegate
@@ -14,14 +14,39 @@
     }
 }
 
+- (void)replaceControllers:(UIButton *)sender {
+    TBPrint(@"TB_REPLACE index=%ld count=%lu", (long)self.tabs.selectedIndex,
+            (unsigned long)self.tabs.viewControllers.count);
+    TabController *four = [[TabController alloc] init];
+    four.name = @"Four";
+    four.title = @"Four";
+    four.host = self;
+    UIViewController *one = self.tabs.viewControllers[0];
+    UIViewController *three = self.tabs.viewControllers[2];
+    [self.tabs setViewControllers:@[one, four, three] animated:NO];
+    TBPrint(@"TB_REPLACE_END index=%ld controller=%@", (long)self.tabs.selectedIndex,
+            self.tabs.selectedViewController.title ?: @"none");
+    [self updateLabels];
+}
+
+- (void)switchInAppear:(UIButton *)sender {
+    TBPrint(@"TB_SWITCH_ARM index=%ld", (long)self.tabs.selectedIndex);
+    self.tabs.logHostAppearance = YES;
+    self.tabs.switchInViewDidAppear = YES;
+    self.window.rootViewController = nil;
+    self.window.rootViewController = self.tabs;
+}
+
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
-    self.tabs = [[UITabBarController alloc] init];
+    self.tabs = [[TabHostController alloc] init];
+    self.tabs.host = self;
     NSMutableArray<UIViewController *> *controllers = [NSMutableArray array];
     for (NSString *name in @[@"One", @"Two", @"Three"]) {
         TabController *controller = [[TabController alloc] init];
         controller.name = name;
         controller.title = name;
+        controller.host = self;
         [controllers addObject:controller];
     }
     self.tabs.viewControllers = controllers;
