@@ -193,7 +193,7 @@ static int context_tag(void *context) {
 
     UIStackView *content = [[UIStackView alloc] init];
     content.axis = UILayoutConstraintAxisVertical;
-    content.alignment = UILayoutConstraintAlignmentCenter;
+    content.alignment = UIStackViewAlignmentCenter;
     content.spacing = 24;
     content.translatesAutoresizingMaskIntoConstraints = NO;
     [self.view addSubview:content];

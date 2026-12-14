@@ -3534,7 +3534,7 @@
     "fixtures/kvc-kvo/KVCKVOFixture.xcodeproj/project.pbxproj": "d7185f325e555e36c705fd880dbecb6bfe2139d7e471b6fc43bba38702cde192",
     "fixtures/kvc-kvo/KVCKVOFixture.xcodeproj/xcshareddata/xcschemes/KVCKVOFixture.xcscheme": "426c18de68a12813aa438433223427f709107eadaee6f122a10fbd15af11eda7",
     "fixtures/kvc-kvo/ViewController.h": "d29c64fb13f130bbfc3af396f12e9308d874eabc0a1bec2e9b7ec156b1d5081d",
-    "fixtures/kvc-kvo/ViewController.m": "18421009e28f7f7a92ab207b4352187d7f98ee06ee90d19e869cabf44c149bd3",
+    "fixtures/kvc-kvo/ViewController.m": "66b402433dbdf642b9a98ee599e91d5e4d60ce780f3232ae8d497833101ea406",
     "fixtures/kvc-kvo/ipa-hle-fixture.json": "b62b8ff2f73d53278ce02e4b2e02ceb285420a38cb03f6f1415c2f916de7cd57",
     "fixtures/kvc-kvo/main.m": "e0aee4dc85a552fdd461ebf461bf548c972d1a3d126f57c380100b05906efc4a",
     "fixtures/layout-guides/AppDelegate.h": "13349a4936776341301c573deff2c95a0dbc77412956f298fb6923aeac46b8f5",
