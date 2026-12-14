@@ -24,5 +24,16 @@ final class FixtureReferenceUITests: XCTestCase {
         expectation(for: NSPredicate(format: "label == %@", "Show horizontal guides"), evaluatedWith: vertical)
         waitForExpectations(timeout: 10)
         capture("h3-vertical-guides")
+        // List and form cell insets: seven steps behind h3r.cells, the sixth a list at a navigation root.
+        app.buttons["h3r.cells"].tap()
+        for step in 1...7 {
+            let next = app.buttons["h3r.cells"]
+            expectation(for: NSPredicate(format: "label == %@", "Weiter \(step)"), evaluatedWith: next)
+            waitForExpectations(timeout: 10)
+            capture("h3-cells-\(step)")
+            if step < 7 {
+                next.tap()
+            }
+        }
     }
 }

@@ -119,26 +119,256 @@ private struct VerticalIsolationGrid: View {
     }
 }
 
+private func widthName(_ width: CGFloat?) -> String { width.map { String(Int($0)) } ?? "full" }
+
+/// The greedy 16-point row content: its frame shows the row's leading and trailing inset.
+private func probe(_ name: String) -> some View {
+    Color.red.frame(height: 16).measured(name)
+}
+
+private struct PlainCellWidths: View {
+    private func cell(_ width: CGFloat?) -> some View {
+        let name = "cells.plain." + widthName(width)
+        return List { probe(name + ".inner") }
+            .listStyle(.plain)
+            .frame(width: width, height: 46)
+            .measured(name + ".container")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            cell(150)
+            cell(250)
+            cell(300)
+            cell(320)
+            cell(340)
+            cell(360)
+            cell(370)
+            cell(375)
+            cell(380)
+            cell(385)
+            cell(390)
+            cell(nil)
+        }
+    }
+}
+
+private struct FormCellWidths: View {
+    private func cell(_ width: CGFloat?) -> some View {
+        let name = "cells.form." + widthName(width)
+        return Form { probe(name + ".inner") }
+            .frame(width: width, height: 90)
+            .measured(name + ".container")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            cell(150)
+            cell(250)
+            cell(320)
+            cell(360)
+            cell(375)
+            cell(385)
+            cell(nil)
+        }
+    }
+}
+
+private struct GroupedCellWidths: View {
+    private func cell(_ width: CGFloat?) -> some View {
+        let name = "cells.grouped." + widthName(width)
+        return List { probe(name + ".inner") }
+            .frame(width: width, height: 90)
+            .measured(name + ".container")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            cell(150)
+            cell(250)
+            cell(320)
+            cell(360)
+            cell(375)
+            cell(385)
+            cell(nil)
+        }
+    }
+}
+
+private struct HeaderCells: View {
+    private func plain(_ width: CGFloat?) -> some View {
+        let name = "cells.hplain." + widthName(width)
+        return List {
+            Section(header: Text("Kopf").measured(name + ".header")) { probe(name + ".inner") }
+        }
+        .listStyle(.plain)
+        .frame(width: width, height: 110)
+        .measured(name + ".container")
+    }
+
+    private func form(_ width: CGFloat?) -> some View {
+        let name = "cells.hform." + widthName(width)
+        return Form {
+            Section(header: Text("Kopf").measured(name + ".header")) { probe(name + ".inner") }
+        }
+        .frame(width: width, height: 110)
+        .measured(name + ".container")
+    }
+
+    private func grouped(_ width: CGFloat?) -> some View {
+        let name = "cells.hgrouped." + widthName(width)
+        return List {
+            Section(header: Text("Kopf").measured(name + ".header")) { probe(name + ".inner") }
+        }
+        .frame(width: width, height: 110)
+        .measured(name + ".container")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            plain(150)
+            form(150)
+            grouped(150)
+            plain(nil)
+            form(nil)
+            grouped(nil)
+        }
+    }
+}
+
+private struct SectionCells: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Form {
+                Section(header: Text("Kopf").measured("cells.sform.header")) {
+                    probe("cells.sform.a")
+                    probe("cells.sform.b")
+                }
+                Section { probe("cells.sform.c") }
+            }
+            .frame(height: 240)
+            .measured("cells.sform.container")
+            List {
+                Section(header: Text("Kopf").measured("cells.sgrouped.header")) {
+                    probe("cells.sgrouped.a")
+                    probe("cells.sgrouped.b")
+                }
+                Section { probe("cells.sgrouped.c") }
+            }
+            .frame(height: 240)
+            .measured("cells.sgrouped.container")
+            List {
+                Section(header: Text("Kopf").measured("cells.splain.header")) {
+                    probe("cells.splain.a")
+                    probe("cells.splain.b")
+                }
+                Section { probe("cells.splain.c") }
+            }
+            .listStyle(.plain)
+            .frame(height: 180)
+            .measured("cells.splain.container")
+        }
+    }
+}
+
+/// The cell behind each row (``listRowBackground``): the cell's own frame in both styles.
+private struct BackgroundCells: View {
+    private func grouped(_ width: CGFloat?) -> some View {
+        let name = "cells.bgrouped." + widthName(width)
+        return List {
+            probe(name + ".inner").listRowBackground(Color.green.measured(name + ".cell"))
+        }
+        .frame(width: width, height: 90)
+        .measured(name + ".container")
+    }
+
+    private func plain(_ width: CGFloat?) -> some View {
+        let name = "cells.bplain." + widthName(width)
+        return List {
+            probe(name + ".inner").listRowBackground(Color.green.measured(name + ".cell"))
+        }
+        .listStyle(.plain)
+        .frame(width: width, height: 90)
+        .measured(name + ".container")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            grouped(150)
+            grouped(nil)
+            plain(150)
+            plain(nil)
+        }
+    }
+}
+
+private struct CellStep: View {
+    let step: Int
+
+    var body: some View {
+        if step == 1 {
+            PlainCellWidths()
+        } else if step == 2 {
+            FormCellWidths()
+        } else if step == 3 {
+            GroupedCellWidths()
+        } else if step == 4 {
+            HeaderCells()
+        } else if step == 5 {
+            SectionCells()
+        } else {
+            BackgroundCells()
+        }
+    }
+}
+
 private struct ProbeContent: View {
     @State private var showGuides = false
     @State private var showVertical = false
+    @State private var cellStep = 0
 
     var body: some View {
-        VStack {
-            Button(showGuides ? "Show effects" : "Show guide boundaries") { showGuides.toggle() }
-                .accessibilityIdentifier("h3r.switch")
-            if showGuides {
-                Button(showVertical ? "Show horizontal guides" : "Show vertical guides") {
-                    showVertical.toggle()
+        if cellStep == 6 {
+            NavigationStack {
+                List {
+                    Section(header: Text("Kopf").measured("cells.nav.header")) {
+                        probe("cells.nav.a")
+                        Text("Zeile").measured("cells.nav.text")
+                    }
+                    Section {
+                        Button("Weiter \(cellStep)") { cellStep += 1 }
+                            .accessibilityIdentifier("h3r.cells")
+                    }
                 }
-                .accessibilityIdentifier("h3r.vertical")
-                if showVertical {
-                    VerticalIsolationGrid()
+                .measured("cells.nav.container")
+                .navigationTitle("Zellen")
+            }
+        } else if cellStep > 0 {
+            VStack(alignment: .leading, spacing: 4) {
+                Button("Weiter \(cellStep)") { cellStep += 1 }
+                    .accessibilityIdentifier("h3r.cells")
+                CellStep(step: cellStep)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        } else {
+            VStack {
+                Button("Show cell insets") { cellStep = 1 }
+                    .accessibilityIdentifier("h3r.cells")
+                Button(showGuides ? "Show effects" : "Show guide boundaries") { showGuides.toggle() }
+                    .accessibilityIdentifier("h3r.switch")
+                if showGuides {
+                    Button(showVertical ? "Show horizontal guides" : "Show vertical guides") {
+                        showVertical.toggle()
+                    }
+                    .accessibilityIdentifier("h3r.vertical")
+                    if showVertical {
+                        VerticalIsolationGrid()
+                    } else {
+                        IsolationGrid()
+                    }
                 } else {
-                    IsolationGrid()
+                    EffectGrid()
                 }
-            } else {
-                EffectGrid()
             }
         }
     }
