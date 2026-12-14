@@ -1,0 +1,7 @@
+{
+  "project": "KVCKVOFixture.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.kvc-kvo",
+  "app_name": "KVCKVOFixture",
+  "minimum_ios": "15.0",
+  "scheme": "KVCKVOFixture"
+}
