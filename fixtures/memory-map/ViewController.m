@@ -10,6 +10,54 @@ static BOOL check(const char *name, BOOL passed) {
     printf("C5 %s=%d\n", name, passed ? 1 : 0);
     return passed;
 }
+static BOOL probeInodes(const char *source, const char *target, size_t page) {
+    // Start clean even after a previous interrupted run left a hardlink.
+    unlink(source);
+    unlink(target);
+    int src = open(source, O_RDWR | O_CREAT | O_EXCL, 0600);
+    int dst = open(target, O_RDWR | O_CREAT | O_EXCL, 0600);
+    volatile unsigned char *old = MAP_FAILED, *alias = MAP_FAILED, *moved = MAP_FAILED;
+    BOOL ok = check("inode_seed", src >= 0 && dst >= 0 &&
+                    write(src, "S", 1) == 1 && write(dst, "T", 1) == 1);
+    if (!ok) goto cleanup;
+    old = mmap(NULL, page, PROT_READ | PROT_WRITE, MAP_SHARED, dst, 0);
+    alias = mmap(NULL, page, PROT_READ, MAP_SHARED, dst, 0);
+    moved = mmap(NULL, page, PROT_READ, MAP_SHARED, src, 0);
+    ok = check("inode_maps", old != MAP_FAILED && alias != MAP_FAILED && moved != MAP_FAILED);
+    if (!ok) goto cleanup;
+    ok = check("rename_open_target", rename(source, target) == 0 &&
+               old[0] == 'T' && moved[0] == 'S');
+    if (!ok) goto cleanup;
+    ok = check("hardlink", link(target, source) == 0);
+    if (!ok) goto cleanup;
+    int truncFd = open(source, O_RDWR | O_TRUNC);
+    ok = check("hardlink_truncate", truncFd >= 0 && lseek(src, 0, SEEK_END) == 0);
+    // Only read the mapped page again after the file has grown.
+    if (ok) ok = check("hardlink_regrow", write(truncFd, "R", 1) == 1 && moved[0] == 'R');
+    if (truncFd >= 0) close(truncFd);
+    if (!ok) goto cleanup;
+    ok = check("unlink_mapped", unlink(source) == 0 && unlink(target) == 0 &&
+               lseek(src, 0, SEEK_SET) == 0 && write(src, "U", 1) == 1 && moved[0] == 'U');
+    old[0] = 'D';
+    unsigned char byte = 0;
+    ok &= check("displaced_fd", lseek(dst, 0, SEEK_SET) == 0 &&
+                read(dst, &byte, 1) == 1 && byte == 'D' && moved[0] == 'U');
+    // Measure the last partial page without accessing a page wholly beyond EOF.
+    printf("C5 eof_before=%u\n", (unsigned)old[1]);
+    old[1] = 'P';
+    printf("C5 eof_store=%u eof_alias=%u\n", (unsigned)old[1], (unsigned)alias[1]);
+    ok &= check("eof_size", lseek(dst, 0, SEEK_END) == 1);
+cleanup:
+    if (moved != MAP_FAILED) munmap((void *)moved, page);
+    if (alias != MAP_FAILED) munmap((void *)alias, page);
+    if (old != MAP_FAILED) munmap((void *)old, page);
+    if (src >= 0) close(src);
+    if (dst >= 0) close(dst);
+    unlink(source);
+    unlink(target);
+    return ok;
+}
+
 static BOOL probe(void) {
     size_t page = (size_t)getpagesize();
     printf("C5 pagesize=%zu\n", page);
@@ -53,6 +101,9 @@ static BOOL probe(void) {
     ok &= check("unmap_remaining", munmap((void *)(one + page), page) == 0);
     ok &= check("unmap_alias", munmap((void *)alias, page) == 0);
     ok &= check("unmap_private", munmap((void *)copy, page) == 0);
+    NSString *source = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/c5-source.bin"];
+    NSString *target = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/c5-target.bin"];
+    ok &= probeInodes(source.UTF8String, target.UTF8String, page);
     size_t large = 200 * 1024 * 1024;
     volatile unsigned char *heap = malloc(large);
     if (!check("malloc_200_mib", heap != NULL)) return NO;

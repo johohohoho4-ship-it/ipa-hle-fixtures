@@ -3578,7 +3578,7 @@
     "fixtures/memory-map/MemoryMapFixture.xcodeproj/project.pbxproj": "ef3f9a14961f274677f9153eff1b21f3fd53fb23ce49cd8b8a67221133092289",
     "fixtures/memory-map/MemoryMapFixture.xcodeproj/xcshareddata/xcschemes/MemoryMapFixture.xcscheme": "60354c211df2d9b3ee15c9d48bc3027c7ab4f46314f533a38b92ce8cbcc7b2f6",
     "fixtures/memory-map/ViewController.h": "fd8483f5e9de1375b677a2a8ef7e0a37d9f79885266677ceb6735dac7e126744",
-    "fixtures/memory-map/ViewController.m": "c60c33c657d2672be5d74a62112398144b059344ba1a7d479b49b8b9751d0ffe",
+    "fixtures/memory-map/ViewController.m": "0a209eb20598da3321e99a4622c98aaabeafa0472d668422379ec4858dee5dd1",
     "fixtures/memory-map/ipa-hle-fixture.json": "7ad5ae081ff068cfe1e20def26dcb023107b480b3e7dde9fcba29e48a0d2ea46",
     "fixtures/memory-map/main.m": "e0aee4dc85a552fdd461ebf461bf548c972d1a3d126f57c380100b05906efc4a",
     "fixtures/named-colors/Assets.xcassets/Accent.colorset/Contents.json": "270e8a3642206862db1c4acbf72b36a0bd0ac3710e726aaa7dfd5962e137178f",
