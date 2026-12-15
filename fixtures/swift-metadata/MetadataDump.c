@@ -1,4 +1,5 @@
 #include <mach-o/dyld.h>
+#include <mach-o/ldsyms.h>
 #include <mach-o/loader.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -212,13 +213,26 @@ static const struct section_64 *md_find_section(const struct segment_command_64 
 }
 
 void md_dump(void) {
-    const struct mach_header_64 *header =
-        (const struct mach_header_64 *)_dyld_get_image_header(0);
+    // Read our own image header. _dyld_get_image_header(0) is only the first
+    // loaded image and is a dylib rather than this app in the simulator under
+    // XCUITest, where it has no __PAGEZERO and no app Swift metadata sections.
+    const struct mach_header_64 *header = &_mh_execute_header;
     if (header == NULL) {
         printf("MD_ERROR no_image\n");
+        fflush(stdout);
         return;
     }
-    printf("MD_HEADER ncmds=%u sizeofcmds=%u\n", header->ncmds, header->sizeofcmds);
+    printf("MD_HEADER ncmds=%u sizeofcmds=%u cputype=%u cpusubtype=%u filetype=%u\n",
+           header->ncmds, header->sizeofcmds, header->cputype, header->cpusubtype, header->filetype);
+    uint32_t image_count = _dyld_image_count();
+    printf("MD_IMAGES count=%u\n", image_count);
+    for (uint32_t image_index = 0; image_index < image_count && image_index < 8; image_index++) {
+        const struct mach_header_64 *image_header =
+            (const struct mach_header_64 *)_dyld_get_image_header(image_index);
+        const char *image_name = _dyld_get_image_name(image_index);
+        printf("MD_IMAGE %u name=%s hdr=%llu\n", image_index, image_name ? image_name : "?",
+               (unsigned long long)(uintptr_t)image_header);
+    }
     const uint8_t *cursor = (const uint8_t *)header + sizeof(*header);
     uintptr_t text_vmaddr = 0;
     bool text_found = false;
@@ -229,6 +243,12 @@ void md_dump(void) {
             const struct segment_command_64 *segment = (const struct segment_command_64 *)cursor;
             printf("MD_SEG %s nsects=%u vmaddr=%llu\n", segment->segname, segment->nsects,
                    (unsigned long long)segment->vmaddr);
+            const struct section_64 *sections =
+                (const struct section_64 *)((const uint8_t *)segment + sizeof(*segment));
+            for (uint32_t section_index = 0; section_index < segment->nsects; section_index++) {
+                printf("MD_SECT %s %s size=%llu\n", segment->segname, sections[section_index].sectname,
+                       (unsigned long long)sections[section_index].size);
+            }
             if (strncmp(segment->segname, "__TEXT", sizeof(segment->segname)) == 0) {
                 text_vmaddr = segment->vmaddr;
                 text_found = true;
@@ -241,6 +261,7 @@ void md_dump(void) {
     }
     if (!text_found) {
         printf("MD_ERROR no_text\n");
+        fflush(stdout);
         return;
     }
     uintptr_t slide = (uintptr_t)header - text_vmaddr;
@@ -270,6 +291,7 @@ void md_dump(void) {
     if (types_section == NULL || proto_section == NULL) {
         printf("MD_ERROR sections types=%d proto=%d\n",
                types_section != NULL, proto_section != NULL);
+        fflush(stdout);
         return;
     }
     const uint8_t *types = (const uint8_t *)(types_section->addr + slide);
