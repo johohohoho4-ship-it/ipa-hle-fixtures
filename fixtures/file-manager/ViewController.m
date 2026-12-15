@@ -150,10 +150,10 @@ static NSString *FMReadText(NSFileManager *fm, NSString *path) {
     NSNumber *urlWritable = nil;
     NSNumber *urlExecutable = nil;
     NSDate *urlMtime = nil;
-    [workURL getResourceValue:&urlReadable forKey:NSURLIsReadableKey error:NULL];
-    [workURL getResourceValue:&urlWritable forKey:NSURLIsWritableKey error:NULL];
-    [workURL getResourceValue:&urlExecutable forKey:NSURLIsExecutableKey error:NULL];
-    [workURL getResourceValue:&urlMtime forKey:NSURLContentModificationDateKey error:NULL];
+    [workURL getResourceValue:&urlReadable forKey:@"NSURLIsReadableKey" error:NULL];
+    [workURL getResourceValue:&urlWritable forKey:@"NSURLIsWritableKey" error:NULL];
+    [workURL getResourceValue:&urlExecutable forKey:@"NSURLIsExecutableKey" error:NULL];
+    [workURL getResourceValue:&urlMtime forKey:@"NSURLContentModificationDateKey" error:NULL];
     FMPrint(@"FM_SET_ATTRS ok=%d mode=%lo ctime=%.0f mtime=%.0f urlRead=%d urlWrite=%d urlExec=%d urlMtime=%.0f",
             setOk ? 1 : 0,
             (unsigned long)pathAttrs.filePosixPermissions,
