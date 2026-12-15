@@ -26,7 +26,6 @@
 
 - (void)testFileManagerAndPersistenceAcrossRestart {
     XCUIApplication *app = [[XCUIApplication alloc] init];
-    app.launchArguments = @[@"-FMReset", @"YES"];
     [app launch];
     [self waitForDone:app];
     [self shot:app name:@"1-first"];

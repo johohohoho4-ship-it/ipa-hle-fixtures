@@ -133,7 +133,7 @@ static NSString *FMReadText(NSFileManager *fm, NSString *path) {
             createdAttrs.fileModificationDate.timeIntervalSince1970,
             (unsigned long)privateDirAttrs.filePosixPermissions);
 
-    // 4. setAttributes:ofItemAtPath:error: + attributesOfItemAtURL:error: + access predicates.
+    // 4. setAttributes:ofItemAtPath:error: + NSURL resource values + access predicates.
     NSString *workFile = [base stringByAppendingPathComponent:@"work.txt"];
     [fm createFileAtPath:workFile contents:[@"work" dataUsingEncoding:NSUTF8StringEncoding] attributes:nil];
     NSDate *newCtime = [NSDate dateWithTimeIntervalSince1970:1610000000.0];
@@ -145,14 +145,24 @@ static NSString *FMReadText(NSFileManager *fm, NSString *path) {
         NSFileModificationDate: newMtime,
     } ofItemAtPath:workFile error:&err];
     NSDictionary *pathAttrs = [fm attributesOfItemAtPath:workFile error:&err];
-    NSDictionary *urlAttrs = [fm attributesOfItemAtURL:[NSURL fileURLWithPath:workFile] error:&err];
-    FMPrint(@"FM_SET_ATTRS ok=%d mode=%lo ctime=%.0f mtime=%.0f urlMode=%lo urlMtime=%.0f",
+    NSURL *workURL = [NSURL fileURLWithPath:workFile];
+    NSNumber *urlReadable = nil;
+    NSNumber *urlWritable = nil;
+    NSNumber *urlExecutable = nil;
+    NSDate *urlMtime = nil;
+    [workURL getResourceValue:&urlReadable forKey:NSURLIsReadableKey error:NULL];
+    [workURL getResourceValue:&urlWritable forKey:NSURLIsWritableKey error:NULL];
+    [workURL getResourceValue:&urlExecutable forKey:NSURLIsExecutableKey error:NULL];
+    [workURL getResourceValue:&urlMtime forKey:NSURLContentModificationDateKey error:NULL];
+    FMPrint(@"FM_SET_ATTRS ok=%d mode=%lo ctime=%.0f mtime=%.0f urlRead=%d urlWrite=%d urlExec=%d urlMtime=%.0f",
             setOk ? 1 : 0,
             (unsigned long)pathAttrs.filePosixPermissions,
             pathAttrs.fileCreationDate.timeIntervalSince1970,
             pathAttrs.fileModificationDate.timeIntervalSince1970,
-            (unsigned long)urlAttrs.filePosixPermissions,
-            urlAttrs.fileModificationDate.timeIntervalSince1970);
+            urlReadable.boolValue ? 1 : 0,
+            urlWritable.boolValue ? 1 : 0,
+            urlExecutable.boolValue ? 1 : 0,
+            urlMtime.timeIntervalSince1970);
 
     int roR = [fm isReadableFileAtPath:workFile] ? 1 : 0;
     int roW = [fm isWritableFileAtPath:workFile] ? 1 : 0;
