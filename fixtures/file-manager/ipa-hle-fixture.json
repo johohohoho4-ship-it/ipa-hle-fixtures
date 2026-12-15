@@ -1,0 +1,7 @@
+{
+  "project": "FileManagerFixture.xcodeproj",
+  "bundle_id": "org.ipahle.fixture.file-manager",
+  "app_name": "FileManagerFixture",
+  "minimum_ios": "15.0",
+  "scheme": "FileManagerFixture"
+}
